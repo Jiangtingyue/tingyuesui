@@ -1,0 +1,96 @@
+/* 同人小说节选：仿真书页。
+ * 纸 #f4f4f4、墨接近纯黑、纸背透出反面的字，这几个数沿用 House 日记书页那一版。
+ * 字体是 Shippori Mincho B1（SIL OFL 1.1，许可见同目录 OFL-ShipporiMincho.txt），只保留了节选用到的字。
+ * 版心大小、字号、行距由 book.js 量好后写在 .dj-book 的变量里。
+ */
+@font-face{font-family:"SMB1";src:url("smb1-medium.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"SMB1 Head";src:url("smb1-extrabold-head.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+
+.dj-book{
+  --dj-paper:#f4f4f4;--dj-ink:#0a0a0a;--dj-grey:#8a8a8a;
+  --dj-jp:"SMB1","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","Songti SC","Noto Serif SC",serif;
+  --dj-hd:"SMB1 Head","SMB1","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --dj-cn:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC",serif;
+  outline:none;color-scheme:light;
+}
+.dj-stage{position:relative;box-shadow:0 1px 2px rgba(0,0,0,.10),0 10px 26px rgba(0,0,0,.09);border-radius:1px;overflow:hidden}
+/* 扫描纸的细颗粒，整本共用一层 */
+.dj-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .03 0'/></filter><rect width='100%25' height='100%25' filter='url(%23m)'/></svg>")}
+
+.dj-track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dj-track::-webkit-scrollbar{display:none}
+.dj-sheet{flex:0 0 100%;display:flex;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+
+/* ── 一页纸 ── */
+.dj-page{position:relative;flex:0 0 var(--dj-pw);width:var(--dj-pw);height:100%;overflow:hidden;background-color:var(--dj-paper);color:var(--dj-ink);font-family:var(--dj-jp);font-size:var(--dj-fs);line-height:var(--dj-lh);text-align:left;font-weight:500;-webkit-font-smoothing:antialiased}
+/* 四边稍暗；靠书脊的一侧再暗一点 */
+.dj-page.dj-l{background-image:linear-gradient(to left,rgba(0,0,0,.10),rgba(0,0,0,.035) 4%,rgba(0,0,0,0) 13%),radial-gradient(125% 100% at 46% 46%,rgba(0,0,0,0) 62%,rgba(0,0,0,.06) 100%)}
+.dj-page.dj-r{background-image:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,.035) 4%,rgba(0,0,0,0) 13%),radial-gradient(125% 100% at 54% 46%,rgba(0,0,0,0) 62%,rgba(0,0,0,.06) 100%)}
+
+.dj-area,.dj-ghost{position:absolute;left:var(--dj-px);top:var(--dj-pt);width:var(--dj-tw);height:calc(var(--dj-n) * var(--dj-lh));overflow:hidden}
+.dj-area{z-index:1}
+/* 纸背透字：反面那一页的字，左右镜像 */
+.dj-ghost{z-index:0;transform:scaleX(-1);opacity:.105;pointer-events:none;-webkit-user-select:none;user-select:none}
+.dj-ghost .dj-area{position:static;width:auto;height:100%;overflow:visible}
+
+/* ── 字 ── */
+.dj-b{position:absolute;left:0;width:100%;margin:0;padding:0;box-sizing:border-box;font:inherit;line-height:var(--dj-lh);color:inherit;text-align:justify;text-justify:inter-character;line-break:strict;overflow-wrap:anywhere;word-break:normal;letter-spacing:0;text-transform:none}
+.dj-measure{position:absolute;left:0;top:0;height:0;overflow:hidden;visibility:hidden;font-family:var(--dj-jp);font-size:var(--dj-fs);line-height:var(--dj-lh);font-weight:500}
+.dj-measure .dj-b{position:static}
+.dj-b.n{text-indent:1em}
+.dj-b.m{padding-left:2em}
+.dj-b.s,.dj-b.c{text-align:center}
+.dj-b.c{color:var(--dj-grey);font-size:.86em}
+
+/* 每段节选的开头 */
+.dj-b.o .o-ep{font-size:.78em;color:var(--dj-grey);letter-spacing:.14em;line-height:var(--dj-lh)}
+.dj-b.o .o-hd{font-family:var(--dj-hd);font-weight:800;font-size:1.5em;line-height:1.42;letter-spacing:.02em;text-align:left;padding:.3em 0 .5em}
+/* 以括号开头的标题：括号往外挂半个字，折到第二行时和第一行的字对齐 */
+.dj-b.o .o-hd.q{padding-left:.5em;text-indent:-1em}
+.dj-b.o .o-nt{font-family:var(--dj-cn);font-weight:400;font-size:.82em;line-height:1.62;color:#6f6f6f;text-align:left}
+
+/* 中文的前言和说明 */
+.dj-b.ch{font-family:var(--dj-cn);font-weight:700;font-size:1.5em;line-height:calc(var(--dj-lh) * 2);letter-spacing:.06em;text-align:left}
+.dj-b.cn{font-family:var(--dj-cn);font-weight:400;font-size:.92em;text-indent:2em;color:#1c1c1c}
+
+/* 目次 */
+.dj-b.th{font-family:var(--dj-hd);font-weight:800;font-size:1.5em;line-height:calc(var(--dj-lh) * 2);letter-spacing:.3em;text-align:left}
+.dj-b.t{display:flex;align-items:baseline;gap:.5em;height:var(--dj-lh);overflow:visible;-webkit-appearance:none;appearance:none;text-decoration:none;color:inherit;cursor:pointer;white-space:nowrap;text-align:left;background:none;border:0}
+.dj-b.t .t-no{flex:none;width:2.6em;color:var(--dj-grey);font-size:.86em}
+.dj-b.t .t-hd{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dj-b.t .t-dot{flex:1 1 1em;min-width:1em;height:0;border-bottom:1px dotted rgba(0,0,0,.42);transform:translateY(-.32em)}
+.dj-b.t .t-pg{flex:none;min-width:1.4em;text-align:right;font-size:.86em}
+@media (hover:hover){.dj-b.t:hover .t-hd{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}}
+
+/* 书眉和页码，都在外侧的角上 */
+.dj-rh,.dj-no{position:absolute;z-index:1;font-size:calc(var(--dj-fs) * .7);line-height:1;color:var(--dj-grey);letter-spacing:.1em;white-space:nowrap}
+.dj-rh{top:calc(var(--dj-pt) * .46)}
+.dj-no{bottom:calc(var(--dj-pb) * .42);letter-spacing:.04em}
+.dj-l .dj-rh,.dj-l .dj-no{left:var(--dj-px)}
+.dj-r .dj-rh,.dj-r .dj-no{right:var(--dj-px)}
+
+/* 扉页 */
+.dj-title .tt{position:absolute;z-index:1;left:var(--dj-px);right:var(--dj-px);top:calc(var(--dj-pt) * 1.5)}
+.dj-title .tt-h{margin:0;font-family:var(--dj-hd);font-weight:800;font-size:calc(var(--dj-pw) * .118);line-height:1.24;letter-spacing:.02em;color:var(--dj-ink);margin-left:-.04em}
+.dj-title .tt-s{margin:calc(var(--dj-lh) * 1.4) 0 0;font-size:1em;letter-spacing:.22em}
+.dj-title .tt-by{margin:calc(var(--dj-lh) * .5) 0 0;font-size:.94em;font-weight:600}
+.dj-title .tt-by b{font-family:var(--dj-cn);font-weight:600}
+.dj-title .tt-hint{position:absolute;z-index:1;left:var(--dj-px);bottom:calc(var(--dj-pb) * .9);margin:0;font-family:var(--dj-cn);font-weight:400;font-size:calc(var(--dj-fs) * .76);color:var(--dj-grey);letter-spacing:.06em}
+.dj-title .tt-hint .hf{display:none}
+@media (hover:hover) and (pointer:fine){.dj-title .tt-hint .hf{display:inline}.dj-title .tt-hint .ht{display:none}}
+
+/* ── 书下面的一行小字：页数、翻页 ── */
+.dj-ctl{display:flex;justify-content:flex-end;align-items:baseline;gap:1.5em;height:44px;padding-top:14px;box-sizing:border-box;font-family:var(--sans,"Helvetica Neue","PingFang SC",sans-serif);font-size:12.5px;color:var(--muted,#8A8276);letter-spacing:.04em;-webkit-user-select:none;user-select:none}
+.dj-ctl button{all:unset;cursor:pointer;color:inherit;padding:4px 0}
+.dj-ctl button:hover{color:var(--ink,#16130F)}
+.dj-ctl button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.dj-ctl button[disabled]{opacity:.35;cursor:default}
+.dj-ctl .dj-pos{font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
+@media (hover:none){.dj-ctl .dj-prev,.dj-ctl .dj-next{display:none}}
+@media (hover:hover) and (pointer:fine){.dj-book.is-ready .dj-track{cursor:pointer}}
+.dj-book:focus-visible .dj-stage{outline:1px solid var(--muted,#8A8276);outline-offset:4px}
+:root[data-theme="onyx"] .dj-stage{filter:brightness(.93)}
+@media print{.dj-ctl{display:none}}

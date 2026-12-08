@@ -355,6 +355,18 @@ a.ph:hover .play{transform:scale(1.08);background:rgba(216,207,191,.15)}
 .k4{grid-column:2/6;margin-top:10px}.k5{grid-column:6/12;margin-top:40px}
 .clip.dark{background:var(--ink);color:var(--paper)}
 .clip.dark p,.clip.dark .label{color:#b9b0a2}
+/* 同人小说节选：这里只留标题、说明和占位尺寸。书页的样式、脚本、文字和字体在 assets/doujin/，滚到附近才加载 */
+.dj{margin-top:clamp(72px,12vh,130px);container:dj/inline-size}
+.dj-intro{max-width:46em;margin-bottom:clamp(26px,4.5vh,44px)}
+.dj-intro h3{font-size:clamp(22px,2.2vw,30px);font-weight:600;line-height:1.35;margin-bottom:14px}
+.dj-intro p{font-size:14.5px;color:var(--ink-2);line-height:1.95}
+.dj-book{max-width:460px}
+.dj-stage{width:100%;aspect-ratio:103/182;max-height:max(320px,calc(100vh - 180px));max-height:max(320px,calc(100svh - 180px));background:#f4f4f4}  /* 窄屏一次一页：宽度占满，高度不超过一屏 */
+.dj-ctl{height:44px}
+@container dj (min-width:760px){  /* 宽屏摊开两页，每页 A5；整本不超过一屏高 */
+  .dj-book{max-width:min(1040px,calc((100vh - 110px) * 1.4095));max-width:min(1040px,calc((100svh - 110px) * 1.4095))}
+  .dj-stage{aspect-ratio:296/210;max-height:none}
+}
 
 /* ---------- 07 能力 ---------- */
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(40px,6vw,100px)}
@@ -3030,8 +3042,40 @@ html,body{overflow-x:clip}
         <h3>校内社团公众号</h3>
         <p>负责选题、写稿、排版和发布安排，也负责校内多场活动的文案策划和执行。</p></div>
     </div>
+    <div class="dj rv" id="doujin">
+      <div class="dj-intro">
+        <h3>同人小说《お前とは過去のことだ》节选</h3>
+        <p>这是我在 AI 角色聊天应用キャラぷ上，和一张角色卡聊出来的长篇。我演女主裕月，写她的台词、决定剧情往哪走，旁白和其他角色由 AI 生成。前后聊了 1054 条，其中前 461 条和 Claude 一起整理成了三卷小说，约 30 万字。</p>
+        <p>原文是日语。这里节选了十四段，每段开头有一句中文说明，可以像翻书一样左右翻页。</p>
+      </div>
+      <div class="dj-book" id="dj-book" tabindex="0" aria-label="同人小说节选，可以左右翻页">
+        <div class="dj-stage"><div class="dj-track"></div></div>
+        <div class="dj-ctl"></div>
+      </div>
+    </div>
   </div>
 </section>
+<script>
+/* 同人小说节选：滚到附近再加载书页（样式、文字、脚本、字体都在 assets/doujin/） */
+(function(){
+  var b=document.getElementById('dj-book'); if(!b) return;
+  var done=false, base='assets/doujin/', v='?v=1208';
+  function js(src,next){var s=document.createElement('script');s.src=base+src+v;s.onload=next||null;document.body.appendChild(s)}
+  function load(){
+    if(done) return; done=true;
+    window.removeEventListener('scroll',near);
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'book.css'+v;
+    l.onload=l.onerror=function(){js('excerpts.js',function(){js('book.js')})};
+    document.head.appendChild(l);
+  }
+  function near(){ if(b.getBoundingClientRect().top<window.innerHeight+1600) load(); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++) if(es[i].isIntersecting){io.disconnect();load();return}},{rootMargin:'1600px 0px'});
+    io.observe(b);
+  }
+  window.addEventListener('scroll',near,{passive:true});
+})();
+</script>
 
 <!-- 07 能力 -->
 <section id="skills">
