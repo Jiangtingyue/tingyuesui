@@ -3058,7 +3058,7 @@ html,body{overflow-x:clip}
 /* 同人小说节选：滚到附近再加载书页（样式、文字、脚本、字体都在 assets/doujin/） */
 (function(){
   var b=document.getElementById('dj-book'); if(!b) return;
-  var done=false, base='assets/doujin/', v='?v=1208';
+  var done=false, base='assets/doujin/', v='?v=1208b';
   function js(src,next){var s=document.createElement('script');s.src=base+src+v;s.onload=next||null;document.body.appendChild(s)}
   function load(){
     if(done) return; done=true;
