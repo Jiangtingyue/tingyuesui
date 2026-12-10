@@ -1528,7 +1528,7 @@ div.pswp__img--placeholder,
 .lab-sh{position:fixed;left:0;top:0;width:100%;height:34vh;pointer-events:none;z-index:2;transform-origin:50% 0;background:linear-gradient(to bottom,rgba(22,19,15,.85),rgba(22,19,15,.3) 16%,rgba(22,19,15,.08) 52%,rgba(22,19,15,0))}
 :root[data-theme="onyx"] .lab-sh{background:linear-gradient(to bottom,rgba(0,0,0,.95),rgba(0,0,0,.4) 16%,rgba(0,0,0,.1) 52%,rgba(0,0,0,0))}
 .lab-hold .lr .ch{transform:translateY(105%)!important;transition:none!important}
-.lab-hold .sec-head::after{transform:scaleX(0)!important;transition:none!important}
+.lab-holdl .sec-head::after{transform:scaleX(0)!important;transition:none!important}
 .lab-cardon .rough-annotation{visibility:hidden!important}
 .lab-desk{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;background-color:#E6DECA;background-image:radial-gradient(ellipse at 50% 46%,rgba(22,19,15,0) 38%,rgba(22,19,15,.17)),var(--paper-tex);background-size:100% 100%,360px 360px;background-blend-mode:normal,multiply}
 :root[data-theme="onyx"] .lab-desk{background-color:#090807}
@@ -5376,18 +5376,31 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
       ph.style.height=under.offsetHeight+'px';ph.style.marginTop=cs.marginTop;ph.style.marginBottom=cs.marginBottom;
       under.parentNode.insertBefore(ph,under);
       s.position='fixed';s.left=p[0]+'px';s.top='0';s.width=w+'px';s.margin='0';
-      under.classList.add('lab-paper','lab-hold');s.backgroundPosition=(-p[0])+'px '+(-p[1])+'px';
+      under.classList.add('lab-paper','lab-hold','lab-holdl');s.backgroundPosition=(-p[0])+'px '+(-p[1])+'px';
     }
     function unpin(){
       if(ph.parentNode)ph.parentNode.removeChild(ph);
       var s=under.style;['position','left','top','width','margin','backgroundPosition','transform','transformOrigin','clipPath','webkitClipPath'].forEach(function(k){s[k]=''});
-      under.classList.remove('lab-paper','lab-hold','lab-cardon');
+      under.classList.remove('lab-paper','lab-hold','lab-holdl','lab-cardon');
     }
-    function release(q,at){if(q>=at&&!R.rel){R.rel=true;under.classList.remove('lab-hold')}}   // 下一章的标题露出来的时候，标题的字才一个个升上来
+    /* 下一章开头的两样东西：大标题的字、编号行下面那条线。纸揭到哪样东西，哪样东西才开始升起 / 画出来 */
+    function holds(){
+      var out=[];
+      function add(e,cls){
+        if(!e)return;var r=e.getBoundingClientRect(),x0=r.left,x1=r.right,cs=e.querySelectorAll('.ch');
+        if(cs.length){x0=1e9;x1=-1e9;[].forEach.call(cs,function(c){var b=c.getBoundingClientRect();x0=Math.min(x0,b.left);x1=Math.max(x1,b.right)})}
+        out.push({cls:cls,t:r.top,b:r.bottom,x0:x0,x1:x1,done:false});
+      }
+      add(under.querySelector('.wrap > h2'),'lab-hold');add(under.querySelector('.sec-head'),'lab-holdl');
+      return out;
+    }
+    function rel(h){if(!h.done){h.done=true;under.classList.remove(h.cls)}}
+    function relAll(){R.hold.forEach(rel)}
+    function relLine(yb){R.hold.forEach(function(h){if(yb<h.b+28)rel(h)})}   // A、B：纸的下沿升到这样东西底下一点点，它就开始出现
     function on1(self){            // 进入转场：先复制好纸，再把「文字」垫到下面、藏起「角色」，在同一帧里做完
       W=innerWidth;H=innerHeight;top0=self.start;
       R=(kind==='a'?buildA:kind==='b'?buildB:kind==='c'?buildC:buildD)();
-      pin();over.style.visibility='hidden';on=true;
+      pin();over.style.visibility='hidden';on=true;R.hold=holds();
     }
     function off1(){
       if(!on)return;on=false;
@@ -5473,12 +5486,12 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
     function renderA(q,off){
       texOff(off);
       var x=Math.min(1,q/.94),y=H*(1-Math.pow(x,1.4));
-      if(y<=1){vis(false);release(1,0);return}
+      if(y<=1){vis(false);relAll();return}
       vis(true);poseA(tAt(y));draw(false);
       var lo=lowest(),lift=Math.min(1,lo[1]/(H*.3));
       R.sh.style.transform='translate3d(0,'+lo[0].toFixed(1)+'px,0) scaleY('+(.12+.88*lift).toFixed(3)+')';
       R.sh.style.opacity=((.16+.24*lift)*Math.min(1,q/.05)*Math.min(1,lo[0]/(H*.12))).toFixed(3);
-      release(q,.62);
+      relLine(lo[0]);
     }
 
     /* B 卷起来：像收一幅卷轴。纸从下沿往里卷，卷得越多卷筒越粗，卷筒一路往上走，把内容一行行收进去；
@@ -5505,7 +5518,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
       texOff(off);
       var c=H-(H+1.7*R.out)*q;poseB(c);
       var lo=lowest();
-      if(lo[0]<=0){vis(false);release(1,0);return}
+      if(lo[0]<=0){vis(false);relAll();return}
       vis(true);
       for(var k=0;k<R.n;k++){
         R.S[k].style.transform='translate3d(0,'+R.Y[k].toFixed(2)+'px,'+R.Z[k].toFixed(2)+'px) rotateX('+(R.ang[k]/D).toFixed(3)+'deg)';
@@ -5515,7 +5528,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
       var pres=Math.min(1,(H-c)/(Math.PI*R.r));
       R.sh.style.transform='translate3d(0,'+(lo[0]-2).toFixed(1)+'px,0) scaleY('+(.2+.16*pres).toFixed(3)+')';
       R.sh.style.opacity=(.36*pres*Math.min(1,lo[0]/(H*.1))).toFixed(3);
-      release(q,.55);
+      relLine(lo[0]);
     }
 
     /* C 卡片：镜头拉远，这一页成了桌上的一张卡（左右还有上一章、下一章的卡），滑到下一张，再推近 */
@@ -5550,7 +5563,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
       function tf(x,rot){return 'translate3d('+((x-cx)*z).toFixed(2)+'px,0,0) scale('+z.toFixed(4)+') rotate('+(rot*zz).toFixed(3)+'deg)'}
       R.cards.forEach(function(c){c.el.style.transform=tf(c.x,c.rot)});
       var wt=tf(R.X,1.4);under.style.transform=wt;R.wsh.style.transform=wt;
-      release(q,.5);
+      if(q>=.5)relAll();                    // 「文字」这张卡滑到一半，标题升起来
     }
 
     /* D 撕开：先从左往右裂开一道口子，再上半张往上、下半张往下分开，撕口带一道白毛边 */
@@ -5575,7 +5588,23 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
       svg.innerHTML='<path d="'+d+'" pathLength="1" fill="none" stroke="#FFFEF9" stroke-width="2.6" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 1.8)"/>'+
         '<path d="'+d+'" pathLength="1" fill="none" stroke="rgba(22,19,15,.62)" stroke-width="1.15" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
       document.body.appendChild(svg);layers.push(svg);
-      return {top:top,bot:bot,svg:svg,paths:svg.querySelectorAll('path'),off:-1,ph:-1};
+      return {top:top,bot:bot,svg:svg,paths:svg.querySelectorAll('path'),pts:pts,off:-1,ph:-1};
+    }
+    function relTear(e){                    // D：上半张往上、下半张往下，哪样东西被让出来，哪样东西开始出现
+      var a1=-3.2*e*D,s1=1+.025*e,y1=-(H*.62+80)*e,o1=.3*W,a2=2.4*e*D,y2=(H*.6+80)*e,o2=.7*W;
+      R.hold.forEach(function(h){
+        if(h.done)return;
+        var lo=1e9,hi=-1e9,upT=1e9,dnB=-1e9;
+        R.pts.forEach(function(p){
+          if(p[0]<h.x0-16||p[0]>h.x1+16)return;
+          lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);
+          upT=Math.min(upT,y1+s1*(Math.sin(a1)*(p[0]-o1)+Math.cos(a1)*p[1]));          // 上半张撕口的最高处
+          dnB=Math.max(dnB,H+y2+Math.sin(a2)*(p[0]-o2)+Math.cos(a2)*(p[1]-H));         // 下半张撕口的最低处
+        });
+        if(lo===1e9||(h.b>lo&&h.t<hi))rel(h);   // 正好跨在撕口上：一分开就出现
+        else if(h.b<=lo){if(upT<h.b+28)rel(h)}  // 在撕口上面：等上半张让开
+        else if(dnB>h.t-28)rel(h);              // 在撕口下面：等下半张让开
+      });
     }
     function renderD(q,off){
       if(R.off!==off){R.off=off;var tr='translate3d(0,'+(-off).toFixed(2)+'px,0)',bp='0 '+(-(top0+off)).toFixed(2)+'px';
@@ -5592,7 +5621,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
       R.top.w.style.transform='translate3d('+(-W*.012*e).toFixed(1)+'px,'+(-(H*.62+80)*e).toFixed(1)+'px,0) rotate('+(-3.2*e).toFixed(3)+'deg) scale('+(1+.025*e).toFixed(4)+')';
       R.bot.w.style.transform='translate3d('+(W*.01*e).toFixed(1)+'px,'+((H*.6+80)*e).toFixed(1)+'px,0) rotate('+(2.4*e).toFixed(3)+'deg)';
       R.top.w.style.filter=R.bot.w.style.filter='drop-shadow(0 '+(3+9*e).toFixed(1)+'px '+(5+16*e).toFixed(1)+'px rgba(22,19,15,'+(.12+.2*e).toFixed(3)+'))';
-      release(q,.6);
+      relTear(e);
     }
 
     /* o：现在线上的版本，原样保留，方便对比 */
