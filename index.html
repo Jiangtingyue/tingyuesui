@@ -1498,18 +1498,40 @@ div.pswp__img--placeholder,
 /* 圈入圈出：片尾 */
 #tx-iris{z-index:70;opacity:1;background:radial-gradient(circle at 50% 50%,transparent var(--r,150vmax),#0e0c0a calc(var(--r,150vmax) + 1px))}
 #tx-iris .fin{line-height:1.6;text-align:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-style:italic;font-size:clamp(28px,3.4vw,46px);letter-spacing:.2em;color:#EDE6D6;opacity:var(--fo,0);white-space:nowrap}
-/* 翻页：角色 → 文字。上一章这页米白纸从下沿卷起，往上翻走，露出压在下面的下一章 */
-.tx-over{z-index:3}
+/* 纸转场：下一章固定在屏幕上、垫在纸下面的时候用 */
 .tx-under{z-index:1}
-#tx-leaf,#tx-leafsh{position:fixed;left:0;top:0;width:100%;pointer-events:none;visibility:hidden;z-index:2}
-#tx-leaf{height:100%;overflow:hidden}
-#tx-leaf i{position:absolute;left:0;top:0;width:100%;transform-origin:50% 0;background-color:#FDF9EF;background-image:var(--paper-tex);background-size:360px 360px;background-blend-mode:multiply;will-change:transform}
-#tx-leaf i b{position:absolute;inset:0}
-#tx-leaf i:last-child{box-shadow:inset 0 -1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(22,19,15,.07)}
-#tx-leafsh{height:34vh;transform-origin:50% 0;background:linear-gradient(to bottom,rgba(22,19,15,.85),rgba(22,19,15,.3) 16%,rgba(22,19,15,.08) 52%,rgba(22,19,15,0))}
-:root[data-theme="onyx"] #tx-leaf i{background-color:var(--bg)}
-:root[data-theme="onyx"] #tx-leafsh{background:linear-gradient(to bottom,rgba(0,0,0,.95),rgba(0,0,0,.4) 16%,rgba(0,0,0,.1) 52%,rgba(0,0,0,0))}
-@media print{.tx-layer,#tx-leaf,#tx-leafsh{display:none!important}}
+@media print{.tx-layer{display:none!important}}
+/* ---- 纸转场：进工作台 C 卡片 / 进导览 B 卷起来 / 进角色 D 撕开 / 进写作 A 翻过去 ---- */
+.pp-mark{height:0;margin:0;padding:0}
+.pp-paper{background-color:#FDF9EF;background-image:var(--paper-tex);background-size:360px 360px;background-blend-mode:multiply}
+:root[data-theme="onyx"] .pp-paper{background-color:var(--bg)}
+.pp-leaf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden}
+.pp-s{position:absolute;left:0;top:0;width:100%;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.pp-f,.pp-k{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pp-k{transform:rotateX(180deg)}
+.pp-g{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleY(-1);opacity:.07}
+.pp-e{position:absolute;left:0;width:100%}
+.pp-f>b,.pp-k>b{position:absolute;left:0;top:0;width:100%;height:100%;will-change:opacity}
+.pp-page{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pp-flat{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;will-change:transform}
+.pp-flat>.pp-e{will-change:transform}
+.pp-sh{position:fixed;left:0;top:0;width:100%;height:34vh;pointer-events:none;z-index:2;transform-origin:50% 0;background:linear-gradient(to bottom,rgba(22,19,15,.85),rgba(22,19,15,.3) 16%,rgba(22,19,15,.08) 52%,rgba(22,19,15,0))}
+:root[data-theme="onyx"] .pp-sh{background:linear-gradient(to bottom,rgba(0,0,0,.95),rgba(0,0,0,.4) 16%,rgba(0,0,0,.1) 52%,rgba(0,0,0,0))}
+.pp-hold .lr .ch{transform:translateY(105%)!important;transition:none!important}
+.pp-holdl .sec-head::after{transform:scaleX(0)!important;transition:none!important}
+.pp-cardon .rough-annotation{visibility:hidden!important}
+.pp-desk{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;background-color:#E6DECA;background-image:radial-gradient(ellipse at 50% 46%,rgba(22,19,15,0) 38%,rgba(22,19,15,.17)),var(--paper-tex);background-size:100% 100%,360px 360px;background-blend-mode:normal,multiply}
+:root[data-theme="onyx"] .pp-desk{background-color:#090807}
+.pp-card{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;transform-origin:50% 50%;will-change:transform;box-shadow:0 1px 2px rgba(22,19,15,.16),0 26px 64px -18px rgba(22,19,15,.48)}
+.pp-card.pp-top{z-index:3}
+.pp-cardsh{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;transform-origin:50% 50%;will-change:transform;box-shadow:0 1px 2px rgba(22,19,15,.16),0 26px 64px -18px rgba(22,19,15,.48)}
+.pp-half{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;will-change:transform}
+.pp-half>div{position:absolute;left:0;top:0;width:100%;height:100%}
+.pp-fringe{background:#FFFEF9}
+:root[data-theme="onyx"] .pp-fringe{background:#3a362f}
+.pp-crack{position:fixed;left:0;top:0;pointer-events:none;z-index:4;overflow:visible}
+.pp-page .mh-ch{animation:none!important}
+@media print{.pp-leaf,.pp-sh,.pp-desk,.pp-card,.pp-cardsh,.pp-half,.pp-crack{display:none!important}}
 .tx-gap{height:70vh}
 @media print{.tx-gap{display:none}}
 @media (prefers-reduced-motion:reduce){.tx-gap{display:none}}
@@ -3406,7 +3428,8 @@ html,body{overflow-x:clip}
 <script>
 /* 作品集音效：全部用 Web Audio 现场合成，不用任何音频文件。
  * 默认开着，右上角的小喇叭可以关，会记住选择。
- * 浏览器规定访客点过一下页面之前不能出声，所以第一次点击或按键时才真正启动。 */
+ * 浏览器规定访客点过一下页面之前不能出声，所以第一次点击或按键时才真正启动。
+ * 四个章节交界的纸转场各配一种纸声，跟着滚动的快慢走（见下面「纸转场的纸声」）。 */
 (function () {
   'use strict';
 
@@ -3457,8 +3480,8 @@ html,body{overflow-x:clip}
     if (ctx.state === 'suspended') ctx.resume();
   }
 
-  // 第一次点击、按键或触摸时启动
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (type) {
+  // 第一次点击、按键或触摸时启动（手机上要等手指抬起来那一下才算点过页面，所以抬起和点击也听）
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'].forEach(function (type) {
     window.addEventListener(type, function () { if (enabled) boot(); }, { capture: true, passive: true });
   });
 
@@ -3597,10 +3620,161 @@ html,body{overflow-x:clip}
     }
   };
 
+  // ---------- 纸转场的纸声 ----------
+  // 四个章节交界各有一种纸的走法：A 翻过去、B 卷起来、C 卡片、D 撕开。
+  // 转场每一帧把进度 q（0→1）报过来：滚得越快纸声越大，停下来一转眼就没声，往回滚也有声。
+  // 两层声音一直跟着滚动：air 是纸带起来的风（白噪声往低处滤），rub 是纸面的沙沙（下面这段「纸」往中间滤）；
+  // 再加几个落在固定进度上的小动静：掀起、翻走、卷过半圈、卡片落定、撕开。
+  var crinkle = null, sheets = {};
+
+  /** 2 秒的「纸」：一层很轻的沙沙，上面撒一千多个大小不一的小噼啪，循环着放 */
+  function paperNoise() {
+    var sr = ctx.sampleRate, n = Math.floor(sr * 2), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0), i, k, e = 0;
+    for (i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * 0.15;
+    for (k = 0; k < 1100; k++) {
+      var at = Math.floor(Math.random() * n), amp = 0.08 + Math.pow(Math.random(), 4) * 1.6, len = Math.floor(sr * (0.001 + Math.random() * 0.005));
+      for (i = 0; i < len && at + i < n; i++) d[at + i] += (Math.random() * 2 - 1) * amp * Math.exp(-4 * i / len);
+    }
+    for (i = 0; i < n; i++) e += d[i] * d[i];
+    e = 0.5 / Math.sqrt(e / n);                 // 整体和白噪声差不多响
+    for (i = 0; i < n; i++) d[i] *= e;
+    return buf;
+  }
+
+  function layer(white, type, freq, q) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = white ? noise : crinkle;
+    s.loop = true;
+    f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.value = 0.0001;
+    s.connect(f); f.connect(g); g.connect(bus);
+    s.start(ctx.currentTime, Math.random() * 1.2);
+    return { s: s, f: f, g: g };
+  }
+
+  /** 从眼下的值接着变，不跳 */
+  function hold(param, t) {
+    if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(t);
+    else { param.cancelScheduledValues(t); param.setValueAtTime(param.value, t); }
+  }
+
+  /** 音量跟着滚动走；0.1 秒没有新动静就自己落下去 */
+  function swell(g, v, t) {
+    hold(g.gain, t);
+    g.gain.setTargetAtTime(Math.max(0.0001, v), t, 0.03);
+    g.gain.setTargetAtTime(0.0001, t + 0.1, 0.07);
+  }
+
+  /** 很短的一下噼啪 */
+  function crack(t, vol, freq, q, len) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise;
+    f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    s.connect(f); f.connect(g); g.connect(bus);
+    s.start(t, Math.random() * 1.4);
+    s.stop(t + len + 0.02);
+  }
+
+  function crossed(a, b, edge) { return (a < edge) !== (b < edge); }
+
+  var SHEET = {
+    // A 翻过去：纸带起来的风为主，纸面轻轻沙沙；刚掀起「唰」一下，翻走时软软地「啪」
+    a: {
+      air: ['lowpass', 520, 0.7, 0.07], rub: ['bandpass', 2700, 0.8, 0.03],
+      mix: function (q) { return [0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, q)), 1 - 0.5 * q]; },
+      hit: function (s, q0, q, fwd, t) {
+        if (crossed(q0, q, 0.02) && ready('sheet-a-lift', 300)) hiss(t, 0.004, fwd ? 0.09 : 0.06, fwd ? 0.05 : 0.03, 'bandpass', 3200, 1900, 1.2);
+        if (crossed(q0, q, 0.9) && ready('sheet-a-flap', 300)) {
+          hiss(t, 0.006, 0.16, fwd ? 0.06 : 0.035, 'lowpass', 1600, 420, 0.7);
+          tone('sine', 125, t, 0.004, 0.09, fwd ? 0.04 : 0.025, 80);
+        }
+      }
+    },
+    // B 卷起来：沙沙声为主，卷筒每转半圈「嗒」一下，卷完轻轻一拍
+    b: {
+      air: ['lowpass', 360, 0.7, 0.035], rub: ['bandpass', 1900, 0.9, 0.05],
+      mix: function (q) { return [0.6, q > 0.92 ? 0.5 : 1]; },
+      hit: function (s, q0, q, fwd, t, loud, x) {
+        if (x != null) {
+          var h = Math.floor(x / Math.PI);
+          if (s.half != null && h !== s.half && ready('sheet-b-tick', 45)) crack(t, 0.03 + 0.04 * loud, 2300 + Math.random() * 1500, 2.2, 0.02);
+          s.half = h;
+        }
+        if (fwd && crossed(q0, q, 0.96) && ready('sheet-b-pat', 300)) {
+          tone('sine', 105, t, 0.005, 0.12, 0.04, 72);
+          hiss(t, 0.003, 0.09, 0.03, 'lowpass', 900);
+        }
+      }
+    },
+    // C 卡片：拉远、推近时一点风；镜头在桌上平移时是纸在桌面上滑的摩擦声；卡片落定「嗒」一下
+    c: {
+      air: ['lowpass', 440, 0.7, 0.045], rub: ['bandpass', 1150, 1.1, 0.06],
+      mix: function (q) { return q < 0.32 || q > 0.68 ? [0.9, 0.15] : [0.35, 1]; },
+      hit: function (s, q0, q, fwd, t) {
+        if ((crossed(q0, q, 0.32) || crossed(q0, q, 0.68)) && ready('sheet-c-tap', 250)) {
+          tone('sine', 185, t, 0.003, 0.07, 0.04, 140);
+          hiss(t, 0.001, 0.035, 0.04, 'lowpass', 2600);
+        }
+      }
+    },
+    // D 撕开：裂口往前走时一串细碎的噼啪（滚得越快越密），撕到头「嘶啦」一下，两半分开时一阵风
+    d: {
+      air: ['lowpass', 640, 0.7, 0.055], rub: ['bandpass', 1500, 0.9, 0.03],
+      mix: function (q) { return q < 0.24 ? [0.2, 1] : [1, 0.3]; },
+      hit: function (s, q0, q, fwd, t) {
+        var lo = Math.min(q0, q), hi = Math.min(Math.max(q0, q), 0.24), n, i;
+        if (hi > lo) {
+          s.carry = Math.min(12, s.carry + (hi - lo) * 650);
+          n = Math.min(9, Math.floor(s.carry));
+          s.carry -= n;
+          for (i = 0; i < n; i++) crack(t + Math.random() * 0.03, 0.025 + Math.pow(Math.random(), 2.5) * 0.08, 1700 + Math.random() * 3600, 1.6 + Math.random() * 2.4, 0.004 + Math.random() * 0.014);
+          if (n) ready('sheet-d-tear', 120);
+        }
+        if (crossed(q0, q, 0.24) && ready('sheet-d-rip', 300)) hiss(t, 0.002, fwd ? 0.11 : 0.07, fwd ? 0.06 : 0.035, 'bandpass', 2400, 1300, 1);
+      }
+    }
+  };
+
+  function quiet(s) {
+    [s.air, s.rub].forEach(function (l) { if (l) try { l.s.stop(); } catch (err) { /* 已经停了 */ } });
+    s.air = s.rub = null;
+  }
+
+  function sheet(kind, q, x) {
+    var k = SHEET[kind];
+    if (!k) return;
+    var s = sheets[kind] || (sheets[kind] = { q: q, at: 0, v: 0, half: null, carry: 0 });
+    var now = performance.now(), dt = (now - s.at) / 1000, q0 = s.q, dq = q - q0;
+    s.q = q; s.at = now;
+    if (!enabled || !ctx || ctx.state !== 'running') { s.v = 0; return; }
+    // 刚进来、停了一会儿、或者一下跳过去（点了目录之类）：只记下位置，不出声
+    if (dt > 0.3 || Math.abs(dq) > 0.25) { s.v = 0; s.half = x == null ? null : Math.floor(x / Math.PI); return; }
+    if (!crinkle) crinkle = paperNoise();
+    s.v = s.v * 0.5 + Math.abs(dq) / Math.max(dt, 1 / 120) * 0.5;   // 滚动速度（每秒走多少进度），稍微抹平一点
+    var loud = Math.min(1, Math.pow(s.v / 1.4, 0.75)), t = ctx.currentTime, m = k.mix(q);
+    if (loud > 0.03) {
+      if (!s.air) {
+        s.air = layer(true, k.air[0], k.air[1], k.air[2]);
+        s.rub = layer(false, k.rub[0], k.rub[1], k.rub[2]);
+        ready('sheet-' + kind);
+      }
+      swell(s.air.g, k.air[3] * loud * m[0], t);
+      swell(s.rub.g, k.rub[3] * loud * m[1], t);
+      hold(s.air.f.frequency, t);
+      s.air.f.frequency.setTargetAtTime(k.air[1] * (0.8 + 0.9 * loud), t, 0.05);   // 滚得快，风声亮一点
+      clearTimeout(s.kill);
+      s.kill = setTimeout(function () { quiet(s); }, 900);
+    }
+    k.hit(s, q0, q, dq > 0, t, loud, x);
+  }
+
   // 每一章一个音：五声音阶往上走，按顺序往下看是一段小旋律
   var NOTES = { house: 523.25, mv: 587.33, persona: 659.25, words: 783.99, skills: 880 };
   window.__sfx = {
     chapter: function (sectionId) { if (NOTES[sectionId]) sfx.chime(NOTES[sectionId]); },
+    sheet: sheet,
     log: function () { return log.slice(); }
   };
 
@@ -5263,64 +5437,341 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   if(cover){gsap.to(cover,{scale:.94,opacity:.3,transformOrigin:'50% 40%',ease:'none',
     scrollTrigger:{trigger:cover,start:'top top',end:'bottom top',scrub:true}})}
 
-  /* 2. 翻页：角色 → 文字。上一章这页米白纸从下沿卷起、往上翻走，露出压在下面的下一章。
-        纸切成一条条横带，每条比上一条多转一点，连起来就是一张卷起来的纸；
-        明暗按每条纸的朝向算，卷到背面会暗一些；纸下沿在下一章上投一道影子 */
-  (function(){
-    var over=$('persona'),under=$('words');if(!over||!under)return;
-    var N=mobile?12:16,D=Math.PI/180,leaf=document.createElement('div'),sh=document.createElement('div'),strips=[],shades=[],i;
-    leaf.id='tx-leaf';sh.id='tx-leafsh';leaf.setAttribute('aria-hidden','true');sh.setAttribute('aria-hidden','true');
-    for(i=0;i<N;i++){var s=document.createElement('i'),b=document.createElement('b');s.appendChild(b);leaf.appendChild(s);strips.push(s);shades.push(b)}
-    document.body.appendChild(sh);document.body.appendChild(leaf);
-    over.classList.add('tx-over');under.classList.add('tx-under');
-    var H=0,h=0,P=0,OY=0,K=200,TBL=[],base=0,curl=0,ang=[],Y=[],Z=[],on=false;
-    function pose(t){                     // t：0 平铺 → 1 翻走。整页往上转 base，越靠下沿卷得越多（curl）
-      base=108*t*t;curl=t<.55?115*Math.sin(Math.PI/2*t/.55):115*(1-.38*(t-.55)/.45);
-      Y[0]=0;Z[0]=0;
-      for(var k=0;k<N;k++){var x=(k+.5)/N;ang[k]=(base+curl*x*x)*D;Y[k+1]=Y[k]+h*Math.cos(ang[k]);Z[k+1]=Z[k]+h*Math.sin(ang[k])}
-    }
-    function proj(k){return OY+(Y[k]-OY)*P/(P-Z[k])}          // 透视后在屏幕上的高度
-    function lowest(){var m=-1e9,z=0;for(var k=0;k<=N;k++){var q=proj(k);if(q>m){m=q;z=Z[k]}}return [m,z]}
-    function size(){
-      H=leaf.clientHeight||innerHeight;h=H/N;P=Math.max(1200,H*2.3);OY=H;
-      leaf.style.perspective=P+'px';leaf.style.perspectiveOrigin='50% '+OY+'px';
-      strips.forEach(function(s){s.style.height=(h+1.5).toFixed(2)+'px'});
-      TBL=[];var m=H;for(var j=0;j<=K;j++){pose(j/K);m=Math.min(m,lowest()[0]);TBL.push(m)}
-    }
-    function tAt(y){                       // 反查：纸的最低点正好落在 y 时，纸翻到了哪一步
-      if(y>=TBL[0])return 0;if(y<=TBL[K])return 1;
-      var a=0,c=K;while(c-a>1){var m=(a+c)>>1;if(TBL[m]>y)a=m;else c=m}
-      return (a+(TBL[a]-y)/((TBL[a]-TBL[c])||1))/K;
-    }
-    function lum(a){                       // 这条纸比平放时亮多少：光从前上方来，卷到背面会暗
-      var c=Math.cos(a),s=Math.sin(a),d=c>=0?(.6*s+c)/1.166:(-.6*s-c)/1.166*.92;
-      var r=(.62+.38*Math.max(0,d))/.9457;
-      return r<1?'rgba(22,19,15,'+Math.min(.28,(1-r)*.85).toFixed(3)+')':'rgba(255,253,248,'+Math.min(.06,r-1).toFixed(3)+')';
-    }
-    function hide(){if(on){on=false;leaf.style.visibility=sh.style.visibility='hidden'}}
-    function render(p){
-      if(!H)size();
-      if(p<=0||p>=1){hide();return}
-      var x=Math.min(1,p/.94),y=H*(1-Math.pow(x,2.2));   // 纸的最低点：先慢后快，一直落在章节分界线下面，下一章的标题要等纸掀过去才露出来
-      if(y<=1){hide();return}
-      pose(tAt(y));
-      var sy=window.scrollY;
-      for(var k=0;k<N;k++){
-        strips[k].style.transform='translate3d(0,'+Y[k].toFixed(2)+'px,'+Z[k].toFixed(2)+'px) rotateX('+(ang[k]/D).toFixed(3)+'deg)';
-        strips[k].style.backgroundPosition='0 '+(-(sy+k*h)).toFixed(2)+'px';
-        var a0=(base+curl*(k/N)*(k/N))*D,a1=(base+curl*((k+1)/N)*((k+1)/N))*D;
-        shades[k].style.background='linear-gradient('+lum(a0)+','+lum(a1)+')';
+  /* 2. 纸转场：四个章节交界各用一种纸的走法，全跟着滚动走，往回滚就倒着走。
+        进「故事工作台」C 卡片：镜头拉远，这一页成了桌上的一张卡（左右是上一章、下一章的卡），滑到下一张，再推近；
+        进「快速导览」B 卷起来：纸从下沿往里卷，像收一幅卷轴；
+        进「角色设定」D 撕开：先从左往右裂开一道口子，再上半张往上、下半张往下分开；
+        进「写作」A 翻过去：整页连着内容从下沿掀起，往上翻过去。
+        四种共用一套做法：转场一开始，把上一章最后一屏复制到一张纸上（纸上是真内容），
+        下一章先固定在屏幕上垫在下面；每一帧把进度报给音效，配上这种纸的声音 */
+  [['house','workbench','c'],['workbench','tour','b'],['mv','persona','d'],['persona','words','a']].forEach(function(spec){
+    var over=$(spec[0]),under=$(spec[1]),kind=spec[2];if(!over||!under)return;
+    var D=Math.PI/180;
+    function el(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;return e}
+    function docXY(e){var x=0,y=0;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]}
+    // 一个不占地方的记号，贴在下一章上沿。下一章被固定住的时候，转场的位置照样按它来算
+    var mk=el('div','pp-mark');mk.setAttribute('aria-hidden','true');under.parentNode.insertBefore(mk,under);
+    var ph=el('div','pp-mark'),P1=.06,W=0,H=0,top0=0,on=false,R=null,layers=[];
+    ph.setAttribute('aria-hidden','true');
+    function snd(q,x){var S=window.__sfx;if(S&&S.sheet)S.sheet(kind,q,x)}   // 报给音效：这张纸走到哪了
+
+    /* 复制一块内容：去掉 id，已经加载好的图片换成正在显示的那张（没加载的照旧懒加载），画布和视频换成空块；force 时把「滚到才出现」的东西直接摆成出现后的样子 */
+    function cleanClone(src,force){
+      var c=src.cloneNode(true),a=src.querySelectorAll('img'),b=c.querySelectorAll('img'),i;
+      c.removeAttribute('id');
+      [].forEach.call(c.querySelectorAll('[id]'),function(n){n.removeAttribute('id')});
+      for(i=0;i<b.length;i++){var u=a[i].currentSrc||a[i].src;if(u&&a[i].complete&&a[i].naturalWidth){b[i].loading='eager';b[i].decoding='sync';b[i].removeAttribute('srcset');b[i].removeAttribute('sizes');b[i].src=u}}
+      [].forEach.call(c.querySelectorAll('source'),function(n){n.parentNode.removeChild(n)});
+      [].forEach.call(c.querySelectorAll('canvas,video,iframe'),function(n){var d=el('div',n.className);d.style.cssText=n.style.cssText;n.parentNode.replaceChild(d,n)});
+      if(force){
+        [c].concat([].slice.call(c.querySelectorAll('.rv,.lr'))).forEach(function(n){if(n.classList.contains('rv')||n.classList.contains('lr'))n.classList.add('in')});
+        if(c.classList.contains('sec-head'))c.classList.add('drawn');
       }
-      var lo=lowest(),lift=Math.min(1,lo[1]/(H*.3));
-      sh.style.transform='translate3d(0,'+lo[0].toFixed(1)+'px,0) scaleY('+(.1+.9*lift).toFixed(3)+')';
-      sh.style.opacity=((.1+.16*lift)*Math.min(1,p/.06)*Math.min(1,lo[0]/(H*.12))).toFixed(3);
-      if(!on){on=true;leaf.style.visibility=sh.style.visibility='visible'}
+      return c;
     }
-    ScrollTrigger.create({trigger:under,start:'top bottom',end:'top top',scrub:true,
-      onUpdate:function(s){render(s.progress)},onLeave:hide,onLeaveBack:hide,
-      onRefresh:function(s){size();render(s.progress)}});
-    addEventListener('resize',function(){H=0});
-  })();
+    /* 把一章在文档 [top, bottom) 这一段里的内容，按原来的位置复制成一页纸 */
+    function pageOf(sec,top,bottom,pick,force){
+      var pg=el('div','pp-page'),items=[];
+      pg.style.setProperty('--chapter',getComputedStyle(sec).getPropertyValue('--chapter'));
+      [].forEach.call(sec.children,function(ch){if(ch.classList.contains('wrap'))[].push.apply(items,ch.children);else items.push(ch)});
+      items.forEach(function(e){
+        if(pick&&!pick(e))return;
+        var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||cs.position==='fixed'||!e.offsetHeight)return;
+        var g=force?docXY(e).concat([e.offsetWidth,e.offsetHeight]):geo(e,cs),y0=g[1],y1=y0+g[3];if(y1<=top||y0>=bottom)return;   // force：邻章的卡，按排版位置，不管外面的缩放
+        var c=cleanClone(e,force),s=c.style;
+        s.position='absolute';s.left=g[0]+'px';s.top=(y0-top)+'px';s.right=s.bottom='auto';
+        s.width=g[2]+'px';s.height=g[3]+'px';s.margin='0';s.boxSizing='border-box';
+        // 带阴影、旋转、图片的块，画出来比自己的框大一圈，切纸带时多算一点
+        c.__pad=cs.boxShadow!=='none'||cs.filter!=='none'||cs.transform!=='none'||(cs.rotate&&cs.rotate!=='none')||e.querySelector('img,figure')?90:6;
+        pg.appendChild(c);
+      });
+      return pg;
+    }
+    /* A、B 的每条纸带只复制和自己有交集的那几块内容（往下多带 P1 那一段：最开始那一小段，内容会往上走） */
+    function band(page,t,b){
+      var c=page.cloneNode(false);
+      [].forEach.call(page.children,function(ch){var y=parseFloat(ch.style.top),m=ch.__pad||6;if(y+parseFloat(ch.style.height)>t-m&&y<b+m)c.appendChild(ch.cloneNode(true))});
+      return c;
+    }
+    function geo(e,cs){                    // 这块内容在文档里的位置和大小，保留小数（取整会让复制的字错开半个像素）
+      var plain=cs.transform==='none'&&(!cs.translate||cs.translate==='none')&&(!cs.rotate||cs.rotate==='none')&&(!cs.scale||cs.scale==='none');
+      if(plain){var r=e.getBoundingClientRect();return [r.left+window.scrollX,r.top+window.scrollY,r.width,r.height]}
+      var p=docXY(e);return [p[0],p[1],e.offsetWidth,e.offsetHeight];   // 自己带旋转的块，按排版位置算，复制品带着同样的旋转
+    }
+    /* 「文字」固定在屏幕顶上垫着；原来的位置用一块一样高的空白占住，下面的内容一点都不动 */
+    function pin(){
+      var p=docXY(under),cs=getComputedStyle(under),w=under.offsetWidth,s=under.style;
+      ph.style.height=under.offsetHeight+'px';ph.style.marginTop=cs.marginTop;ph.style.marginBottom=cs.marginBottom;
+      under.parentNode.insertBefore(ph,under);
+      s.position='fixed';s.left=p[0]+'px';s.top='0';s.width=w+'px';s.margin='0';
+      under.classList.add('tx-under','pp-paper','pp-hold','pp-holdl');s.backgroundPosition=(-p[0])+'px '+(-p[1])+'px';
+    }
+    function unpin(){
+      if(ph.parentNode)ph.parentNode.removeChild(ph);
+      var s=under.style;['position','left','top','width','margin','backgroundPosition','transform','transformOrigin','clipPath','webkitClipPath'].forEach(function(k){s[k]=''});
+      under.classList.remove('tx-under','pp-paper','pp-hold','pp-holdl','pp-cardon');
+    }
+    /* 下一章开头的两样东西：大标题的字、编号行下面那条线。纸揭到哪样东西，哪样东西才开始升起 / 画出来 */
+    function holds(){
+      var out=[];
+      function add(e,cls){
+        if(!e)return;var r=e.getBoundingClientRect(),x0=r.left,x1=r.right,cs=e.querySelectorAll('.ch');if(r.top>=H)return;
+        if(cs.length){x0=1e9;x1=-1e9;[].forEach.call(cs,function(c){var b=c.getBoundingClientRect();x0=Math.min(x0,b.left);x1=Math.max(x1,b.right)})}
+        out.push({cls:cls,t:r.top,b:r.bottom,x0:x0,x1:x1,done:false});
+      }
+      add(under.querySelector('.lr'),'pp-hold');add(under.querySelector('.sec-head'),'pp-holdl');
+      return out;
+    }
+    function rel(h){if(!h.done){h.done=true;under.classList.remove(h.cls)}}
+    function relAll(){R.hold.forEach(rel)}
+    function relLine(yb){R.hold.forEach(function(h){if(yb<h.b+28)rel(h)})}   // A、B：纸的下沿升到这样东西底下一点点，它就开始出现
+    function on1(self){            // 进入转场：先复制好纸，再把「文字」垫到下面、藏起「角色」，在同一帧里做完
+      W=innerWidth;H=innerHeight;top0=self.start;
+      R=(kind==='a'?buildA:kind==='b'?buildB:kind==='c'?buildC:buildD)();
+      pin();over.style.visibility='hidden';on=true;R.hold=holds();
+    }
+    function off1(){
+      if(!on)return;on=false;
+      layers.forEach(function(l){if(l.parentNode)l.parentNode.removeChild(l)});layers=[];R=null;
+      over.style.visibility='';var wasC=under.classList.contains('pp-cardon');unpin();
+      if(wasC)setTimeout(function(){window.dispatchEvent(new Event('resize'))},30);   // 卡片缩放过，手绘圈重新量一次位置
+    }
+    function upd(self){
+      var p=self.progress;
+      if(p<=0||p>=1){if(on)snd(p>=1?1:0);off1();return}
+      if(!on)on1(self);
+      var off=Math.min(p,P1)*H,q=Math.max(0,(p-P1)/(1-P1));   // 最开始一小段照常滚动，之后纸停住，开始动
+      (kind==='a'?renderA:kind==='b'?renderB:kind==='c'?renderC:renderD)(q,off);
+      snd(q,R.turn);
+    }
+    ScrollTrigger.addEventListener('refreshInit',off1);
+    ScrollTrigger.create({trigger:mk,start:'top bottom',end:'top top',scrub:true,
+      onUpdate:upd,onLeave:off1,onLeaveBack:off1,onRefresh:upd});
+
+    /* 明暗：光从前上方来，转到背面会暗一些。spec=2 时卷筒朝前上方的那一面加一道柔和的高光 */
+    function shade(a,spec){
+      a=a%(2*Math.PI);
+      var c=Math.cos(a),s=Math.sin(a),d=c>=0?(.6*s+c)/1.166:(-.6*s-c)/1.166*.92,r=(.62+.38*Math.max(0,d))/.9457;
+      if(spec===2&&c<0)r+=.15*Math.exp(-Math.pow((a-Math.PI-.3)/.26,2));
+      return r<1?'rgba(22,19,15,'+Math.min(.36,(1-r)*.9).toFixed(3)+')':'rgba(255,253,248,'+Math.min(.2,(r-1)*1.3).toFixed(3)+')';
+    }
+
+    /* A、B 共用：纸切成一条条横带，每条正面是这一页对应的那一条内容，背面是纸背（电脑上能隐约透出反过来的字）。
+       lazy（B 用）：还平着的那一大片用一整张纸（flat）来画；纸带先不装内容，卷到「正面还朝着人」的那一小段才装上，背过去就卸下，
+       这样开头只复制一份内容，不用一下子复制几十份 */
+    function strips(n,ghost,origin,p3,lazy){
+      var h=H/n,ext=H*(1+P1),page=pageOf(over,top0,top0+ext),leaf=el('div','pp-leaf'),P=Math.max(1200,H*2.3),
+          S=[],F=[],E=[],B1=[],B2=[],k,last=null,flat=null;
+      leaf.setAttribute('aria-hidden','true');leaf.style.perspective=P+'px';leaf.style.perspectiveOrigin='50% '+origin+'px';
+      if(p3){leaf.style.transformStyle='preserve-3d';leaf.style.overflow='visible'}   // 卷筒一圈圈叠着，要让浏览器按前后远近来遮挡
+      for(k=0;k<n;k++){
+        var s=el('div','pp-s'),f=el('div','pp-f pp-paper'),e=el('div','pp-e'),b=el('b'),bk=el('div','pp-k pp-paper'),b2=el('b');
+        s.style.height=(h+1.5).toFixed(2)+'px';
+        e.style.top=(-k*h).toFixed(2)+'px';e.style.height=ext.toFixed(0)+'px';if(!lazy)e.appendChild(band(page,k*h,(k+1)*h+1.5+P1*H));
+        f.appendChild(e);f.appendChild(b);
+        bk.style.backgroundPosition=((97+k*13)%360)+'px '+(-(k*h*1.7)).toFixed(1)+'px';
+        if(ghost){var g=el('div','pp-g'),e2=el('div','pp-e');e2.style.top=e.style.top;e2.style.height=e.style.height;e2.appendChild(band(page,k*h,(k+1)*h+1.5+P1*H));g.appendChild(e2);bk.appendChild(g);E.push(e2)}
+        bk.appendChild(b2);s.appendChild(f);s.appendChild(bk);leaf.appendChild(s);
+        S.push(s);F.push(f);E.push(e);B1.push(b);B2.push(b2);last=bk;
+      }
+      if(lazy){
+        // 外框只管露出多少；纸纹和内容在里面那层，跟着最开始那一小段滚动一起走
+        flat=el('div','pp-flat');var fe=el('div','pp-e pp-paper');fe.style.top='0';fe.style.height=ext.toFixed(0)+'px';fe.style.backgroundPosition='0 '+(-top0)+'px';
+        fe.appendChild(page);flat.appendChild(fe);leaf.insertBefore(flat,leaf.firstChild);flat.__in=fe;
+      }
+      F[n-1].style.boxShadow='inset 0 -1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(22,19,15,.09)';   // 纸边
+      last.style.boxShadow='inset 0 1px 0 rgba(255,255,255,.85),inset 0 2px 0 rgba(22,19,15,.09)';
+      var sh=el('div','pp-sh');sh.setAttribute('aria-hidden','true');sh.style.opacity='0';
+      document.body.appendChild(sh);document.body.appendChild(leaf);layers.push(sh,leaf);
+      return {n:n,h:h,P:P,OY:origin,leaf:leaf,sh:sh,S:S,F:F,E:E,B1:B1,B2:B2,Y:[0],Z:[0],ang:[],v:true,off:-1,flat:flat,page:page,C:[],on:[]};
+    }
+    function texOff(off){                   // 最开始那一小段，纸上的内容和纸纹跟着滚动走
+      if(R.off===off)return;R.off=off;
+      var tr='translate3d(0,'+(-off).toFixed(2)+'px,0)';
+      R.E.forEach(function(e){e.style.transform=tr});
+      R.F.forEach(function(f,k){f.style.backgroundPosition='0 '+(-(top0+off+k*R.h)).toFixed(2)+'px'});
+    }
+    function proj(k){return R.OY+(R.Y[k]-R.OY)*R.P/(R.P-R.Z[k])}
+    function lowest(){var m=-1e9,z=0;for(var k=0;k<=R.n;k++){var q=proj(k);if(q>m){m=q;z=R.Z[k]}}return [m,z]}
+    function vis(v){if(R.v===v)return;R.v=v;R.leaf.style.visibility=R.sh.style.visibility=v?'':'hidden'}
+    function draw(spec){
+      for(var k=0;k<R.n;k++){
+        R.S[k].style.transform='translate3d(0,'+R.Y[k].toFixed(2)+'px,'+R.Z[k].toFixed(2)+'px) rotateX('+(R.ang[k]/D).toFixed(3)+'deg)';
+        var a0=k?(R.ang[k-1]+R.ang[k])/2:R.ang[0],a1=k<R.n-1?(R.ang[k]+R.ang[k+1])/2:R.ang[k],c0=shade(a0,spec),c1=shade(a1,spec);
+        R.B1[k].style.background='linear-gradient('+c0+','+c1+')';
+        R.B2[k].style.background='linear-gradient('+c1+','+c0+')';
+      }
+    }
+
+    /* A 翻过去：整页往上转，越靠下沿卷得越多，翻到顶上露出纸背 */
+    function poseA(t){
+      var base=108*t*t,curl=t<.55?115*Math.sin(Math.PI/2*t/.55):115*(1-.38*(t-.55)/.45);
+      for(var k=0;k<R.n;k++){var x=(k+.5)/R.n;R.ang[k]=(base+curl*x*x)*D;R.Y[k+1]=R.Y[k]+R.h*Math.cos(R.ang[k]);R.Z[k+1]=R.Z[k]+R.h*Math.sin(R.ang[k])}
+    }
+    function buildA(){
+      var keep=R;R=strips(mobile?18:26,!mobile,H);
+      var K=200,m=H,j;R.K=K;R.TBL=[];
+      for(j=0;j<=K;j++){poseA(j/K);m=Math.min(m,lowest()[0]);R.TBL.push(m)}
+      var out=R;R=keep;return out;
+    }
+    function tAt(y){
+      var T=R.TBL,K=R.K;if(y>=T[0])return 0;if(y<=T[K])return 1;
+      var a=0,c=K;while(c-a>1){var m=(a+c)>>1;if(T[m]>y)a=m;else c=m}
+      return (a+(T[a]-y)/((T[a]-T[c])||1))/K;
+    }
+    function renderA(q,off){
+      texOff(off);
+      var x=Math.min(1,q/.94),y=H*(1-Math.pow(x,1.4));
+      if(y<=1){vis(false);relAll();return}
+      vis(true);poseA(tAt(y));draw(false);
+      var lo=lowest(),lift=Math.min(1,lo[1]/(H*.3));
+      R.sh.style.transform='translate3d(0,'+lo[0].toFixed(1)+'px,0) scaleY('+(.12+.88*lift).toFixed(3)+')';
+      R.sh.style.opacity=((.16+.24*lift)*Math.min(1,q/.05)*Math.min(1,lo[0]/(H*.12))).toFixed(3);
+      relLine(lo[0]);
+    }
+
+    /* B 卷起来：像收一幅卷轴。纸从下沿往里卷，卷得越多卷筒越粗，卷筒一路往上走，把内容一行行收进去；
+          卷筒外面是纸背，光从上面来，上亮下暗，底下在下一章上投一道影子 */
+    function buildB(){
+      var keep=R;R=strips(mobile?52:56,false,H/2,true,true);      // 卷着的时候背面看不清，不叠反字
+      R.r=Math.max(30,Math.min(48,H*.045));R.k=5;R.th=[];          // r：最里面一圈的半径；k：每多卷一圈，半径加几像素（纸的厚度）
+      R.out=R.r+R.k*thAt(H)/(2*Math.PI);                            // 整张纸卷完以后的半径
+      var out=R;R=keep;return out;
+    }
+    function thAt(d){var a=R.k/(4*Math.PI);return d<=0?0:(-R.r+Math.sqrt(R.r*R.r+4*a*d))/(2*a)}   // 从卷心往外量 d 这么长的纸，绕了多少角度
+    function poseB(c){                      // c：纸和卷筒相切的那条线（页面坐标），从下沿一路往上走，最后走出屏幕
+      var L=Math.min(H,H-c),T=thAt(L),ro=R.r+R.k*T/(2*Math.PI),extra=c<0?-c/ro:0,k,s,f,rho,t;
+      for(k=0;k<=R.n;k++){
+        s=k*R.h;
+        if(s<=c){R.Y[k]=s;R.Z[k]=0;R.th[k]=0;continue}
+        f=thAt(H-s);rho=R.r+R.k*f/(2*Math.PI);t=T-f+extra;        // 越靠下沿的纸卷在越里面
+        R.Y[k]=c+rho*Math.sin(t);R.Z[k]=ro-rho*Math.cos(t);R.th[k]=t;
+      }
+      for(k=0;k<R.n;k++)R.ang[k]=Math.atan2(R.Z[k+1]-R.Z[k],R.Y[k+1]-R.Y[k]);
+      R.ro=ro;R.turn=T+extra;               // 卷筒一共转了多少（音效每转半圈「嗒」一下）
+    }
+    function renderB(q,off){
+      texOff(off);
+      var c=H-(H+1.7*R.out)*q;poseB(c);
+      var lo=lowest();
+      if(lo[0]<=0){vis(false);relAll();return}
+      vis(true);
+      var kc=Math.max(0,Math.floor(c/R.h)+1),cut=Math.min(R.n,kc)*R.h;   // 第 kc 条往下都卷进去了；上面平的 [0, cut) 由 flat 一整张画
+      var hide=Math.max(0,H-cut-1),fo=hide-off;   // 只露出 [0, cut)：外框往上挪 hide，里面的内容往下挪同样多，只动位置不用重画
+      if(R.fc!==hide){R.fc=hide;R.flat.style.visibility=cut>0?'':'hidden';R.flat.style.transform='translate3d(0,'+(-hide).toFixed(2)+'px,0)'}
+      if(R.fo!==fo){R.fo=fo;R.flat.__in.style.transform='translate3d(0,'+fo.toFixed(2)+'px,0)'}
+      for(var k=0;k<R.n;k++){
+        var up=k>=kc,need=up&&R.th[k]<2.4;    // 卷过大约 140° 正面就背过去了（还会被外面一圈挡住），内容卸下
+        if(R.S[k].__up!==up){R.S[k].__up=up;R.S[k].style.visibility=up?'':'hidden'}
+        if(need!==!!R.on[k]){
+          R.on[k]=need;
+          if(need)R.E[k].appendChild(R.C[k]||(R.C[k]=band(R.page,k*R.h,(k+1)*R.h+1.5+P1*H)));
+          else if(R.C[k]&&R.C[k].parentNode)R.C[k].parentNode.removeChild(R.C[k]);
+        }
+        if(!up)continue;
+        R.S[k].style.transform='translate3d(0,'+R.Y[k].toFixed(2)+'px,'+R.Z[k].toFixed(2)+'px) rotateX('+(R.ang[k]/D).toFixed(3)+'deg)';
+        var c0=shade(R.th[k],2),c1=shade(R.th[k+1],2);
+        R.B1[k].style.background='linear-gradient('+c0+','+c1+')';R.B2[k].style.background='linear-gradient('+c1+','+c0+')';
+      }
+      var pres=Math.min(1,(H-c)/(Math.PI*R.r));
+      R.sh.style.transform='translate3d(0,'+(lo[0]-2).toFixed(1)+'px,0) scaleY('+(.2+.16*pres).toFixed(3)+')';
+      R.sh.style.opacity=(.36*pres*Math.min(1,lo[0]/(H*.1))).toFixed(3);
+      relLine(lo[0]);
+    }
+
+    /* C 卡片：镜头拉远，这一页成了桌上的一张卡（左右还有上一章、下一章的卡），滑到下一张，再推近 */
+    function buildC(){
+      var out={S:mobile?.6:.46,X:W*1.1,cards:[],off:-1};
+      var desk=el('div','pp-desk');desk.setAttribute('aria-hidden','true');desk.style.backgroundPosition='0 0,0 '+(-top0)+'px';
+      document.body.appendChild(desk);layers.push(desk);
+      function sec(e,dir){do{e=dir<0?e.previousElementSibling:e.nextElementSibling}while(e&&!(e.tagName==='SECTION'&&e.id));return e}
+      function card(content,x,rot,cls,bgTop){
+        var c=el('div','pp-card pp-paper'+(cls?' '+cls:''));c.setAttribute('aria-hidden','true');
+        c.style.backgroundPosition='0 '+(-bgTop)+'px';if(content)c.appendChild(content);
+        document.body.appendChild(c);layers.push(c);out.cards.push({el:c,x:x,rot:rot});return c;
+      }
+      var heads=function(e){return e.classList.contains('sec-head')||/^H[12]$/.test(e.tagName)},pv=sec(over,-1),nx=sec(under,1),t;
+      if(pv){t=docXY(pv)[1];card(pageOf(pv,t,t+H,heads,true),-out.X,-2.2,'',t)}
+      if(nx){t=docXY(nx)[1];card(pageOf(nx,t,t+H,heads,true),2*out.X,1.8,'',t)}
+      var sh=el('div','pp-cardsh');sh.setAttribute('aria-hidden','true');document.body.appendChild(sh);layers.push(sh);out.wsh=sh;
+      out.pc=card(pageOf(over,top0,top0+H*(1+P1)),0,-1.2,'pp-top',top0);out.pcPage=out.pc.firstChild;
+      return out;
+    }
+    function camC(q){                       // 镜头：拉远 → 平移到下一张 → 推近
+      var a=.32,b=.68,S=R.S,u;
+      if(q<a){u=ease(q/a);return [1-(1-S)*u,0]}
+      if(q<b){u=ease((q-a)/(b-a));return [S*(1-.06*Math.sin(Math.PI*u)),R.X*u]}
+      u=ease((q-b)/(1-b));return [S+(1-S)*u,R.X];
+    }
+    function renderC(q,off){
+      if(!R.init){R.init=true;var s=under.style;under.classList.add('pp-cardon');s.transformOrigin=(W/2)+'px '+(H/2)+'px';
+        s.clipPath='inset(0 0 '+Math.max(0,under.offsetHeight-H)+'px 0)'}
+      if(R.off!==off){R.off=off;if(R.pcPage)R.pcPage.style.transform='translate3d(0,'+(-off).toFixed(2)+'px,0)';R.pc.style.backgroundPosition='0 '+(-(top0+off)).toFixed(2)+'px'}
+      var cm=camC(q),z=cm[0],cx=cm[1],zz=Math.min(1,Math.max(0,(1-z)/(1-R.S)));
+      function tf(x,rot){return 'translate3d('+((x-cx)*z).toFixed(2)+'px,0,0) scale('+z.toFixed(4)+') rotate('+(rot*zz).toFixed(3)+'deg)'}
+      R.cards.forEach(function(c){c.el.style.transform=tf(c.x,c.rot)});
+      var wt=tf(R.X,1.4);under.style.transform=wt;R.wsh.style.transform=wt;
+      if(q>=.5)relAll();                    // 「文字」这张卡滑到一半，标题升起来
+    }
+
+    /* D 撕开：先从左往右裂开一道口子，再上半张往上、下半张往下分开，撕口带一道白毛边 */
+    function buildD(){
+      var ext=H*(1+P1),pageT=pageOf(over,top0,top0+ext),pageB=pageT.cloneNode(true),seed=20251210,i;
+      function rnd(){seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
+      var n=mobile?34:66,pts=[];
+      for(i=0;i<=n;i++){var x=-12+(W+24)*i/n,u=x/W;pts.push([x,H*(.47+.08*u)+H*.026*Math.sin(u*5.2+.9)+H*.011*Math.sin(u*13.7+2.1)+(rnd()-.5)*(i%3?6:15)])}
+      function poly(list){return 'polygon('+list.map(function(p){return p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')'}
+      var rev=pts.slice().reverse(),TL=[[-30,-30],[W+30,-30]],BL=[[W+30,H+30],[-30,H+30]];
+      var fT=rev.map(function(p){return [p[0],p[1]+1.5+rnd()*4.8]}),fB=pts.map(function(p){return [p[0],p[1]-.6-rnd()*2.4]});
+      function half(page,clip,fclip,org){
+        var w=el('div','pp-half'),fr=el('div','pp-fringe'),ct=el('div','pp-paper');w.setAttribute('aria-hidden','true');
+        fr.style.webkitClipPath=fr.style.clipPath=fclip;ct.style.webkitClipPath=ct.style.clipPath=clip;
+        ct.style.backgroundPosition='0 '+(-top0)+'px';ct.appendChild(page);w.appendChild(fr);w.appendChild(ct);w.style.transformOrigin=org;
+        document.body.appendChild(w);layers.push(w);return {w:w,fr:fr,ct:ct,pg:page};
+      }
+      var bot=half(pageB,poly(pts.concat(BL)),poly(fB.concat(BL)),'70% 100%');
+      var top=half(pageT,poly(TL.concat(rev)),poly(TL.concat(fT)),'30% 0');
+      var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L');
+      svg.setAttribute('class','pp-crack');svg.setAttribute('aria-hidden','true');svg.setAttribute('width',W);svg.setAttribute('height',H);
+      svg.innerHTML='<path d="'+d+'" pathLength="1" fill="none" stroke="#FFFEF9" stroke-width="2.6" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 1.8)"/>'+
+        '<path d="'+d+'" pathLength="1" fill="none" stroke="rgba(22,19,15,.62)" stroke-width="1.15" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
+      document.body.appendChild(svg);layers.push(svg);
+      return {top:top,bot:bot,svg:svg,paths:svg.querySelectorAll('path'),pts:pts,off:-1,ph:-1};
+    }
+    function relTear(e){                    // D：上半张往上、下半张往下，哪样东西被让出来，哪样东西开始出现
+      var a1=-3.2*e*D,s1=1+.025*e,y1=-(H*.62+80)*e,o1=.3*W,a2=2.4*e*D,y2=(H*.6+80)*e,o2=.7*W;
+      R.hold.forEach(function(h){
+        if(h.done)return;
+        var lo=1e9,hi=-1e9,upT=1e9,dnB=-1e9;
+        R.pts.forEach(function(p){
+          if(p[0]<h.x0-16||p[0]>h.x1+16)return;
+          lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);
+          upT=Math.min(upT,y1+s1*(Math.sin(a1)*(p[0]-o1)+Math.cos(a1)*p[1]));          // 上半张撕口的最高处
+          dnB=Math.max(dnB,H+y2+Math.sin(a2)*(p[0]-o2)+Math.cos(a2)*(p[1]-H));         // 下半张撕口的最低处
+        });
+        if(lo===1e9||(h.b>lo&&h.t<hi))rel(h);   // 正好跨在撕口上：一分开就出现
+        else if(h.b<=lo){if(upT<h.b+28)rel(h)}  // 在撕口上面：等上半张让开
+        else if(dnB>h.t-28)rel(h);              // 在撕口下面：等下半张让开
+      });
+    }
+    function renderD(q,off){
+      if(R.off!==off){R.off=off;var tr='translate3d(0,'+(-off).toFixed(2)+'px,0)',bp='0 '+(-(top0+off)).toFixed(2)+'px';
+        [R.top,R.bot].forEach(function(h){h.pg.style.transform=tr;h.ct.style.backgroundPosition=bp})}
+      var a=.24;
+      if(q<a){                              // 裂口从左边往右走
+        if(R.ph!==0){R.ph=0;R.svg.style.visibility='';R.top.fr.style.visibility=R.bot.fr.style.visibility='hidden';
+          R.top.w.style.transform=R.bot.w.style.transform=R.top.w.style.filter=R.bot.w.style.filter=''}
+        var o=(1-q/a).toFixed(4);R.paths[0].style.strokeDashoffset=R.paths[1].style.strokeDashoffset=o;
+        return;
+      }
+      if(R.ph!==1){R.ph=1;R.svg.style.visibility='hidden';R.top.fr.style.visibility=R.bot.fr.style.visibility=''}
+      var e=ease((q-a)/(1-a));
+      R.top.w.style.transform='translate3d('+(-W*.012*e).toFixed(1)+'px,'+(-(H*.62+80)*e).toFixed(1)+'px,0) rotate('+(-3.2*e).toFixed(3)+'deg) scale('+(1+.025*e).toFixed(4)+')';
+      R.bot.w.style.transform='translate3d('+(W*.01*e).toFixed(1)+'px,'+((H*.6+80)*e).toFixed(1)+'px,0) rotate('+(2.4*e).toFixed(3)+'deg)';
+      R.top.w.style.filter=R.bot.w.style.filter='drop-shadow(0 '+(3+9*e).toFixed(1)+'px '+(5+16*e).toFixed(1)+'px rgba(22,19,15,'+(.12+.2*e).toFixed(3)+'))';
+      relTear(e);
+    }
+  });
 
   /* 3. 遮罩转场：电脑上进入 House 时，画面从一格一格的方块里揭开（参考 SVG 遮罩转场的格子图案） */
   function maskReveal(sec,kind,el){
