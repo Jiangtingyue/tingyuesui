@@ -2426,9 +2426,9 @@ html,body{overflow-x:clip}
   <div class="wrap">
 
     <div class="facts">
-      <div class="rv"><div class="v">21</div><div class="c">个版本，两个月内迭代</div></div>
+      <div class="rv"><div class="v">22</div><div class="c">个版本，7 月至今</div></div>
       <div class="rv"><div class="v">147</div><div class="c">个服务端模块</div></div>
-      <div class="rv"><div class="v">259</div><div class="c">项自动化回归测试</div></div>
+      <div class="rv"><div class="v">423</div><div class="c">项自动化回归测试</div></div>
       <div class="rv"><div class="v">91.8<small>%</small></div><div class="c">请求缓存命中率</div></div>
       <div class="rv"><div class="v">47</div><div class="c">份逐版审计与设计文档</div></div>
     </div>
@@ -2469,10 +2469,10 @@ html,body{overflow-x:clip}
     <div class="prologue">
     <h3 class="rv" style="font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.5;margin-top:14px;max-width:26em">开发中遇到了<span class="rn" data-rn="underline">四个主要问题</span>。</h3>
     <div class="problems stack">
-      <div class="card" style="--i:0"><span class="label"><span>Problem 01</span></span><span class="big-no">01</span><h4>长对话遗忘</h4><div class="body"><p class="feel">对话变长以后，早期内容会被忘掉。</p><p class="fix">聊得太久的部分，整理成一段段带出处的摘录，回复前在整段对话里找相关的记忆。每条记忆都能找到原始消息。</p></div></div>
+      <div class="card" style="--i:0"><span class="label"><span>Problem 01</span></span><span class="big-no">01</span><h4>长对话遗忘</h4><div class="body"><p class="feel">对话变长以后，早期内容会被忘掉。</p><p class="fix">聊得太久的部分，整理成一段段带出处的摘录，回复前在整段对话里找相关的记忆。这个窗口里找不到的，再去别的窗口找用户说过的原话。每条记忆都能找到原始消息。</p></div></div>
       <div class="card" style="--i:1"><span class="label"><span>Problem 02</span></span><span class="big-no">02</span><h4>记忆混淆</h4><div class="body"><p class="feel">模型会把自己说过的话当成用户说的。</p><p class="fix">按说话人分开存储，用户和模型的内容不再混在一起。</p></div></div>
       <div class="card" style="--i:2"><span class="label"><span>Problem 03</span></span><span class="big-no">03</span><h4>情绪影响记忆</h4><div class="body"><p class="feel">一次情绪波动会长期影响后面的对话。</p><p class="fix">情绪和事实分开存放，情绪不写入长期记录。</p></div></div>
-      <div class="card" style="--i:3"><span class="label"><span>Problem 04</span></span><span class="big-no">04</span><h4>费用过高</h4><div class="body"><p class="feel">对话变长以后，每轮费用跟着上涨，而且看不到明细。</p><p class="fix">优化缓存，命中率 91.8%。费用按对话和后台分开显示。</p></div></div>
+      <div class="card" style="--i:3"><span class="label"><span>Problem 04</span></span><span class="big-no">04</span><h4>费用过高</h4><div class="body"><p class="feel">对话变长以后，每轮费用跟着上涨，而且看不到明细。</p><p class="fix">优化缓存，命中率 91.8%。费用按对话和后台分开显示。后来查了用 Claude 订阅聊天的记录，65% 的缓存写入来自 37 次整段重写，现在重写时只带够用的那部分历史。</p></div></div>
     </div>
     </div>
 
@@ -2490,10 +2490,10 @@ html,body{overflow-x:clip}
             <div class="xv-plate p3" data-i="3"><i>04 · PROMPT</i></div>
             <div class="xv-plate p4" data-i="4"><i>05 · MODEL</i></div>
           </div>
-          <div class="xv-cap">HOUSE v21 · EXPLODED VIEW · 5 LAYERS</div>
+          <div class="xv-cap">HOUSE v22 · EXPLODED VIEW · 5 LAYERS</div>
         </div>
         <ol class="xv-list">
-          <li data-i="0" tabindex="0"><b><em>01</em>界面</b><span>SwiftUI 原生界面，晴天、雨天、水波三种场景可以随时切换。</span></li>
+          <li data-i="0" tabindex="0"><b><em>01</em>界面</b><span>SwiftUI 原生界面，晴天、雨天、水波三种场景可以随时切换。iPhone 和 Apple Watch 端正在开发。</span></li>
           <li data-i="1" tabindex="0"><b><em>02</em>本地后端</b><span>用 FastAPI 写的，负责找记忆、拼提示词和记账，全在自己的电脑上运行。</span></li>
           <li data-i="2" tabindex="0"><b><em>03</em>记忆</b><span>分四层存在本机的 SQLite 里。事实只从用户的原话里提取，每条都能查到出处。</span></li>
           <li data-i="3" tabindex="0"><b><em>04</em>提示词</b><span>系统提示和人设放在前面走缓存，命中率 91.8%。每一轮发了什么都能打开核对。</span></li>
@@ -2553,7 +2553,7 @@ html,body{overflow-x:clip}
         <div class="jr-steps">
           <div class="jr-step" data-step="1"><span class="jr-no">01</span><h4>按下发送</h4><p>消息从聊天界面交给本机的后端。界面用 SwiftUI 重做过，发消息和接收回复仍由藏在界面下面的原网页完成。这部分逻辑已经跑稳，重做界面时没有跟着重写。</p></div>
           <div class="jr-step" data-step="2"><span class="jr-no">02</span><h4>原样存档</h4><p>这句话先原封不动地存进原文档案。之后的所有记忆，都记着它的消息编号。</p></div>
-          <div class="jr-step" data-step="3"><span class="jr-no">03</span><h4>找相关的记忆</h4><p>后端在三处同时查：整个窗口的总账、用户说过的事实、最近的对话要点。限时 3 秒，超时就用本地的保底查找。</p></div>
+          <div class="jr-step" data-step="3"><span class="jr-no">03</span><h4>找相关的记忆</h4><p>后端在几处同时查：整个窗口的总账、用户说过的事实、最近的对话要点；这个窗口里找不到的，再去别的窗口找用户说过的原话。限时 3 秒，超时就用本地的保底查找。</p></div>
           <div class="jr-step" data-step="4"><span class="jr-no">04</span><h4>对回原话</h4><p>找到的事实要和原消息逐字核对，原话的校验值也要对上。对不上的，不会带进这一轮。</p></div>
           <div class="jr-step" data-step="5"><span class="jr-no">05</span><h4>拼成这一轮的提示词</h4><p>系统提示、人设和历史对话每轮基本不变，放在前面走缓存；找到的记忆放在最后。这也是缓存命中率能到 91.8% 的原因之一。</p></div>
           <div class="jr-step" data-step="6"><span class="jr-no">06</span><h4>发给模型</h4><p>只把这一轮需要的内容发出去。House 接了 6 种模型服务，可以随时切换。回复回到聊天界面。</p></div>
@@ -2566,10 +2566,10 @@ html,body{overflow-x:clip}
       <p class="label rv">Memory · 记忆是怎么工作的</p>
       <h3 class="rv" style="font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.5;margin-top:14px;max-width:26em">这套记忆只用用户说过的原话，<span class="rn-key">每一条都能查到出处</span>。</h3>
       <div class="readme rv"><i class="binder" aria-hidden="true"></i>
-        <div class="readme-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">MEMORY.md</span><span class="meta">House · v21</span></div>
+        <div class="readme-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">MEMORY.md</span><span class="meta">House · v22</span></div>
         <div class="readme-body">
           <h4>House 记忆架构</h4>
-          <p class="readme-lead">记忆分四层存在本机。长期事实只从用户的原话里提取，每条都记着来源消息编号；回复前找到的内容会先核对原话，对不上的不会带进对话。</p>
+          <p class="readme-lead">记忆分四层存在本机。长期事实只从用户的原话里提取，每条都记着来源消息编号；回复前找到的内容会先核对原话，对不上的不会带进对话。对话里还看得到的内容不再重复带。回放 17 轮真实对话，改之前有 7 轮重复带了约 3300 字，改之后是 0。</p>
           <div class="badges"><span class="badge"><span>存储</span><span>本机 SQLite</span></span><span class="badge"><span>召回</span><span>≤ 3 秒</span></span><span class="badge k"><span>事实</span><span>带原话出处</span></span><span class="badge"><span>缓存命中</span><span>91.8%</span></span><span class="badge"><span>模型调用</span><span>仅判断事实</span></span></div>
 
           <h5>四层存储</h5>
@@ -2577,7 +2577,7 @@ html,body{overflow-x:clip}
             <thead><tr><th>层</th><th>存什么</th><th>谁的话</th><th>用在哪</th></tr></thead>
             <tbody>
               <tr><td>原文档案</td><td>每条消息原样保存，永不修改</td><td>双方</td><td>用户要原话时直接调取，其他层都指向它</td></tr>
-              <tr><td>会话总账</td><td>边界、决定、约定、偏好等要点</td><td>双方，标明谁说的</td><td>回复前的整窗索引和最近总账</td></tr>
+              <tr><td>会话总账</td><td>边界、决定、约定、偏好等要点</td><td>双方，标明谁说的</td><td>回复前的整窗索引和最近总账，也用来跨窗口找用户原话</td></tr>
               <tr><td>原子事实</td><td>一条条可核对的事实，附原话和消息编号</td><td>只有用户</td><td>回复前的事实召回</td></tr>
               <tr><td>检索库</td><td>切好的片段、标签和向量</td><td>双方，角色的话权重更低</td><td>记忆馆搜索</td></tr>
             </tbody>
@@ -2593,11 +2593,13 @@ html,body{overflow-x:clip}
           <h5>设计取舍</h5>
           <ul class="readme-dos">
             <li class="yes">每条记忆都能对回原话</li>
-            <li class="no">只在当前这段对话里查找</li>
-            <li class="yes">用户改口时，旧的标为失效，不删</li>
             <li class="no">不按情绪加权，也不随时间衰减</li>
-            <li class="yes">找记忆全在本机完成</li>
+            <li class="yes">用户改口时，旧的标为失效，不删</li>
             <li class="no">主聊天不用向量检索</li>
+            <li class="yes">找记忆全在本机完成</li>
+            <li class="no">够不上门槛的不硬塞</li>
+            <li class="yes">新窗口也能接上别的窗口里用户说过的话</li>
+            <li class="no">不把模型说过的话带到别的窗口</li>
           </ul>
         </div>
       </div>
@@ -2627,7 +2629,7 @@ html,body{overflow-x:clip}
       <thead><tr><th>维度</th><th>猫箱</th><th>星野</th><th>酒馆 SillyTavern</th><th class="me">House</th></tr></thead>
       <tbody>
         <tr><td>数据归属</td><td><span class="dot o">○</span> 平台</td><td><span class="dot o">○</span> 平台</td><td><span class="dot f">●</span> 用户</td><td class="me"><span class="dot f">●</span> 用户，不出设备</td></tr>
-        <tr><td>长程记忆</td><td><span class="dot h">◐</span> 会员权益</td><td><span class="dot h">◐</span> 会员权益</td><td><span class="dot h">◐</span> 手动维护世界书</td><td class="me"><span class="dot f">●</span> 整窗检索，每条可溯源</td></tr>
+        <tr><td>长程记忆</td><td><span class="dot h">◐</span> 会员权益</td><td><span class="dot h">◐</span> 会员权益</td><td><span class="dot h">◐</span> 手动维护世界书</td><td class="me"><span class="dot f">●</span> 整窗和跨窗口检索，每条可溯源</td></tr>
         <tr><td>记忆可溯源</td><td><span class="dot o">○</span> 不可见</td><td><span class="dot o">○</span> 不可见</td><td><span class="dot h">◐</span> 条目可见</td><td class="me"><span class="dot f">●</span> 定位到原始消息编号</td></tr>
         <tr><td>状态与事实隔离</td><td><span class="dot o">○</span> 未区分</td><td><span class="dot o">○</span> 未区分</td><td><span class="dot o">○</span> 摘要固化情绪</td><td class="me"><span class="dot f">●</span> 分库存放</td></tr>
         <tr><td>成本可见</td><td>订阅制</td><td>订阅制</td><td><span class="dot o">○</span> 无计量</td><td class="me"><span class="dot f">●</span> 分项实时计量</td></tr>
@@ -2639,14 +2641,14 @@ html,body{overflow-x:clip}
 
     <div class="metrics">
       <div class="receipt-wrap rv"><div class="receipt">
-        <div class="rc-head"><b>HOUSE · 验收单</b><span>NO.0021　2026-09</span><span>LOCAL-FIRST · QA</span></div>
+        <div class="rc-head"><b>HOUSE · 验收单</b><span>NO.0022　2026-12</span><span>LOCAL-FIRST · QA</span></div>
         <ul>
-        <li><b>34</b><span>个测试文件。大部分不需要调用模型就能运行。</span></li>
+        <li><b>41</b><span>个测试文件。大部分不需要调用模型就能运行。</span></li>
         <li><b>3</b><span>遍验收。重要改动都检查三遍，每个版本都做自检。</span></li>
         <li><b>0</b><span>条数据丢失。21 个版本升级过程中数据完整保留。</span></li>
         <li><b>6</b><span>种模型接入，包括 OpenAI、Anthropic、Kimi、GLM、OpenRouter 和 DeepSeek。</span></li>
       </ul>
-        <div class="rc-foot"><div class="rc-sum"><span>合计</span><span>21 个版本 · 259 项测试</span></div><p>THANK YOU FOR READING</p><i class="rc-bar" aria-hidden="true"></i><small>* 未验证的功能已在文档中单独注明</small></div>
+        <div class="rc-foot"><div class="rc-sum"><span>合计</span><span>22 个版本 · 423 项测试</span></div><p>THANK YOU FOR READING</p><i class="rc-bar" aria-hidden="true"></i><small>* 未验证的功能已在文档中单独注明</small></div>
       </div></div>
       <div class="rv val-box">
         <svg class="stamp-v" viewBox="0 0 140 140" aria-hidden="true"><defs>
@@ -2657,9 +2659,9 @@ html,body{overflow-x:clip}
             <circle cx="70" cy="70" r="64" stroke-width="3.2"/><circle cx="70" cy="70" r="56" stroke-width="1.2"/>
             <rect x="12" y="56" width="116" height="28" fill="currentColor" stroke="none"/>
             <text font-family="SF Mono,Menlo,monospace" font-size="9.5" letter-spacing="2.4" fill="currentColor" stroke="none"><textPath href="#arcT" startOffset="50%" text-anchor="middle">HOUSE · QA PASSED</textPath></text>
-            <text font-family="SF Mono,Menlo,monospace" font-size="8.5" letter-spacing="1.6" fill="currentColor" stroke="none"><textPath href="#arcB" startOffset="50%" text-anchor="middle">34 FILES · 259 TESTS</textPath></text>
+            <text font-family="SF Mono,Menlo,monospace" font-size="8.5" letter-spacing="1.6" fill="currentColor" stroke="none"><textPath href="#arcB" startOffset="50%" text-anchor="middle">41 FILES · 423 TESTS</textPath></text>
             <text x="70" y="75.5" text-anchor="middle" font-family="Didot,Bodoni 72,Georgia,serif" font-size="17" font-weight="700" letter-spacing="2.5" fill="#f6efe2" stroke="none">VERIFIED</text>
-            <text x="70" y="104" text-anchor="middle" font-family="PingFang SC,Songti SC,serif" font-size="9" letter-spacing="3" fill="currentColor" stroke="none">已验证 · 2026.09</text>
+            <text x="70" y="104" text-anchor="middle" font-family="PingFang SC,Songti SC,serif" font-size="9" letter-spacing="3" fill="currentColor" stroke="none">已验证 · 2026.12</text>
           </g></svg>
         <p class="label" style="margin-bottom:16px">Validation · 验证</p>
         <p style="font-size:clamp(20px,1.9vw,26px);line-height:1.7;font-weight:600">没有验证过的功能，<br>会<span class="rn" data-rn="circle">单独标注</span>出来。</p>
@@ -3313,7 +3315,7 @@ html,body{overflow-x:clip}
     '视觉设计':['我用 Figma 独立设计了 House 的全部界面，做了三版迭代。这个网站的视觉也是我定的。','#house','查看 House'],
     '视频制作':['我用可灵 AI 独立完成了一支 3 分 20 秒的 MV，播放 2.8 万。我的专业是广播电视编导，会拍摄和剪辑。','#mv','查看 MV'],
     '内容写作':['我是番茄小说签约作者，也在知乎、微博和 LOFTER 写内容。16 岁时写的知乎回答阅读 15.9 万。','#words','查看写作'],
-    'AI 协作开发':['我用 Claude Code 和 Codex 协作开发了 House。两个月做了 21 个版本，有 259 项自动化测试。','#house','查看 House']};
+    'AI 协作开发':['我用 Claude Code 和 Codex 协作开发了 House。两个月做了 21 个版本，现在是第 22 版，有 423 项自动化测试。','#house','查看 House']};
   function morph(html){
     var h0=card.offsetHeight;card.style.height=h0+'px';stage.classList.add('fade');
     setTimeout(function(){
