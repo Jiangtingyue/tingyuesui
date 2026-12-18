@@ -2291,6 +2291,154 @@ html,body{overflow-x:clip}
   .hv-us .hv-tabs{display:none}
 }
 @media (max-width:900px){.hv-grid{grid-template-columns:minmax(0,1fr)}.hv-fig{max-width:560px;justify-self:center;width:100%}}
+
+/* ---------- 12-18：House 回放、设计稿、九格柜；工作台试写；N°03 模型评测 ---------- */
+#evaluation{--chapter:#6B7340;--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme="onyx"] #evaluation{--chapter:#B9C08A}
+.nx-h{font-size:clamp(23px,2.3vw,32px);font-weight:600;line-height:1.55;margin-top:14px;max-width:24em}
+.nx-p{font-size:clamp(15.5px,1.2vw,17px);line-height:2;color:var(--ink-2);max-width:34em;margin-top:18px}
+.nx-tabs{display:flex;flex-wrap:wrap;gap:6px 24px;font-family:var(--sans);font-size:13px;letter-spacing:.12em}
+.nx-tabs button{font:inherit;letter-spacing:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 0 5px;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.nx-tabs button:hover{color:var(--ink)}
+.nx-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.nx-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* House · 17 轮回放 */
+.rp{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,84px);align-items:center;margin:clamp(90px,14vh,150px) 0}
+.rp-led{position:relative;background:var(--paper);box-shadow:var(--shadow);padding:34px 32px 20px;transform:rotate(.7deg)}
+.rp-led>.label{display:block;margin-bottom:16px}
+.rp-row{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:14px;padding:16px 0 14px;border-top:1px solid var(--line)}
+.rp-row span{font-family:var(--sans);font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.rp-row strong{font-family:var(--display);font-weight:400;font-size:clamp(46px,4.8vw,70px);line-height:1}
+.rp-row strong i{font-size:.34em;color:var(--muted);margin-left:8px}
+.rp-row b{font-weight:400;font-size:14px;color:var(--ink-2)}
+.rp-row.after strong{color:var(--chapter)}
+
+/* House · 设计稿 */
+.dz{margin:clamp(90px,14vh,150px) 0}
+.dz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.dz-stack{display:grid;margin-top:26px}
+.dz-slide{grid-area:1/1;transition:opacity .5s ease}
+.dz-slide:not(.on){visibility:hidden;opacity:0;pointer-events:none}
+.dz-slide>p{margin-top:0}
+.dz-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,46px);margin:40px auto 0;max-width:1000px;align-items:start}
+.dz-cell:nth-child(1){transform:rotate(-1.2deg)}
+.dz-cell:nth-child(2){transform:rotate(.9deg);margin-top:38px}
+.dz-cell:nth-child(3){transform:rotate(-.4deg);margin-top:12px}
+.dz-row.dev{grid-template-columns:1.52fr .48fr .82fr;align-items:end;max-width:none}
+.dz-row.dev .dz-cell{margin-top:0}
+
+/* House · 九格柜 */
+.cab{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,84px);align-items:center;margin:clamp(90px,14vh,150px) 0}
+.cab-pad{display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;margin-top:30px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cab-pad button{font:inherit;font-size:14.5px;text-align:left;color:var(--ink);background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 12px 11px;cursor:pointer;transition:background .25s,color .25s}
+.cab-pad button small{display:block;font-family:var(--display);font-style:italic;font-size:13px;line-height:1.2;color:var(--muted)}
+.cab-pad button:hover{background:rgba(168,137,78,.09)}
+.cab-pad button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.cab-pad button[aria-pressed="true"] small{color:var(--paper);opacity:.6}
+.cab-pad button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cab-hint{font-size:14.5px;line-height:1.9;color:var(--ink-2);margin-top:16px;min-height:3.8em;max-width:30em}
+.cab-view{position:relative;background:var(--paper);box-shadow:var(--shadow);padding:12px 12px 14px;transform:rotate(-.8deg);max-width:560px;justify-self:center;width:100%}
+.cab-box{position:relative;aspect-ratio:970/1212;overflow:hidden;background:#cfe0ea}
+.cab-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .8s ease,transform .8s ease}
+.cab-box canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .8s ease;touch-action:pan-y;cursor:grab}
+.cab-box canvas:active{cursor:grabbing}
+.cab.loaded .cab-box img{filter:blur(26px) saturate(1.05);transform:scale(1.2)}
+.cab.loaded .cab-box canvas{opacity:1;pointer-events:auto}
+.cab-go{position:absolute;right:12px;bottom:12px;z-index:2;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:#16130F;background:rgba(251,248,242,.92);border:1px solid rgba(22,19,15,.18);padding:8px 14px;cursor:pointer;transition:background .3s}
+.cab-go:hover{background:#fff}
+.cab-go:disabled{cursor:progress;opacity:.75}
+.cab-view figcaption{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--muted);padding-top:10px;line-height:1.6}
+
+/* 故事工作台 · 试一下 */
+.wt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin:clamp(70px,11vh,120px) 0;align-items:start}
+.wt .nx-tabs{margin-top:26px}
+.wt label{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--muted);margin:24px 0 8px}
+.wt textarea,.wt input{display:block;width:100%;font:inherit;font-size:15px;line-height:1.9;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px 14px;resize:none}
+.wt textarea{height:9.6em}
+.wt textarea:focus,.wt input:focus{outline:none;border-color:var(--chapter)}
+.wt-out{position:relative;background:var(--paper);box-shadow:var(--shadow);padding:26px 24px 18px;margin-top:8px;transform:rotate(.5deg)}
+.wt-out>.label{display:block}
+.wt-out pre{font-family:var(--mono);font-size:12.5px;line-height:1.95;white-space:pre-wrap;word-break:break-word;color:var(--ink-2);height:330px;overflow:auto;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wt-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:14px;font-family:var(--sans);font-size:12px}
+.wt-act button{font:inherit;letter-spacing:.14em;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:2px 0;cursor:pointer}
+.wt-act button:disabled{opacity:.4;cursor:default}
+.wt-act span{color:var(--muted)}
+
+/* N°03 模型评测 */
+.ev{display:grid;grid-template-columns:7.5em 1fr;gap:clamp(20px,3vw,48px);padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--line)}
+.ev:first-of-type{margin-top:clamp(48px,8vh,80px)}
+.ev-no{font-family:var(--display);font-style:italic;font-size:clamp(42px,4.2vw,60px);line-height:1;color:var(--chapter)}
+.ev-no small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.24em;color:var(--muted);margin-top:14px}
+.ev .nx-h{margin-top:0}
+.ev-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:34px;max-width:900px}
+.ev-stat{border-top:1px solid var(--ink);padding-top:18px}
+.ev-stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(44px,4.6vw,66px);line-height:1}
+.ev-stat b i{font-size:.36em;color:var(--muted);margin:0 8px 0 6px}
+.ev-stat h4{font-size:17px;font-weight:600;margin:14px 0 6px}
+.ev-stat p{font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.ev-next{font-size:14.5px;line-height:1.9;color:var(--ink-2);margin-top:26px;max-width:40em}
+.ev-next b{color:var(--chapter);font-weight:600;margin-right:10px}
+.ev-first{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,4vw,64px);align-items:end}
+.ev-dots{display:grid;grid-template-columns:repeat(5,30px);gap:9px}
+.ev-dots i{position:relative;width:30px;height:38px;background:var(--paper);box-shadow:0 1px 2px rgba(22,19,15,.14),0 6px 12px -8px rgba(22,19,15,.4)}
+.ev-dots i::before{content:"";position:absolute;inset:4px 4px 9px;background:linear-gradient(160deg,rgba(168,137,78,.32),rgba(91,127,120,.32))}
+.ev-dots i.x::after{content:"⇄";position:absolute;inset:0 0 5px;display:grid;place-items:center;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent)}
+.ev-dots figcaption{grid-column:1/-1;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;color:var(--muted);margin-top:8px}
+.ev-dots figcaption em{font-style:normal;color:var(--accent)}
+.ev-sample,.ev-pair{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,72px);align-items:start;margin-top:clamp(40px,6vh,64px)}
+.ev-pair{margin-top:0}
+.ev-h4{font-size:19px;font-weight:600;line-height:1.5}
+.ev-sample .nx-p{margin-top:12px}
+.ev-slip{position:relative;background:var(--paper);box-shadow:var(--shadow);padding:30px 26px 20px;transform:rotate(-.6deg)}
+.ev-slip>.label{display:block}
+.ev-tb{width:100%;border-collapse:collapse;margin-top:12px;font-family:var(--sans);font-size:13.5px}
+.ev-tb th,.ev-tb td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+.ev-tb th:first-child{text-align:left;padding-left:0}
+.ev-tb thead th{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.ev-tb td{font-family:var(--display);font-size:21px;line-height:1}
+.ev-tb tfoot th,.ev-tb tfoot td{border-top:1px solid var(--ink);border-bottom:0}
+.ev-foot{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;line-height:1.8;color:var(--muted);margin-top:12px}
+.ev-pose{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
+.ev-pose .nx-tabs{margin-top:26px}
+.ev-judge{margin-top:18px;min-height:6.4em}
+.ev-judge .dymo{--dy:#7A6232}
+.ev-judge .dymo[data-v="0"]{--dy:#3F5A3A}
+.ev-judge .dymo[data-v="2"]{--dy:#7A2A22}
+.ev-judge p{font-size:14.5px;line-height:1.9;color:var(--ink-2);margin-top:12px;max-width:30em}
+.ev-plate{background:var(--paper);box-shadow:var(--shadow);padding:16px 16px 12px;color:var(--ink);transform:rotate(.8deg)}
+.ev-plate svg{display:block;width:100%;height:auto}
+.ev-plate .ev-pole{stroke:var(--muted)}
+.ev-plate .ev-guide{stroke:var(--gold)}
+.ev-plate .pose-arm,.ev-plate .pose-high{stroke:var(--chapter)}
+.ev-plate .pose-extra{stroke:var(--accent)}
+.ev-plate:not([data-pose="2"]) .pose-extra,.ev-plate[data-pose="1"] .pose-high,.ev-plate:not([data-pose="1"]) .pose-arm{display:none}
+.ev-plate figcaption{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--muted);padding-top:8px}
+.ev-steps{list-style:none;margin-top:8px}
+.ev-steps li{display:grid;grid-template-columns:2.4em 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.ev-steps li:first-child{border-top:0}
+.ev-steps b{font-family:var(--display);font-style:italic;font-weight:400;font-size:18px;color:var(--chapter)}
+.ev-tags{display:grid;gap:18px;padding-top:8px}
+.ev-tags>div{display:grid;grid-template-columns:6.5em 1fr;gap:14px;align-items:baseline}
+.ev-tags dd{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+
+@media (max-width:900px){
+  .rp,.cab,.wt,.ev-sample,.ev-pair,.ev-pose{grid-template-columns:1fr}
+  .ev{grid-template-columns:1fr;gap:18px}
+  .ev-no{font-size:40px}
+  .ev-first{grid-template-columns:1fr}
+  .cab-view{max-width:460px}
+}
+@media (max-width:700px){
+  .ev-two{grid-template-columns:1fr}
+  .dz-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px calc(-1 * var(--gutter)) 0;padding:16px var(--gutter) 26px;max-width:none}
+  .dz-cell{flex:0 0 64%;scroll-snap-align:center;margin-top:0!important}
+  .dz-row.dev{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:30px 0 0;padding:16px 0 0}
+  .dz-row.dev .dz-cell:first-child{grid-column:1/-1}
+  .wt-out pre{height:280px}
+  .rp-led,.ev-slip{padding:26px 20px 16px}
+  .ev-tags>div{grid-template-columns:1fr;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -2315,7 +2463,7 @@ html,body{overflow-x:clip}
 <header class="top">
   <a href="#cover" class="mark">XU · YUJIE</a>
   <div class="right">
-  <nav id="topnav"> <a href="#house">HOUSE</a> <a href="#workbench">WORKBENCH</a> <a href="#index">INDEX</a> <a href="#mv">FILM</a> <a href="#persona">PERSONA</a> <a href="#words">WORDS</a> <a href="#colophon">CONTACT</a> </nav>
+  <nav id="topnav"> <a href="#house">HOUSE</a> <a href="#workbench">WORKBENCH</a> <a href="#evaluation">EVALUATION</a> <a href="#index">INDEX</a> <a href="#mv">FILM</a> <a href="#persona">PERSONA</a> <a href="#words">WORDS</a> <a href="#colophon">CONTACT</a> </nav>
   <button class="kbtn" id="kbtn" title="搜索页面">⌘K</button>
   <div class="theme-sw" role="group" aria-label="主题"><button data-t="paper" class="on" title="Paper 浅色" aria-label="浅色"></button><button data-t="onyx" title="Onyx 深色" aria-label="深色"></button></div>
   </div>
@@ -2476,6 +2624,20 @@ html,body{overflow-x:clip}
     </div>
     </div>
 
+    <div class="rp" id="replay">
+      <div>
+        <span class="label rv">Replay · 17 轮回放</span>
+        <h3 class="nx-h rv">重复带进去的记忆，从 7 轮降到了 0 轮。</h3>
+        <p class="nx-p rv">翻看每一轮发给模型的内容时，我发现有些话明明还在聊天记录里，记忆系统又把它找了回来，同一条请求里出现了两遍。现在每条记忆带进去之前先对一遍原话，已经在上下文里的就不再放。</p>
+        <p class="nx-p rv">同一组 17 轮真实对话，改之前和改之后各回放了一次。</p>
+      </div>
+      <div class="rv"><div class="rp-led"><span class="tape tc"></span>
+        <span class="label">重复带入记忆的轮数</span>
+        <div class="rp-row"><span>改之前</span><strong>7<i>/ 17</i></strong><b>约 3,300 字</b></div>
+        <div class="rp-row after"><span>改之后</span><strong>0<i>/ 17</i></strong><b>0 字</b></div>
+      </div></div>
+    </div>
+
     <div class="xv rv" id="xv">
       <span class="label">Exploded view · 拆开来看</span>
       <h3 class="xv-title">把 House 拆开，一共<span class="rn" data-rn="underline">五层</span>。</h3>
@@ -2510,6 +2672,47 @@ html,body{overflow-x:clip}
       <figure class="print sp-on hv-fig rv"><span class="tape tl"></span><div class="hv-win"><div class="hv-tb"><i></i><i></i><i></i><span>JTYhouse v21</span><span class="wb-live"><i></i>自动演示</span></div><div class="dm hv hv-inner" id="hv-inner" aria-hidden="true"><div class="hv-bg on" data-w="sun" data-bg="assets/31527795b5.jpg"></div><div class="hv-rail"><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.7 12 20 12 20z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M5 19V7M9 19V5M13 19V8M16.5 8.5l3 10M4 19h16"/></svg></span><span class="hv-nav on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9 15v-3M12 15V9M15 15v-4"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg></span></div><div class="hv-models"><span class="on"><small>CLAUDE</small>Sonnet 4.5</span><span><small>CLAUDE</small>Opus 4.5</span><span><small>CLAUDE</small>Opus 4.6</span><span><small>CLAUDE</small>Opus 5.5</span></div><div class="hv-main"><div class="hv-card"><div class="hv-row"><div><div class="hv-k">INNER WEATHER</div><div class="hv-h">它此刻怎样活着</div></div><span class="hv-btn hv-refresh">刷新此刻</span></div><div class="hv-d">情绪、身体与玩心只提供处境，不替他说话，也不会把数值朗读给你。</div></div><div class="hv-card"><div class="hv-row"><div class="hv-tabs"><span class="on">情绪</span><span>生活</span><span>欲望</span></div><small class="hv-sum">活力 9/10 · 亲密 6/10 · 满足 6/10</small></div><div class="hv-segs"><p data-v="9" data-k=""><span>活力</span><i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><b>9<small>/10</small></b><small class="hv-desc">强烈的活力</small></p><p data-v="1" data-k=""><span>疲意</span><i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><b>1<small>/10</small></b><small class="hv-desc">几乎没有的疲意</small></p><p data-v="4" data-k="miss"><span>想念</span><i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><b>4<small>/10</small></b><small class="hv-desc">有一点的想念</small></p><p data-v="6" data-k=""><span>亲密</span><i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><b>6<small>/10</small></b><small class="hv-desc">明显的亲密</small></p><p data-v="4" data-k=""><span>占有欲</span><i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><b>4<small>/10</small></b><small class="hv-desc">有一点的占有欲</small></p></div></div></div><div class="hv-wx"><b data-w="sun" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></b><b data-w="rain"><svg viewBox="0 0 24 24"><path d="M7.5 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.3 1.5 3.3 3.3 0 0 1-.4 6.5z"/><path d="M9 18.5l-.8 1.8M13 18.5l-.8 1.8M17 18.5l-.8 1.8"/></svg></b><b data-w="water"><svg viewBox="0 0 24 24"><path d="M3 9c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.2-1.6 4.8-.7M3 14c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.2-1.6 4.8-.7"/></svg></b></div><span class="wb-cur"><svg viewBox="0 0 15 20"><path d="M1.5 1.5v14.7l3.8-3.6 2.6 6 2.7-1.2-2.6-5.9h5.4z"/></svg></span></div></div><figcaption><b>内心 · 此刻</b>情绪、身体和玩心的状态只作为回复时的参考，不会替他说话。</figcaption></figure>
       <figure class="print sp-on hv-fig rv"><span class="tape tr"></span><div class="hv-win"><div class="hv-tb"><i></i><i></i><i></i><span>JTYhouse v21</span><span class="wb-live"><i></i>自动演示</span></div><div class="dm hv hv-studio" id="hv-studio" aria-hidden="true"><div class="hv-bg on" data-w="sun" data-bg="assets/31527795b5.jpg"></div><div class="hv-rail"><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.7 12 20 12 20z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M5 19V7M9 19V5M13 19V8M16.5 8.5l3 10M4 19h16"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9 15v-3M12 15V9M15 15v-4"/></svg></span><span class="hv-nav on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg></span></div><div class="hv-models"><span class="on"><small>CLAUDE</small>Sonnet 4.5</span><span><small>CLAUDE</small>Opus 4.5</span><span><small>CLAUDE</small>Opus 4.6</span><span><small>CLAUDE</small>Opus 5.5</span></div><div class="hv-main"><div class="hv-card hv-stats"><div><small>请求命中率</small><b data-to="91.8" data-u="%">91.8%</b></div><div><small>前缀复用率</small><b data-to="85.7" data-u="%">85.7%</b></div><div><small>命中次数 / 统计请求</small><b data-to="235" data-tail=" / 256">235 / 256</b></div></div><div class="hv-card"><div class="hv-k">MODEL HUB</div><div class="hv-h">现在用哪个模型</div><div class="hv-d">点开一家再选具体模型才会切换，不会一步误触。切完会回读真实状态。</div><div class="hv-cur"><i></i>正在使用 <b class="hv-curm">claude-sonnet-4-5</b><small>claude_code_p</small></div><div class="hv-prov"><div class="hv-pv"><span>› Claude Code · P模式<em>使用中</em></span><small class="hv-pvsub">claude-sonnet-4-5</small></div><div class="hv-ml"><p><span>claude-sonnet-4-5</span><em>当前</em></p><p><span>claude-opus-4-5</span><em>切换</em></p><p><span>claude-opus-4-6</span><em>切换</em></p><p><span>claude-opus-5-5</span><em>切换</em></p></div><div class="hv-pv"><span>› OR · Claude 原生</span><small>anthropic/claude-opus-4.5</small></div><div class="hv-pv"><span>› OR · GPT Responses</span><small>~openai/gpt-latest</small></div></div><div class="hv-st"></div></div></div><div class="hv-wx"><b data-w="sun" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></b><b data-w="rain"><svg viewBox="0 0 24 24"><path d="M7.5 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.3 1.5 3.3 3.3 0 0 1-.4 6.5z"/><path d="M9 18.5l-.8 1.8M13 18.5l-.8 1.8M17 18.5l-.8 1.8"/></svg></b><b data-w="water"><svg viewBox="0 0 24 24"><path d="M3 9c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.2-1.6 4.8-.7M3 14c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.2-1.6 4.8-.7"/></svg></b></div><span class="wb-cur"><svg viewBox="0 0 15 20"><path d="M1.5 1.5v14.7l3.8-3.6 2.6 6 2.7-1.2-2.6-5.9h5.4z"/></svg></span></div></div><figcaption><b>工作室 · 缓存与模型</b>缓存命中率 91.8%。换模型要先点开一家再选，切完会回读真实状态。</figcaption></figure>
       <figure class="print sp-on hv-fig rv"><span class="tape tc"></span><div class="hv-win"><div class="hv-tb"><i></i><i></i><i></i><span>JTYhouse v21</span><span class="wb-live"><i></i>自动演示</span></div><div class="dm hv-gift" id="hv-gift" aria-hidden="true"><div class="gf-top"><div><b>JOHNSON</b><small>THE GIFT ATELIER · 每一份心意，都有它的位置</small></div><div class="gf-segs"><div class="gf-seg"><span class="on">全景</span><span>礼盒</span><span>陈列架</span></div><div class="gf-seg"><span class="on">日光</span><span>暖灯</span></div></div></div><div class="gf-view"><div class="gf-img" data-bg="assets/068037d843-1200.webp"></div><div class="gf-warm"></div></div><div class="gf-foot"><small>拖动环顾 · 双指缩放</small><span>窗边，架上，藏着满满的礼物</span><span class="hv-btn p">🎁 拆开礼物</span></div><span class="wb-cur"><svg viewBox="0 0 15 20"><path d="M1.5 1.5v14.7l3.8-3.6 2.6 6 2.7-1.2-2.6-5.9h5.4z"/></svg></span></div></div><figcaption><b>礼物房间</b>三维场景，可以拖动环顾、切换视角，有日光和暖灯两种光照。演示里用截图模拟。</figcaption></figure>
+    </div>
+
+    <div class="dz" id="designs">
+      <div class="dz-head">
+        <div>
+          <span class="label rv">Drafts · 设计稿</span>
+          <h3 class="nx-h rv">生活柜和记忆馆，各改了三版。</h3>
+        </div>
+        <div class="nx-tabs rv" role="group" aria-label="切换设计稿">
+          <button type="button" aria-pressed="true">生活柜</button><button type="button" aria-pressed="false">记忆馆</button><button type="button" aria-pressed="false">三端</button>
+        </div>
+      </div>
+      <div class="dz-stack">
+        <div class="dz-slide on">
+          <p class="nx-p">第一版是深色木柜配黄铜拉环，像老药柜。第二版把每一格做成水面上的透明展盒。第三版回到带把手的木抽屉，摆在海边的窗前，拉开一格才看得见里面是什么。</p>
+          <div class="dz-row"><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/life-1.webp" width="758" height="1600" alt="生活柜第一版：深色木柜和黄铜拉环"><figcaption>01 · 深色木柜，黄铜拉环</figcaption></figure></div><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/life-2.webp" width="758" height="1600" alt="生活柜第二版：水面上的透明展盒"><figcaption>02 · 水面上的透明展盒</figcaption></figure></div><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/life-3.webp" width="784" height="1600" alt="生活柜第三版：海边的木抽屉"><figcaption>03 · 海边的木抽屉</figcaption></figure></div></div>
+        </div>
+        <div class="dz-slide" aria-hidden="true">
+          <p class="nx-p">第一版的记忆藏在彩窗和星球里。第二版换成水面，主题之间的连线看得更清楚。第三版把彩窗找了回来，节点、出处和最近想起的记录也都留着。</p>
+          <div class="dz-row"><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/memory-1.webp" width="758" height="1600" alt="记忆馆第一版：星球和彩窗"><figcaption>01 · 星球和彩窗</figcaption></figure></div><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/memory-2.webp" width="758" height="1600" alt="记忆馆第二版：漂浮的节点"><figcaption>02 · 漂浮的节点</figcaption></figure></div><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/memory-3.webp" width="784" height="1600" alt="记忆馆第三版：能查到出处的记忆"><figcaption>03 · 能查到出处的记忆</figcaption></figure></div></div>
+        </div>
+        <div class="dz-slide" aria-hidden="true">
+          <p class="nx-p">同一个记忆馆放到三块屏幕上：Mac 看完整的关系图，手机点开一个主题往回查，手表只轻轻带来一句刚想起的话。</p>
+          <div class="dz-row dev"><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/memory-mac.webp" width="1580" height="1040" alt="Mac 上的记忆馆"><figcaption>Mac · 关系全图</figcaption></figure></div><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/memory-3.webp" width="784" height="1600" alt="iPhone 上的记忆馆"><figcaption>iPhone · 查一个主题</figcaption></figure></div><div class="dz-cell"><figure class="print"><span class="tape tc"></span><img loading="lazy" decoding="async" src="assets/memory-watch.webp" width="660" height="800" alt="Apple Watch 上想起的一句话"><figcaption>Apple Watch · 想起一句</figcaption></figure></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cab" id="cabinet">
+      <div>
+        <span class="label rv">Prototype · 九格柜</span>
+        <h3 class="nx-h rv">House 里的日常，收在一只九格柜里。</h3>
+        <p class="nx-p rv">今日小报、身体、心跳、双人清单、日历、音乐、日记、共读、悄悄话，一样占一格。点一个格子，对应的抽屉就拉开。</p>
+        <div class="cab-pad rv" role="group" aria-label="选一个抽屉"><button type="button" aria-pressed="false"><small>01</small>今日小报</button><button type="button" aria-pressed="false"><small>02</small>身体</button><button type="button" aria-pressed="false"><small>03</small>心跳</button><button type="button" aria-pressed="false"><small>04</small>双人清单</button><button type="button" aria-pressed="false"><small>05</small>日历</button><button type="button" aria-pressed="false"><small>06</small>音乐</button><button type="button" aria-pressed="false"><small>07</small>日记</button><button type="button" aria-pressed="false"><small>08</small>共读</button><button type="button" aria-pressed="false"><small>09</small>悄悄话</button></div>
+        <p class="cab-hint rv" aria-live="polite">点一格，柜子会换成能转的 3D 模型。</p>
+      </div>
+      <div class="rv"><figure class="cab-view"><span class="tape tc"></span>
+        <div class="cab-box"><img src="assets/cabinet.webp" width="970" height="1212" loading="lazy" decoding="async" alt="House 的九格柜：白色木抽屉，上面一瓶百合"><canvas aria-label="九格柜 3D 模型，可以左右拖动，点抽屉会拉开"></canvas>
+        <button type="button" class="cab-go">转一转 3D 模型 ↗</button></div>
+        <figcaption>九格柜 · 3D 模型约 8 MB，点开时才加载。</figcaption>
+      </figure></div>
     </div>
 
     <div class="deep-toggle rv" id="deep-toggle">
@@ -2720,6 +2923,22 @@ html,body{overflow-x:clip}
         </ul>
       </div>
     </div>
+    <div class="wt" id="write-mini">
+      <div class="rv">
+        <span class="label">Try · 试一下</span>
+        <h3 class="nx-h">拿一段小说，看看指令是怎么整理出来的。</h3>
+        <div class="nx-tabs" role="group" aria-label="本轮任务"><button type="button" aria-pressed="true">增加悬念</button><button type="button" aria-pressed="false">改成对白</button><button type="button" aria-pressed="false">续写一段</button></div>
+        <label for="wt-src">小说片段</label>
+        <textarea id="wt-src" maxlength="1800" data-lenis-prevent>母亲失踪后的第七年，我收到一张她寄来的明信片。照片上是我家门口的信箱，邮戳是昨天。</textarea>
+        <label for="wt-keep">必须保留的设定</label>
+        <input type="text" id="wt-keep" maxlength="250" value="第一人称，母亲失踪七年，邮戳是昨天">
+      </div>
+      <div class="rv"><div class="wt-out"><span class="tape tc"></span>
+        <span class="label">整理好的指令</span>
+        <pre id="wt-out" data-lenis-prevent aria-live="polite"></pre>
+        <div class="wt-act"><button type="button" id="wt-copy">复制指令</button><button type="button" id="wt-reset">换回示例</button><span id="wt-status" role="status">这里只整理文字，不会发给模型。</span></div>
+      </div></div>
+    </div>
     <figure class="print sp-on wb-demo rv"><span class="tape tl"></span><span class="tape tr"></span>
       <div class="wb-win">
         <div class="wb-bar"><span class="wb-live"><i></i>自动演示</span><span class="wb-url">jiangtingyue.github.io/story-workbench</span></div>
@@ -2764,10 +2983,115 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<!-- 模型评测 -->
+<section id="evaluation">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">N°03 · Evaluation</span><span class="no">03</span></div>
+    <h2 class="rv" style="font-size:clamp(34px,4.2vw,60px);line-height:1.3;font-weight:600;letter-spacing:.04em">模型评测</h2>
+    <p class="lede rv" style="margin-top:22px">这一章是我做过的几次模型评测：多轮剧情对话、双人合拍生图，还有故事内容的抽样研究和竞品对照。每一项都是逐轮、逐张对着要求核对出来的。</p>
+
+    <div class="ev" id="turn-test">
+      <div class="ev-no rv">01<small>多轮对话</small></div>
+      <div>
+        <h3 class="nx-h rv">一局在同一阶段停了 9 轮，另一局 4 轮跨过了 3 个阶段。</h3>
+        <p class="nx-p rv">每一轮单看，角色的回答都很自然。我回到后台，把每一轮对话和记录的剧情阶段一一对齐，两局的节奏问题就看出来了。</p>
+        <div class="ev-two">
+          <div class="ev-stat rv"><b>9<i>轮</i></b><h4>停在同一阶段</h4><p>先回看玩家有没有给出推进需要的信息，再对后台的阶段记录。</p></div>
+          <div class="ev-stat rv"><b>4<i>轮 →</i>3<i>阶段</i></b><h4>连跨三个阶段</h4><p>逐段核对关键事件有没有发生，玩家有没有机会做选择。</p></div>
+        </div>
+        <p class="ev-next rv"><b>下一轮</b>固定开场和玩家输入，只改一条推进规则，再回放一次。</p>
+      </div>
+    </div>
+
+    <div class="ev" id="co-test">
+      <div class="ev-no rv">02<small>双人构图</small></div>
+      <div>
+        <h3 class="nx-h rv">15 张看着都自然的合拍图，有 7 张两个人站反了。</h3>
+        <div class="ev-first">
+          <p class="nx-p rv">双人照里谁坐着、谁弯腰、谁伸手，决定了两个人是什么关系。所以我分开记两件事：画面自不自然，指定的人有没有做指定的动作。这次双女主合拍的 15 张图，按站位要求一张张对，8 张站对了，7 张两个人互换了位置。</p>
+          <figure class="ev-dots rv" role="img" aria-label="15 张图里 8 张站位正确，7 张位置互换"><i></i><i class="x"></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><figcaption>8 张站对 · <em>7 张互换</em></figcaption></figure>
+        </div>
+        <div class="ev-sample">
+          <div class="rv">
+            <h4 class="ev-h4">只换人设，伸手的人没跟着换</h4>
+            <p class="nx-p">场景和两张参考图都不变，只把女方换成更强势的人设。按模板规则，这时应该由她来托起对方的下巴，真人和厚涂两张图里伸手的都还是男方。</p>
+            <p class="ev-next"><b>下一轮</b>先按人设定好谁发起动作，只给模型一组明确的站位和动作，再用同一对参考图把两种画风各跑一遍。</p>
+          </div>
+          <div class="rv"><div class="ev-slip"><span class="tape tc"></span>
+            <span class="label">这一轮的 25 张样图</span>
+            <table class="ev-tb">
+              <thead><tr><th>检查项</th><th>符合</th><th>局部偏差</th><th>未通过</th></tr></thead>
+              <tbody><tr><th>基础动作</th><td>10</td><td>4</td><td>0</td></tr><tr><th>人设换位</th><td>0</td><td>0</td><td>2</td></tr><tr><th>标志特征</th><td>5</td><td>4</td><td>0</td></tr></tbody>
+              <tfoot><tr><th>合计</th><td>15</td><td>8</td><td>2</td></tr></tfoot>
+            </table>
+            <p class="ev-foot">7 个场景，真人和厚涂两种画风，每个条件生成一次。</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev" id="hands">
+      <div class="ev-no rv">03<small>动作判定</small></div>
+      <div class="ev-pose">
+        <div class="rv">
+          <h3 class="nx-h">旋转木马的牵手图，先数手，再看握杆的位置。</h3>
+          <p class="nx-p">牵手的氛围有了，动作不一定成立。点下面三种情况，看每一种怎么判。</p>
+          <div class="nx-tabs" id="pose-tabs" role="group" aria-label="切换动作示意"><button type="button" aria-pressed="false">举过头顶</button><button type="button" aria-pressed="true">握杆偏低</button><button type="button" aria-pressed="false">多出一只手</button></div>
+          <div class="ev-judge" id="ev-judge" aria-live="polite"><span class="dymo" data-v="1">局部偏差</span><p>手牵上了，男方外侧的手握在额头附近，比要求的位置低。</p></div>
+        </div>
+        <div class="rv"><figure class="ev-plate" data-pose="1"><svg viewBox="0 0 400 250" fill="none" aria-hidden="true">
+<defs><g id="ev-pony" stroke="currentColor" stroke-linecap="round" stroke-width="2" stroke-linejoin="round"><path d="M23 211q9-19 27-12c2-17 10-31 25-39l7-17 10 13 29 13c8 4 1 16-5 15l-24-3 7 20c21 13 33 1 54 3 18 2 23 11 24 20M73 165q-11 11-11 28m41 16q24 17 43 1"/><circle cx="91" cy="166" r="2"/></g></defs>
+<g class="ev-pole" stroke-width="5"><path d="M50 12V224M350 12V224"/></g>
+<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path d="M110 190V112Q132 96 155 115L158 190M155 117l22 37 23 8M246 190V136Q270 122 292 135V193M246 137l-23 23-23 2M292 137l27 15 31-33"/>
+<circle cx="132" cy="72" r="23"/><circle cx="268" cy="99" r="21"/><path d="M249 85q12-30 36-7c15 12 6 31 22 47l-21-5"/>
+</g>
+<path class="ev-guide" d="M21 49H166" stroke-dasharray="4 4"/>
+<g class="pose-arm" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path d="M110 115 78 103 50 67"/><circle cx="50" cy="67" r="7" fill="var(--paper)"/></g>
+<g class="pose-high" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path d="M110 115 74 80 50 24"/><circle cx="50" cy="24" r="7" fill="var(--paper)"/></g>
+<g stroke="currentColor" stroke-width="4" fill="var(--paper)"><rect x="192" y="155" width="19" height="13" rx="6"/><circle cx="350" cy="119" r="7"/></g>
+<g class="pose-extra" stroke-width="4"><circle cx="350" cy="75" r="7" fill="var(--paper)"/><circle cx="350" cy="75" r="19" stroke-width="2" stroke-dasharray="3 2"/></g>
+<use href="#ev-pony"/><use href="#ev-pony" transform="translate(400 0) scale(-1 1)"/>
+</svg><figcaption>判定示意图，按测试要求重画</figcaption></figure></div>
+      </div>
+    </div>
+
+    <div class="ev" id="research">
+      <div class="ev-no rv">04<small>内容研究</small></div>
+      <div class="ev-pair">
+        <div class="rv">
+          <h3 class="nx-h">热门、冷门和随机抽到的故事，放在一起比。</h3>
+          <p class="nx-p">热门故事的开场白普遍很长。想知道长开场白是不是原因，我把高互动、低互动和随机抽到的故事分成三组，对照简介、开场白和世界观，再回到分镜脚本和生成的漫画，一页页看角色和情节有没有接上。</p>
+          <p class="nx-p">题材、曝光和上线时间也会影响对话量，这些对照用来定下一轮要测的写法。</p>
+        </div>
+        <div class="rv"><div class="ev-slip"><span class="tape tc"></span>
+          <span class="label">怎么取样</span>
+          <ol class="ev-steps"><li><b>01</b><span>只看当时公开、已发布、能正常打开的原创故事。</span></li><li><b>02</b><span>留一组随机抽样做参照，比各组的中位数，个别爆款不会把结果带偏。</span></li><li><b>03</b><span>把作者写的设定、模型生成的脚本和漫画成图放在一起，看信息在哪一步丢了。</span></li></ol>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="ev" id="field">
+      <div class="ev-no rv">05<small>竞品对照</small></div>
+      <div class="ev-pair">
+        <div class="rv">
+          <h3 class="nx-h">对照六款角色对话产品，每条结论都标了来源。</h3>
+          <p class="nx-p">比如听过朗读，只能说明它能把文字念出来。有没有双向通话、通话中能不能打断，要另外再测一轮。</p>
+        </div>
+        <dl class="ev-tags rv">
+          <div><dt><span class="dymo" style="--dy:#3F5A3A">已实测</span></dt><dd>亲手走完了流程，记下操作条件和结果。</dd></div>
+          <div><dt><span class="dymo" style="--dy:#7A6232">待测</span></dt><dd>界面上看得到入口，还没实际走通。</dd></div>
+          <div><dt><span class="dymo" style="--dy:#5A5550">未核实</span></dt><dd>只有一处资料提到，还没有别的证据。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 导览 -->
 <section id="tour">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Quick Tour · 快速导览</span><span class="no">03</span></div>
+    <div class="sec-head"><span class="label">Quick Tour · 快速导览</span><span class="no">04</span></div>
     <div class="tour-frame rv">
       <img class="tour-bg" src="assets/ae6218a853-800.webp" width="800" height="586" loading="lazy" decoding="async" alt="">
       <div class="tour-side"><div class="on" id="ts1"><i></i>01 选择方向</div><div id="ts2"><i></i>02 查看介绍</div></div>
@@ -2780,15 +3104,16 @@ html,body{overflow-x:clip}
 <!-- 01 目录 -->
 <section id="index">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Index · 目录</span><span class="no">04</span></div>
+    <div class="sec-head"><span class="label">Index · 目录</span><span class="no">05</span></div>
     <ol class="index-list">
 <li><a href="#four"><span class="n">N°00</span><span class="t">个人概况<small>VISUAL · FILM · WORDS · SYSTEMS</small></span><span class="y">Profile</span></a></li>
 <li><a href="#house"><span class="n">N°01</span><span class="t">House · AI 情感陪伴应用<small>PRODUCT · DESIGN · AI ENGINEERING</small></span><span class="y">2026</span></a></li>
 <li><a href="#workbench"><span class="n">N°02</span><span class="t">故事工作台 · AI 写作工具<small>PRODUCT · WEB APP · CLAUDE / CHATGPT</small></span><span class="y">2026</span></a></li>
-<li><a href="#mv"><span class="n">N°03</span><span class="t">AI·MV《你心知肚明，我是你幻想中的朋友》<small>AIGC FILM · 可灵 AI</small></span><span class="y">2024</span></a></li>
-<li><a href="#persona"><span class="n">N°04</span><span class="t">互动内容企划 · 人设载体<small>INTERACTIVE · WORLD-BUILDING</small></span><span class="y">2026</span></a></li>
-<li><a href="#words"><span class="n">N°05</span><span class="t">文字与内容<small>FICTION · COMMUNITY · DISTRIBUTION</small></span><span class="y">Ongoing</span></a></li>
-<li><a href="#skills"><span class="n">N°06</span><span class="t">能力与工具<small>TOOLKIT · LANGUAGES</small></span><span class="y">Skills</span></a></li>
+<li><a href="#evaluation"><span class="n">N°03</span><span class="t">模型评测 · 多轮对话与生图<small>EVALUATION · MULTI-TURN · IMAGE</small></span><span class="y">2026</span></a></li>
+<li><a href="#mv"><span class="n">N°04</span><span class="t">AI·MV《你心知肚明，我是你幻想中的朋友》<small>AIGC FILM · 可灵 AI</small></span><span class="y">2024</span></a></li>
+<li><a href="#persona"><span class="n">N°05</span><span class="t">互动内容企划 · 人设载体<small>INTERACTIVE · WORLD-BUILDING</small></span><span class="y">2026</span></a></li>
+<li><a href="#words"><span class="n">N°06</span><span class="t">文字与内容<small>FICTION · COMMUNITY · DISTRIBUTION</small></span><span class="y">Ongoing</span></a></li>
+<li><a href="#skills"><span class="n">N°07</span><span class="t">能力与工具<small>TOOLKIT · LANGUAGES</small></span><span class="y">Skills</span></a></li>
 </ol>
   </div>
 </section>
@@ -2796,7 +3121,7 @@ html,body{overflow-x:clip}
 <!-- 02 四种交付 -->
 <section id="four">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°00 · Profile</span><span class="no">05</span></div>
+    <div class="sec-head"><span class="label">N°00 · Profile</span><span class="no">06</span></div>
     <p class="label rv" style="margin-bottom:20px">Profile</p>
     <div class="intro-row">
       <div>
@@ -2811,13 +3136,13 @@ html,body{overflow-x:clip}
         <div class="proof">见 N°01 House</div></div>
       <div class="rv"><span class="label">02 · Film</span><div class="k">Film</div><div class="zh">AI 视频创作</div>
         <p>用可灵 AI 独立完成了创意、脚本、生成和剪辑。成片 3 分 20 秒，播放 2.8 万。</p>
-        <div class="proof">见 N°03 AI·MV</div></div>
+        <div class="proof">见 N°04 AI·MV</div></div>
       <div class="rv"><span class="label">03 · Words</span><div class="k">Words</div><div class="zh">AI 内容创作</div>
         <p>番茄小说签约作者。16 岁时写的知乎回答阅读 15.9 万。同一内容会按不同平台重写后发布。</p>
-        <div class="proof">见 N°05 文字与内容</div></div>
-      <div class="rv"><span class="label">04 · Systems</span><div class="k">Systems</div><div class="zh">AI 效能提升</div>
-        <p>用 Claude Code 和 Codex 协作开发。我负责拆解需求、分配任务、验收和定位问题。两个月做了 21 个版本。</p>
-        <div class="proof">见 N°01、N°02 和 N°04</div></div>
+        <div class="proof">见 N°06 文字与内容</div></div>
+      <div class="rv"><span class="label">04 · Systems</span><div class="k">Systems</div><div class="zh">AI 产品与评测</div>
+        <p>用 Claude Code 和 Codex 协作开发。我负责拆解需求、分配任务、验收和定位问题。两个月做了 21 个版本。也做多轮对话和生图的模型评测。</p>
+        <div class="proof">见 N°01、N°02 和 N°03</div></div>
     </div>
     <div class="travel rv">
       <div><p>我一个人旅行去过这五个国家。</p><button type="button" class="pc-hint" id="pc-open">点明信片，看沿途拍的照片 <span aria-hidden="true">↗</span></button></div>
@@ -2836,7 +3161,7 @@ html,body{overflow-x:clip}
 <div class="tx-gap" id="tx-gap" aria-hidden="true"></div>
 <section id="mv">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°03 · AIGC Film</span><span class="no">06</span></div>
+    <div class="sec-head"><span class="label">N°04 · AIGC Film</span><span class="no">07</span></div>
     <div class="mv">
       <div class="rv">
         <div class="filmstrip"></div>
@@ -2884,7 +3209,7 @@ html,body{overflow-x:clip}
 <!-- 05 人设载体 -->
 <section id="persona">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°04 · Interactive</span><span class="no">07</span></div>
+    <div class="sec-head"><span class="label">N°05 · Interactive</span><span class="no">08</span></div>
     <h2 class="rv" style="font-size:clamp(34px,4.2vw,60px);line-height:1.3;font-weight:600;letter-spacing:.04em">角色设定的五种载体</h2>
     <p class="lede dc rv" style="margin-top:22px">我为同一个角色做了五个可以交互的页面：机构档案、他的手机、两个小游戏和一个信件档案馆，分别从第三方、第一人称、游戏和书信的角度展示这个角色。下面每个都按原样缩小重画，会自己演示一遍。</p>
 
@@ -3051,7 +3376,7 @@ html,body{overflow-x:clip}
 <!-- 06 文字 -->
 <section id="words">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°05 · Words</span><span class="no">08</span></div>
+    <div class="sec-head"><span class="label">N°06 · Words</span><span class="no">09</span></div>
     <h2 class="rv" style="font-size:clamp(34px,4.2vw,60px);line-height:1.3;font-weight:600;letter-spacing:.04em;margin-bottom:clamp(56px,9vh,90px)">写作与内容运营</h2>
     <div class="clips">
       <div class="clip k1 r-1 rv"><span class="tape tl"></span><span class="label">番茄小说 · 签约作者 · 2025.09 – 2025.10</span>
@@ -3108,7 +3433,7 @@ html,body{overflow-x:clip}
 <!-- 07 能力 -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°06 · Toolkit</span><span class="no">09</span></div>
+    <div class="sec-head"><span class="label">N°07 · Toolkit</span><span class="no">10</span></div>
     <div class="skills">
       <div>
         <dl class="rv"><dt>AI 工具</dt><dd><b>Claude Code、Codex</b>（需求拆解、任务下发、产出验收、缺陷定位）<br>Claude、ChatGPT、Gemini、Grok；可灵 AI</dd></dl>
@@ -3267,7 +3592,7 @@ html,body{overflow-x:clip}
 
   // ---------- 命令面板 ----------
   var pal=document.getElementById('pal'),pq=document.getElementById('pal-q'),pl=document.getElementById('pal-list'),palOpen=false,act=0,items=[];
-  var pages=[['cover','封面','00'],['house','House · AI 情感陪伴应用','01'],['workbench','故事工作台','02'],['tour','快速导览','03'],['index','目录','04'],['four','个人概况','05'],['mv','AI MV','06'],['persona','角色设定的五种载体','07'],['words','写作与内容运营','08'],['skills','能力与工具','09'],['colophon','联系方式','10']];
+  var pages=[['cover','封面','00'],['house','House · AI 情感陪伴应用','01'],['workbench','故事工作台','02'],['evaluation','模型评测','03'],['tour','快速导览','04'],['index','目录','05'],['four','个人概况','06'],['mv','AI MV','07'],['persona','角色设定的五种载体','08'],['words','写作与内容运营','09'],['skills','能力与工具','10'],['colophon','联系方式','11']];
   function render(){
     var q=pq.value.trim().toLowerCase();
     items=pages.filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>-1||p[0].indexOf(q)>-1});
@@ -3315,6 +3640,7 @@ html,body{overflow-x:clip}
     '视觉设计':['我用 Figma 独立设计了 House 的全部界面，做了三版迭代。这个网站的视觉也是我定的。','#house','查看 House'],
     '视频制作':['我用可灵 AI 独立完成了一支 3 分 20 秒的 MV，播放 2.8 万。我的专业是广播电视编导，会拍摄和剪辑。','#mv','查看 MV'],
     '内容写作':['我是番茄小说签约作者，也在知乎、微博和 LOFTER 写内容。16 岁时写的知乎回答阅读 15.9 万。','#words','查看写作'],
+    '模型评测':['我测过多轮剧情对话和双人合拍生图。15 张看着都自然的合拍图里，我找出了 7 张站位互换。','#evaluation','查看评测'],
     'AI 协作开发':['我用 Claude Code 和 Codex 协作开发了 House。两个月做了 21 个版本，现在是第 22 版，有 423 项自动化测试。','#house','查看 House']};
   function morph(html){
     var h0=card.offsetHeight;card.style.height=h0+'px';stage.classList.add('fade');
@@ -4498,6 +4824,50 @@ window.__init3D = function () {
     return g;
   }
 
+  function buildLens(color) {
+    var g = new T.Group();
+    var sheetTex = canvasTexture(256, 320, function (c, w, h) {
+      c.fillStyle = '#FBF8F2'; c.fillRect(0, 0, w, h);
+      c.lineWidth = 3;
+      for (var i = 0; i < 7; i++) {
+        var y = 30 + i * 40;
+        c.strokeStyle = 'rgba(22,19,15,.22)'; c.beginPath(); c.moveTo(66, y + 12); c.lineTo(w - 26, y + 12); c.stroke();
+        c.strokeStyle = '#16130F'; c.strokeRect(24, y, 24, 24);
+        c.beginPath();
+        if (i === 2 || i === 5) { c.strokeStyle = '#7A1F1F'; c.moveTo(29, y + 5); c.lineTo(43, y + 19); c.moveTo(43, y + 5); c.lineTo(29, y + 19); }
+        else { c.moveTo(28, y + 12); c.lineTo(35, y + 19); c.lineTo(45, y + 4); }
+        c.stroke();
+      }
+    });
+    var sheet = new T.Mesh(new T.PlaneGeometry(1.7, 2.12), mat('#ffffff', 0.85, 0, { map: sheetTex }));
+    sheet.rotation.x = -1.08;
+    sheet.position.set(-0.1, -0.42, 0);
+    var lens = new T.Group();
+    var ring = new T.Mesh(new T.TorusGeometry(0.5, 0.07, 20, 72), mat(color, 0.4, 0.25));
+    var glass = new T.Mesh(new T.CircleGeometry(0.47, 48), new T.MeshPhysicalMaterial({
+      color: '#f4f8f6', transparent: true, opacity: 0.22, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, side: T.DoubleSide, depthWrite: false
+    }));
+    var handle = new T.Mesh(new T.CylinderGeometry(0.075, 0.095, 0.9, 24), mat('#1d1a16', 0.45));
+    handle.position.set(0.62, -0.62, 0);
+    handle.rotation.z = Math.PI / 4;
+    var collar = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.12, 24), mat('#c9b99a', 0.3, 0.6));
+    collar.position.set(0.38, -0.38, 0);
+    collar.rotation.z = Math.PI / 4;
+    lens.add(ring, glass, handle, collar);
+    lens.rotation.x = -0.5;
+    lens.position.set(0.1, 0.25, 0.45);
+    var shadow = blobShadow(3.2, 0.18);
+    shadow.position.y = -0.9;
+    g.add(shadow, sheet, lens);
+    g.userData.tick = function (t) {
+      lens.position.x = 0.1 + Math.sin(t * 0.7) * 0.32;
+      lens.position.y = 0.2 + Math.cos(t * 0.9) * 0.18;
+      lens.rotation.z = Math.sin(t * 0.7) * 0.12;
+      g.rotation.y = -0.3 + Math.sin(t * 0.4) * 0.25;
+    };
+    return g;
+  }
+
   function mountEmblem(sectionId, build) {
     var section = document.getElementById(sectionId);
     var head = section && section.querySelector('.sec-head');
@@ -4556,6 +4926,7 @@ window.__init3D = function () {
   mountNear('mv', buildFilm);
   mountNear('persona', buildBubble);
   mountNear('words', buildBook);
+  mountNear('evaluation', buildLens);
 
   var t0 = performance.now();
   var coarse = window.matchMedia('(pointer: coarse)').matches, lastMove = 0;
@@ -4810,7 +5181,7 @@ window.__initFin3D = function(){
   }
 
   // ---- 标题逐行浮出：按字拆开，再按实际换行分组，每一行从一条缝里升起来
-  var heads=[].slice.call(document.querySelectorAll('#four h2, .mv h2, #persona .wrap > h2, #words .wrap > h2, #workbench .wb-title, .feature h3, .photos-head h3, .quote blockquote, #house > .wrap > h3'));
+  var heads=[].slice.call(document.querySelectorAll('#four h2, .mv h2, #persona .wrap > h2, #words .wrap > h2, #workbench .wb-title, #evaluation .wrap > h2, .feature h3, .photos-head h3, .quote blockquote, #house > .wrap > h3'));
   function split(el){
     var frag=document.createDocumentFragment(), chars=[];
     [].slice.call(el.childNodes).forEach(function(n){
@@ -4943,7 +5314,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   // 2. 顶部阅读进度条，带各章位置刻度（减少动态效果时也保留）
   var prog = document.createElement('div'); prog.className = 'read-prog'; prog.setAttribute('aria-hidden', 'true');
   var fill = document.createElement('i'); prog.appendChild(fill); document.body.appendChild(prog);
-  var chapterIds = ['four', 'house', 'mv', 'persona', 'words', 'workbench', 'skills', 'colophon'];
+  var chapterIds = ['four', 'house', 'mv', 'persona', 'words', 'workbench', 'evaluation', 'skills', 'colophon'];
   function docTop(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function layoutTicks(){
     [].forEach.call(prog.querySelectorAll('b'), function(b){ prog.removeChild(b); });
@@ -5201,6 +5572,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   <span class="pill" aria-hidden="true"></span>
   <a href="#house" data-s="house">House</a>
   <a href="#workbench" data-s="workbench">工作台</a>
+  <a href="#evaluation" data-s="evaluation">评测</a>
   <a href="#index" data-s="tour,index,four">目录</a>
   <a href="#mv" data-s="mv">影像</a>
   <a href="#persona" data-s="persona">角色</a>
@@ -5422,7 +5794,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
 })();
 </script>
 
-<div class="tx-layer" id="tx-card" aria-hidden="true"><span class="k">NOW SHOWING · 正在放映</span><span class="t">N°03 · 影像</span><span class="bar"><i></i></span><span class="s">AI·MV《你心知肚明，我是你幻想中的朋友》</span></div>
+<div class="tx-layer" id="tx-card" aria-hidden="true"><span class="k">NOW SHOWING · 正在放映</span><span class="t">N°04 · 影像</span><span class="bar"><i></i></span><span class="s">AI·MV《你心知肚明，我是你幻想中的朋友》</span></div>
 <div class="tx-layer" id="tx-iris" aria-hidden="true"><span class="fin">序<br><small style="font-size:.38em;letter-spacing:.5em;font-style:normal;font-family:var(--sans)">PROLOGUE</small></span></div>
 <script>
 /* v5.4：章节转场。参考 Codrops 的 SVG 遮罩转场和 GSAP 的章节叠压写法，用页面里已有的 GSAP ScrollTrigger 重写 */
@@ -5441,12 +5813,12 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
 
   /* 2. 纸转场：四个章节交界各用一种纸的走法，全跟着滚动走，往回滚就倒着走。
         进「故事工作台」C 卡片：镜头拉远，这一页成了桌上的一张卡（左右是上一章、下一章的卡），滑到下一张，再推近；
-        进「快速导览」B 卷起来：纸从下沿往里卷，像收一幅卷轴；
+        进「模型评测」B 卷起来：纸从下沿往里卷，像收一幅卷轴；
         进「角色设定」D 撕开：先从左往右裂开一道口子，再上半张往上、下半张往下分开；
         进「写作」A 翻过去：整页连着内容从下沿掀起，往上翻过去。
         四种共用一套做法：转场一开始，把上一章最后一屏复制到一张纸上（纸上是真内容），
         下一章先固定在屏幕上垫在下面；每一帧把进度报给音效，配上这种纸的声音 */
-  [['house','workbench','c'],['workbench','tour','b'],['mv','persona','d'],['persona','words','a']].forEach(function(spec){
+  [['house','workbench','c'],['workbench','evaluation','b'],['mv','persona','d'],['persona','words','a']].forEach(function(spec){
     var over=$(spec[0]),under=$(spec[1]),kind=spec[2];if(!over||!under)return;
     var D=Math.PI/180;
     function el(tag,cls){var e=document.createElement(tag);if(cls)e.className=cls;return e}
@@ -6814,6 +7186,106 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   window.addEventListener('resize', soon);
   document.addEventListener('visibilitychange', soon);
   setTimeout(check, 2600);
+})();
+</script>
+<script>
+/* 12-18：设计稿切换、九格柜 3D、工作台试一下、评测里的动作判定 */
+(function(){
+  'use strict';
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+  function tabs(group,onPick){
+    var bs=$$('button',group);
+    bs.forEach(function(b,i){b.addEventListener('click',function(){
+      bs.forEach(function(x,k){x.setAttribute('aria-pressed',String(k===i))});onPick(i);
+    })});
+  }
+
+  // 设计稿：三组叠在同一格里，切换时高度不变，后面的转场位置也就不动
+  var dz=$('#designs');
+  if(dz){
+    var slides=$$('.dz-slide',dz);
+    function showSlide(i){
+      slides.forEach(function(s,k){
+        var on=k===i;s.classList.toggle('on',on);
+        if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');
+        $$('img',s).forEach(function(img){img.classList.toggle('zoomable',on)});
+      });
+    }
+    tabs($('.nx-tabs',dz),showSlide);
+    showSlide(0);
+  }
+
+  // 九格柜：点格子或按钮才去加载 3D 模型
+  var cab=$('#cabinet');
+  if(cab){
+    var pad=$$('.cab-pad button',cab),hint=$('.cab-hint',cab),go=$('.cab-go',cab),canvas=$('canvas',cab);
+    var desc=['今日小报：一张小报，回看今天的片段。','身体：记下身体的变化和感受。','心跳：打开看看今天的心跳。','双人清单：想一起做的事，写进清单。','日历：翻到约好的那一天。','音乐：给今天选一首歌。','日记：写下今天想记住的一件小事。','共读：翻开两个人一起读的书。','悄悄话：一封悄悄话从抽屉里探出头来。'];
+    var sel=-1,viewer=null,loading=false;
+    function mark(){pad.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===sel))})}
+    function pick(i){
+      sel=(i===sel)?-1:i;mark();
+      hint.textContent=sel<0?'抽屉合上了，再点一格试试。':desc[sel];
+      if(viewer)viewer.select(sel);else start();
+    }
+    function fail(){
+      loading=false;viewer=null;cab.classList.remove('loaded');
+      go.disabled=false;go.textContent='再试一次 ↗';hint.textContent='3D 模型没能打开，先看渲染图。';
+    }
+    function start(){
+      if(viewer){sel=-1;mark();viewer.reset();hint.textContent='按住左右拖可以转，点抽屉就拉开。';return}
+      if(loading)return;
+      loading=true;go.disabled=true;go.textContent='正在搬柜子…';
+      import('./assets/drawers.mjs').then(function(m){return m.createViewer(canvas,pick,fail)}).then(function(v){
+        viewer=v;viewer.select(sel);cab.classList.add('loaded');loading=false;
+        go.disabled=false;go.textContent='摆回原位';
+        if(sel<0)hint.textContent='按住左右拖可以转，点抽屉就拉开。';
+      }).catch(fail);
+    }
+    pad.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+    go.addEventListener('click',start);
+  }
+
+  // 工作台 · 试一下：只在浏览器里拼指令
+  var wt=$('#write-mini');
+  if(wt){
+    var acts=$$('.nx-tabs button',wt),src=$('#wt-src'),keep=$('#wt-keep'),out=$('#wt-out'),st=$('#wt-status'),cp=$('#wt-copy');
+    var task=0;
+    var ask=['保留原文的叙述视角。从光线、声音或人物动作里挑一个细节，让读者在段尾多出一个新疑问。先不揭开谜底。','把这段改写成两个人的对话。一方想追问，另一方回避。保留必要的动作提示，不让角色直接复述背景。','紧接原文写下一段。让主人公做一个具体的选择，并让读者看见这个选择的后果。'];
+    var fmt=['改写后的正文，150 字以内。','6 到 8 句对白，每句单独一行。','新写的正文，200 字左右，不重复原文。'];
+    function write(){
+      var s=src.value.trim(),k=keep.value.trim();
+      if(!s){out.textContent='先在左边贴一段小说。';cp.disabled=true;return}
+      out.textContent='本轮任务：'+acts[task].textContent+'\n'+ask[task]+'\n\n必须保留\n'+(k||'原文已有的人物关系和时间顺序。')+'\n\n原文\n'+s+'\n\n交付格式\n'+fmt[task];
+      cp.disabled=false;
+    }
+    tabs($('.nx-tabs',wt),function(i){task=i;write();st.textContent='这里只整理文字，不会发给模型。'});
+    src.addEventListener('input',write);keep.addEventListener('input',write);
+    $('#wt-reset').addEventListener('click',function(){
+      src.value=src.defaultValue;keep.value=keep.defaultValue;task=0;
+      acts.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===0))});write();st.textContent='换回示例了。';
+    });
+    cp.addEventListener('click',function(){
+      var done=function(){st.textContent='复制好了，可以贴给模型。'};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.textContent).then(done,sel2)}else sel2();
+      function sel2(){
+        var r=document.createRange();r.selectNodeContents(out);var g=getSelection();g.removeAllRanges();g.addRange(r);
+        try{if(document.execCommand('copy')){done();return}}catch(e){}
+        st.textContent='指令已经选中，用系统的复制就行。';
+      }
+    });
+    write();
+  }
+
+  // 评测 · 动作判定
+  var pose=$('#pose-tabs');
+  if(pose){
+    var plate=$('.ev-plate'),jb=$('#ev-judge .dymo'),jp=$('#ev-judge p');
+    var J=[['符合','两人各握一根杆，空着的手牵在一起，男方外侧的手握在头顶上方。'],
+           ['局部偏差','手牵上了，男方外侧的手握在额头附近，比要求的位置低。'],
+           ['未通过','女方两只手已经握在杆上，又多出一只手去牵男方。人体结构不对，牵手不成立。']];
+    tabs(pose,function(i){plate.setAttribute('data-pose',String(i));jb.textContent=J[i][0];jb.setAttribute('data-v',String(i));jp.textContent=J[i][1]});
+  }
 })();
 </script>
 </body>
