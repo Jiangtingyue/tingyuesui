@@ -1550,17 +1550,6 @@ html,body{overflow-x:clip}
 
 <style>
 /* ---------- v5.6 House 技术细节折叠 ---------- */
-.deep-toggle{margin:clamp(70px,10vh,120px) auto 0;max-width:760px;text-align:center;padding:clamp(28px,4vw,44px) clamp(20px,4vw,40px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.deep-toggle .deep-sum{margin:14px auto 22px;max-width:34em;color:var(--ink-2);font-size:15px;line-height:1.9}
-.deep-btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:14px;letter-spacing:.12em;cursor:pointer;transition:background .3s,color .3s}
-.deep-btn:hover,.deep-btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
-.deep-btn i{font-style:normal;transition:transform .35s ease}
-.deep-toggle.open .deep-btn i{transform:rotate(180deg)}
-.deep{animation:deepIn .6s ease both}
-@keyframes deepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.deep-end{text-align:center;margin:clamp(60px,8vh,100px) 0 0}
-@media (prefers-reduced-motion:reduce){.deep{animation:none}}
-@media print{.deep[hidden]{display:block!important}.deep-toggle,.deep-end{display:none}}
 </style>
 <style>
 /* ---------- House 天气窗：一张钉在窗玻璃上的纸卡，窗外随滚动从晴天到雨天再到水波 ---------- */
@@ -2715,12 +2704,7 @@ html,body{overflow-x:clip}
       </figure></div>
     </div>
 
-    <div class="deep-toggle rv" id="deep-toggle">
-      <p class="label">For interviewers · 技术细节</p>
-      <p class="deep-sum">一条消息的旅程 · 记忆架构 MEMORY.md · Prompt 全透明 · 同类产品对比 · 验收单与演示版</p>
-      <button type="button" class="deep-btn" aria-expanded="false" aria-controls="house-deep"><span>展开技术细节</span><i aria-hidden="true">↓</i></button>
-    </div>
-    <div class="deep" id="house-deep" hidden>
+    <div class="deep" id="house-deep">
     <div class="journey">
       <p class="label rv">How it works · 一条消息的旅程</p>
       <h3 class="rv" style="font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.5;margin-top:14px;max-width:26em">从按下发送到回复出现，一条消息会经过这些地方。</h3>
@@ -2891,7 +2875,6 @@ html,body{overflow-x:clip}
       </div>
     </div>
 
-    <div class="deep-end"><button type="button" class="deep-btn deep-close"><span>收起技术细节</span><i aria-hidden="true">↑</i></button></div>
     </div>
     <div class="ownership rv">
       <span class="label" style="display:block;margin-bottom:8px">Ownership · 权属</span>
@@ -6261,28 +6244,6 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
 })();
 </script>
 
-<script>
-/* v5.6：House 的技术细节默认收起，给面试官按需展开 */
-(function(){
-  var deep=document.getElementById('house-deep'),tg=document.getElementById('deep-toggle');if(!deep||!tg)return;
-  var btn=tg.querySelector('.deep-btn'),close=deep.querySelector('.deep-close');
-  function refresh(){requestAnimationFrame(function(){if(window.ScrollTrigger)ScrollTrigger.refresh();window.dispatchEvent(new Event('resize'))})}
-  function set(open,scroll){
-    deep.hidden=!open;tg.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
-    btn.querySelector('span').textContent=open?'收起技术细节':'展开技术细节';
-    refresh();
-    if(scroll){var t=open?deep:tg;setTimeout(function(){if(window.__smoothTo)window.__smoothTo(t);else t.scrollIntoView({behavior:'smooth'})},60)}
-  }
-  btn.addEventListener('click',function(){set(deep.hidden,true)});
-  if(close)close.addEventListener('click',function(){set(false,true)});
-  // 有链接指向技术细节里的内容时，先自动展开
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
-    var id=a.getAttribute('href').slice(1);if(!id)return;var t=document.getElementById(id);
-    if(t&&deep.hidden&&deep.contains(t))set(true,false);
-  },true);
-})();
-</script>
 <script>
 /* House 宣传片：不在页面加载时下载。load 之后空闲时只挂封面（WebP，约 80KB）。
    滑到画面露出一半时静音自动播放（这时才开始下载视频），滑走就暂停，滑回来接着放；
