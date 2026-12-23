@@ -14,11 +14,9 @@
 <meta property="og:image" content="https://jiangtingyue.github.io/tingyuesui/assets/ae6218a853.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1171">
-<!-- 在线时加载，离线时自动回落到 macOS 自带的 Didot / 宋体 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+SC:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+SC:wght@400;600&display=swap"></noscript>
+<!-- 字体放在自己的仓库里（assets/fonts，改了文字后重跑 build_fonts.py）。Mac 和 iPhone 用系统自带的 Didot / 宋体，一个字体文件都不下；Windows 和安卓才下 -->
+<link rel="preload" as="style" href="assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="assets/fonts/fonts.css"></noscript>
 <noscript><style>#page.intro,.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style>
 :root{
@@ -2781,7 +2779,7 @@ html,body{overflow-x:clip}
         <div class="jr-stage">
           <svg viewBox="0 0 524 628" role="img" aria-label="House 架构：一条消息从聊天界面到模型再回来的路径">
             <defs><marker id="jr-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A8276"/></marker></defs>
-            <text class="jr-cap" x="10" y="24">你的电脑 · 数据不出设备</text>
+            <text class="jr-cap" x="10" y="24">你的电脑 · 数据存在本机</text>
             <rect class="jr-frame" x="10" y="34" width="500" height="470"/>
             <g data-s="1 6"><rect class="jr-box" x="34" y="58" width="452" height="62"/><text class="jr-t" x="54" y="84">聊天界面</text><text class="jr-s" x="54" y="105">新版是 App 里的网页 · 手机连回这台 Mac</text></g>
             <path class="jr-ln" data-s="1" d="M260 120V148" marker-end="url(#jr-ar)"/>
@@ -2820,7 +2818,7 @@ html,body{overflow-x:clip}
 
 <div class="mem">
       <p class="label rv">Memory · 记忆是怎么工作的</p>
-      <h3 class="rv" style="font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.5;margin-top:14px;max-width:26em">这套记忆只用用户说过的原话，<span class="rn-key">每一条都能查到出处</span>。</h3>
+      <h3 class="rv" style="font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.5;margin-top:14px;max-width:26em">长期事实只从用户说过的原话里提取，<span class="rn-key">每一条都能查到出处</span>。</h3>
       <div class="readme rv"><i class="binder" aria-hidden="true"></i>
         <div class="readme-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">MEMORY.md</span><span class="meta">House · v22</span></div>
         <div class="readme-body">
@@ -2841,7 +2839,7 @@ html,body{overflow-x:clip}
 
           <h5>模型看到的样子（示例）</h5>
 <pre class="readme-code"><span class="t">&lt;memory_atoms source_verified="true"&gt;</span>
-- M128 · preference · observed=2026-09-12 · 来源消息 4521
+- M128 · preference · observed=2026-09-12 · 来源消息 3962
   事实：不吃香菜
   用户原文：我不吃香菜
 <span class="t">&lt;/memory_atoms&gt;</span></pre>
@@ -2866,11 +2864,11 @@ html,body{overflow-x:clip}
         <p class="label rv">Transparency · 看得见的 Prompt</p>
         <h3 class="rv">每一轮发给模型的内容，<br>都能打开核对。</h3>
         <p class="lead rv">我做了一个 Prompt 控制台。每一轮实际发给模型的系统提示、人设、记忆和上下文都能在这里看到，哪些被带进去、哪些被裁掉也会标出来。系统提示和人设可以直接在这里改。</p>
-        <p class="lead rv">服务商在接口之后自己加的规则，本机读不到，我就标成“不可见”。</p>
+        <p class="lead rv">服务商在接口之后自己加的规则，本机读不到，我就标成「不可见」。</p>
       </div>
       <figure class="print r1 rv"><span class="tape tr"></span>
         <img loading="lazy" src="assets/23ef9dd87e.webp" srcset="assets/23ef9dd87e-400.webp 400w, assets/23ef9dd87e-800.webp 800w, assets/23ef9dd87e-1200.webp 1200w, assets/23ef9dd87e.webp 1400w" sizes="(max-width: 600px) 92vw, 1100px" width="1400" height="903" decoding="async" alt="Prompt 全透明控制台">
-        <figcaption>图 · Prompt 控制台。系统提示按用途拆开计数。</figcaption>
+        <figcaption>Prompt 控制台。系统提示按用途拆开计数。</figcaption>
       </figure>
     </div>
 
@@ -2884,7 +2882,7 @@ html,body{overflow-x:clip}
     <table class="compare">
       <thead><tr><th>维度</th><th>猫箱</th><th>星野</th><th>酒馆 SillyTavern</th><th class="me">House</th></tr></thead>
       <tbody>
-        <tr><td>数据归属</td><td><span class="dot o">○</span> 平台</td><td><span class="dot o">○</span> 平台</td><td><span class="dot f">●</span> 用户</td><td class="me"><span class="dot f">●</span> 用户，不出设备</td></tr>
+        <tr><td>数据归属</td><td><span class="dot o">○</span> 平台</td><td><span class="dot o">○</span> 平台</td><td><span class="dot f">●</span> 用户</td><td class="me"><span class="dot f">●</span> 用户，存在本机</td></tr>
         <tr><td>长程记忆</td><td><span class="dot h">◐</span> 会员权益</td><td><span class="dot h">◐</span> 会员权益</td><td><span class="dot h">◐</span> 手动维护世界书</td><td class="me"><span class="dot f">●</span> 整窗和跨窗口检索，每条可溯源</td></tr>
         <tr><td>记忆可溯源</td><td><span class="dot o">○</span> 不可见</td><td><span class="dot o">○</span> 不可见</td><td><span class="dot h">◐</span> 条目可见</td><td class="me"><span class="dot f">●</span> 定位到原始消息编号</td></tr>
         <tr><td>状态与事实隔离</td><td><span class="dot o">○</span> 未区分</td><td><span class="dot o">○</span> 未区分</td><td><span class="dot o">○</span> 摘要固化情绪</td><td class="me"><span class="dot f">●</span> 分库存放</td></tr>
@@ -2955,7 +2953,7 @@ html,body{overflow-x:clip}
 <!-- 故事工作台 -->
 <section id="workbench">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°02 · Workbench</span><span class="no">02</span></div>
+    <div class="sec-head"><span class="label">N°02 · Workbench</span><span class="no">03</span></div>
     <div class="wb-head">
       <div>
         <h2 class="wb-title rv">故事工作台</h2>
@@ -3038,7 +3036,7 @@ html,body{overflow-x:clip}
 <!-- 模型评测 -->
 <section id="evaluation">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°03 · Evaluation</span><span class="no">03</span></div>
+    <div class="sec-head"><span class="label">N°03 · Evaluation</span><span class="no">04</span></div>
     <h2 class="rv" style="font-size:clamp(34px,4.2vw,60px);line-height:1.3;font-weight:600;letter-spacing:.04em">模型评测</h2>
     <p class="lede rv" style="margin-top:22px">这一章是我做过的几次模型评测：多轮剧情对话、剧情文本、双人合拍生图，还有故事内容的抽样研究和竞品对照。每一项都是逐轮、逐张对着要求核对出来的。</p>
 
@@ -3169,7 +3167,7 @@ html,body{overflow-x:clip}
 <!-- 导览 -->
 <section id="tour">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Quick Tour · 快速导览</span><span class="no">04</span></div>
+    <div class="sec-head"><span class="label">Quick Tour · 快速导览</span><span class="no">05</span></div>
     <div class="tour-frame rv">
       <img class="tour-bg" src="assets/ae6218a853-800.webp" width="800" height="586" loading="lazy" decoding="async" alt="">
       <div class="tour-side"><div class="on" id="ts1"><i></i>01 选择方向</div><div id="ts2"><i></i>02 查看介绍</div></div>
@@ -3182,7 +3180,7 @@ html,body{overflow-x:clip}
 <!-- 01 目录 -->
 <section id="index">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Index · 目录</span><span class="no">05</span></div>
+    <div class="sec-head"><span class="label">Index · 目录</span><span class="no">06</span></div>
     <ol class="index-list">
 <li><a href="#four"><span class="n">N°00</span><span class="t">个人概况<small>VISUAL · FILM · WORDS · SYSTEMS</small></span><span class="y">Profile</span></a></li>
 <li><a href="#house"><span class="n">N°01</span><span class="t">House · AI 情感陪伴应用<small>PRODUCT · DESIGN · AI ENGINEERING</small></span><span class="y">2026</span></a></li>
@@ -3199,7 +3197,7 @@ html,body{overflow-x:clip}
 <!-- 02 四种交付 -->
 <section id="four">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°00 · Profile</span><span class="no">06</span></div>
+    <div class="sec-head"><span class="label">N°00 · Profile</span><span class="no">07</span></div>
     <p class="label rv" style="margin-bottom:20px">Profile</p>
     <div class="intro-row">
       <div>
@@ -3219,7 +3217,7 @@ html,body{overflow-x:clip}
         <p>番茄小说签约作者。16 岁时写的知乎回答阅读 15.9 万。同一内容会按不同平台重写后发布。</p>
         <div class="proof">见 N°06 文字与内容</div></div>
       <div class="rv"><span class="label">04 · Systems</span><div class="k">Systems</div><div class="zh">AI 产品与评测</div>
-        <p>用 Claude Code 和 Codex 协作开发。我负责拆解需求、分配任务、验收和定位问题。两个月做了 21 个版本，现在是第 22 版。也做多轮对话和生图的模型评测。</p>
+        <p>用 Claude Code 和 Codex 协作开发。我负责拆解需求、分配任务、验收和定位问题。头两个月做了 21 个版本，现在是第 22 版。也做多轮对话和生图的模型评测。</p>
         <div class="proof">见 N°01、N°02 和 N°03</div></div>
     </div>
     <div class="travel rv">
@@ -3239,7 +3237,7 @@ html,body{overflow-x:clip}
 <div class="tx-gap" id="tx-gap" aria-hidden="true"></div>
 <section id="mv">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°04 · AIGC Film</span><span class="no">07</span></div>
+    <div class="sec-head"><span class="label">N°04 · AIGC Film</span><span class="no">08</span></div>
     <div class="mv">
       <div class="rv">
         <div class="filmstrip"></div>
@@ -3287,7 +3285,7 @@ html,body{overflow-x:clip}
 <!-- 05 人设载体 -->
 <section id="persona">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°05 · Interactive</span><span class="no">08</span></div>
+    <div class="sec-head"><span class="label">N°05 · Interactive</span><span class="no">09</span></div>
     <h2 class="rv" style="font-size:clamp(34px,4.2vw,60px);line-height:1.3;font-weight:600;letter-spacing:.04em">角色设定的五种载体</h2>
     <p class="lede dc rv" style="margin-top:22px">我为同一个角色做了五个可以交互的页面：机构档案、他的手机、两个小游戏和一个信件档案馆，分别从第三方、第一人称、游戏和书信的角度展示这个角色。下面每个都按原样缩小重画，会自己演示一遍。</p>
 
@@ -3433,7 +3431,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="method">
       <div class="rv"><span class="label">Behavior · 用行为写角色</span>
-        <p>设定里多写角色具体做的事，少用形容词。比如用“他给挑食的猫买指定的猫粮”来代替“他很细心”，模型拿到的信息更具体，长对话里角色也更稳定。</p></div>
+        <p>设定里多写角色具体做的事，少用形容词。比如用「他给挑食的猫买指定的猫粮」来代替「他很细心」，模型拿到的信息更具体，长对话里角色也更稳定。</p></div>
       <div class="rv"><span class="label">Negative space · 写清楚不会做的事</span>
         <p>除了写角色会做什么，也写清楚他不会做什么。这样可以减少模型变成普通助手的语气。</p></div>
     </div>
@@ -3454,7 +3452,7 @@ html,body{overflow-x:clip}
 <!-- 06 文字 -->
 <section id="words">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°06 · Words</span><span class="no">09</span></div>
+    <div class="sec-head"><span class="label">N°06 · Words</span><span class="no">10</span></div>
     <h2 class="rv" style="font-size:clamp(34px,4.2vw,60px);line-height:1.3;font-weight:600;letter-spacing:.04em;margin-bottom:clamp(56px,9vh,90px)">写作与内容运营</h2>
     <div class="clips">
       <div class="clip k1 r-1 rv"><span class="tape tl"></span><span class="label">番茄小说 · 签约作者 · 2025.09 – 2025.10</span>
@@ -3511,7 +3509,7 @@ html,body{overflow-x:clip}
 <!-- 07 能力 -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="label">N°07 · Toolkit</span><span class="no">10</span></div>
+    <div class="sec-head"><span class="label">N°07 · Toolkit</span><span class="no">11</span></div>
     <div class="skills">
       <div>
         <dl class="rv"><dt>AI 工具</dt><dd><b>Claude Code、Codex</b>（需求拆解、任务下发、产出验收、缺陷定位）<br>Claude、ChatGPT、Gemini、Grok；可灵 AI</dd></dl>
@@ -3672,12 +3670,12 @@ html,body{overflow-x:clip}
 
   // ---------- 命令面板 ----------
   var pal=document.getElementById('pal'),pq=document.getElementById('pal-q'),pl=document.getElementById('pal-list'),palOpen=false,act=0,items=[];
-  var pages=[['cover','封面','00'],['house','House · AI 情感陪伴应用','01'],['workbench','故事工作台','02'],['evaluation','模型评测','03'],['tour','快速导览','04'],['index','目录','05'],['four','个人概况','06'],['mv','AI MV','07'],['persona','角色设定的五种载体','08'],['words','写作与内容运营','09'],['skills','能力与工具','10'],['colophon','联系方式','11']];
+  var pages=[['cover','封面','01'],['house','House · AI 情感陪伴应用','02'],['workbench','故事工作台','03'],['evaluation','模型评测','04'],['tour','快速导览','05'],['index','目录','06'],['four','个人概况','07'],['mv','AI MV','08'],['persona','角色设定的五种载体','09'],['words','写作与内容运营','10'],['skills','能力与工具','11'],['colophon','联系方式','12']];   // 第三项是页码，和右下角的页码一致；章节的 N° 只在目录和页眉里用
   function render(){
     var q=pq.value.trim().toLowerCase();
     items=pages.filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>-1||p[0].indexOf(q)>-1});
     act=Math.min(act,Math.max(items.length-1,0));
-    pl.innerHTML='<li class="grp">PAGES</li>'+items.map(function(p,i){return '<li class="it'+(i===act?' act':'')+'" data-i="'+i+'"><span class="n">N°'+p[2]+'</span>'+p[1]+'<span class="k">ENTER</span></li>'}).join('')+(items.length?'':'<li class="it" style="color:var(--muted)">没有找到</li>')+'<li class="grp">ACTIONS</li><li class="it" data-act="theme"><span class="n">T</span>切换深色 / 浅色</li>';
+    pl.innerHTML='<li class="grp">PAGES</li>'+items.map(function(p,i){return '<li class="it'+(i===act?' act':'')+'" data-i="'+i+'"><span class="n">'+p[2]+'</span>'+p[1]+'<span class="k">ENTER</span></li>'}).join('')+(items.length?'':'<li class="it" style="color:var(--muted)">没有找到</li>')+'<li class="grp">ACTIONS</li><li class="it" data-act="theme"><span class="n">T</span>切换深色 / 浅色</li>';
   }
   function openPal(){palOpen=true;pal.classList.add('open');pal.setAttribute('aria-hidden','false');pq.value='';act=0;render();setTimeout(function(){pq.focus()},30)}
   function closePal(){palOpen=false;pal.classList.remove('open');pal.setAttribute('aria-hidden','true');pq.blur()}
@@ -3720,8 +3718,8 @@ html,body{overflow-x:clip}
     '视觉设计':['我用 Figma 独立设计了 House 的全部界面，做了三版迭代。这个网站的视觉也是我定的。','#house','查看 House'],
     '视频制作':['我用可灵 AI 独立完成了一支 3 分 20 秒的 MV，播放 2.8 万。我的专业是广播电视编导，会拍摄和剪辑。','#mv','查看 MV'],
     '内容写作':['我是番茄小说签约作者，也在知乎、微博和 LOFTER 写内容。16 岁时写的知乎回答阅读 15.9 万。','#words','查看写作'],
-    '模型评测':['我测过多轮剧情对话和双人合拍生图。15 张看着都自然的合拍图里，我找出了 7 张站位互换。','#evaluation','查看评测'],
-    'AI 协作开发':['我用 Claude Code 和 Codex 协作开发了 House。两个月做了 21 个版本，现在是第 22 版，有 586 项自动化测试。','#house','查看 House']};
+    '模型评测':['我测过多轮剧情对话、剧情文本和双人合拍生图。15 张看着都自然的合拍图里，我找出了 7 张站位互换。','#evaluation','查看评测'],
+    'AI 协作开发':['我用 Claude Code 和 Codex 协作开发了 House。头两个月做了 21 个版本，现在是第 22 版，有 586 项自动化测试。','#house','查看 House']};
   function morph(html){
     var h0=card.offsetHeight;card.style.height=h0+'px';stage.classList.add('fade');
     setTimeout(function(){
@@ -5062,8 +5060,14 @@ window.__init3D = function () {
   }
   [].slice.call(document.querySelectorAll('.co-copy,.cv-copy')).forEach(function(b){
     var tip=b.querySelector('i')||b,idle=tip.textContent,timer;
-    function say(w){clearTimeout(timer);b.classList.add('done');tip.textContent=w;timer=setTimeout(function(){b.classList.remove('done');tip.textContent=idle},1800)}
-    b.addEventListener('click',function(){copy(b.dataset.copy).then(function(){say('已复制')},function(){say('没复制上，长按邮箱可以选中')})});
+    function say(w,ms){clearTimeout(timer);b.classList.add('done');tip.textContent=w;timer=setTimeout(function(){b.classList.remove('done');tip.textContent=idle},ms)}
+    b.addEventListener('click',function(e){
+      var x=e.clientX,y=e.clientY;
+      copy(b.dataset.copy).then(function(){
+        say('已复制',1800);
+        try{b.dispatchEvent(new CustomEvent('xyj-copied',{detail:{x:x,y:y}}))}catch(err){}   // 纸屑只在真的复制上时撒
+      },function(){say('没复制上，长按邮箱可以复制',3600)});
+    });
   });
 })();
 </script>
@@ -5625,11 +5629,12 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
     });
   }
 
-  // 7. 复制邮箱时撒一小把纸屑（原来的复制功能不动）
+  // 7. 邮箱复制上了，撒一小把纸屑（复制那段脚本成功后发来 xyj-copied；用键盘按的没有坐标，就从按钮那里撒）
   var copyBtn = document.querySelector('.co-copy');
-  if (copyBtn && document.body.animate) copyBtn.addEventListener('click', function(e){
+  if (copyBtn && document.body.animate) copyBtn.addEventListener('xyj-copied', function(e){
     var colors = ['#16130F', '#7A1F1F', '#A8894E', '#D8CFBF', '#56637F'];
-    var x0 = e.clientX || (copyBtn.getBoundingClientRect().left + 40), y0 = e.clientY || copyBtn.getBoundingClientRect().top;
+    var at = e.detail || {};
+    var x0 = at.x || (copyBtn.getBoundingClientRect().left + 40), y0 = at.y || copyBtn.getBoundingClientRect().top;
     for (var i = 0; i < 22; i++) {
       var p = document.createElement('i'); p.className = 'confetti';
       var w = 5 + Math.random() * 4, h = 8 + Math.random() * 6;
@@ -6391,7 +6396,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   var touch=matchMedia('(hover: none) and (pointer: coarse)').matches;
   if(touch){
     var small=v.getAttribute('data-src-small');if(small)v.setAttribute('data-src',small);
-    var goLabel=ph.querySelector('.go');if(goLabel)goLabel.textContent='点击播放 · 5.6 MB';
+    var goLabel=ph.querySelector('.go');if(goLabel)goLabel.textContent='点击播放 · 约 6 MB';
   }
   function arm(){
     if(armed)return;armed=true;
@@ -7387,7 +7392,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
     var fmt=['改写后的正文，150 字以内。','6 到 8 句对白，每句单独一行。','新写的正文，200 字左右，不重复原文。'];
     function write(){
       var s=src.value.trim(),k=keep.value.trim();
-      if(!s){out.textContent='先在左边贴一段小说。';cp.disabled=true;return}
+      if(!s){out.textContent='先贴一段小说。';cp.disabled=true;return}
       out.textContent='本轮任务：'+acts[task].textContent+'\n'+ask[task]+'\n\n必须保留\n'+(k||'原文已有的人物关系和时间顺序。')+'\n\n原文\n'+s+'\n\n交付格式\n'+fmt[task];
       cp.disabled=false;
     }
