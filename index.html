@@ -6,19 +6,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徐钰洁 · 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130F'/%3E%3Cpath d='M13 31 32 15l19 16v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z' fill='%23F2EEE5'/%3E%3Crect x='27' y='37' width='10' height='15' rx='2' fill='%237A1F1F'/%3E%3C/svg%3E">
-<meta name="description" content="徐钰洁 · 用 AI 把想法做成可以交付的成品。广播电视编导 2027 届。">
+<meta name="description" content="徐钰洁 · 用 AI 把想法做成完整的成品。广播电视编导 2027 届，在找 AI 产品、模型评测和 AI 内容方向的实习。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="徐钰洁 · 作品集">
+<meta property="og:description" content="用 AI 把想法做成完整的成品。广播电视编导 2027 届，在找 AI 产品、模型评测和 AI 内容方向的实习。">
+<meta property="og:url" content="https://jiangtingyue.github.io/tingyuesui/">
+<meta property="og:image" content="https://jiangtingyue.github.io/tingyuesui/assets/ae6218a853.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1171">
 <!-- 在线时加载，离线时自动回落到 macOS 自带的 Didot / 宋体 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+SC:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+SC:wght@400;600&display=swap"></noscript>
+<noscript><style>#page.intro,.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style>
 :root{
   --bg:#F2EEE5;
   --paper:#FBF8F2;
   --ink:#16130F;
   --ink-2:#4A443C;
-  --muted:#8A8276;
+  --muted:#6F685D;
   --line:rgba(22,19,15,.16);
   --accent:#7A1F1F;
   --gold:#A8894E;
@@ -92,17 +100,32 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%,rgba(168,137,
 
 /* ---------- 00 封面 ---------- */
 #cover{min-height:100vh;padding:0;overflow:hidden}
+/* 屏幕矮的时候封面自己长高，文字列不再被裁掉（准确的高度由脚本按实际排版再算一次） */
+@media (min-width:981px){#cover{min-height:max(100vh,calc(150px + 14vw + 590px))}}
 .cv-bar{position:absolute;top:70px;left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:8px 0;z-index:3}
 .masthead{position:absolute;top:100px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(64px,15vw,240px);line-height:.92;letter-spacing:.05em;z-index:1;white-space:nowrap}
 .cv-lines{position:absolute;left:var(--gutter);top:calc(150px + 14vw);width:min(400px,36vw);z-index:3}
 .cv-lead{font-size:clamp(22px,2.1vw,30px);font-weight:600;line-height:1.6;letter-spacing:.04em;margin:14px 0 30px}
 .cv-list{list-style:none;border-top:1px solid var(--line)}
-.cv-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.cv-list li{border-bottom:1px solid var(--line)}
+.cv-list a{position:relative;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:13px 24px 13px 0;color:inherit}
+.cv-list a::after{content:"\2192";position:absolute;right:2px;top:50%;font-size:14px;line-height:1;color:var(--accent);opacity:0;transform:translate(-6px,-50%);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.cv-list a:hover::after,.cv-list a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.cv-list a:focus-visible{outline:none}
+.cv-list a:hover span,.cv-list a:focus-visible span{color:var(--accent)}
+@media (hover:none){.cv-list a::after{opacity:.5;transform:translate(0,-50%)}}
 .cv-list b{font-family:var(--display);font-weight:400;font-style:italic;font-size:30px;line-height:1;color:var(--accent)}
-.cv-list span{font-size:15px;line-height:1.6}
+.cv-list span{font-size:15px;line-height:1.6;text-wrap:balance;transition:color .3s ease}
 .cv-list small{display:block;font-size:12px;color:var(--muted)}
 .cv-name{margin-top:22px}
-.cv-role{margin-left:18px;padding-left:18px;border-left:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--accent)}
+.cv-find{margin-top:7px}
+.cv-reach{margin-top:7px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.cv-reach a{color:var(--ink);border-bottom:1px solid var(--line);transition:color .3s ease,border-color .3s ease}
+.cv-reach a:hover,.cv-reach a:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+.cv-copy{font:inherit;font-size:11px;letter-spacing:.2em;color:var(--muted);background:none;border:0;padding:6px 0;cursor:pointer;transition:color .3s ease}
+.cv-copy:hover,.cv-copy:focus-visible,.cv-copy.done{color:var(--accent);outline:none}
+.cv-role{display:inline-block;white-space:nowrap;margin-left:18px;padding-left:18px;border-left:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--accent)}
+@media (max-width:600px){.cv-role{display:block;margin:8px 0 0;padding-left:0;border-left:0}}
 .cv-cta{display:inline-flex;align-items:center;gap:14px;margin:-8px 0 30px;padding:10px 20px;border:1px solid var(--ink);color:var(--ink);font-size:14px;letter-spacing:.14em;text-decoration:none;transition:background .35s ease,color .35s ease}
 .cv-cta span{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .cv-cta:hover,.cv-cta:focus-visible{background:var(--ink);color:var(--paper);outline:none}
@@ -445,6 +468,9 @@ html.theming *,html.theming *::before{transition:background-color .7s ease,color
 /* ---------- 开场：整页从倾斜落平 ---------- */
 #page{transform-origin:50% 0}
 #page.intro{transform:perspective(1800px) rotateX(22deg) rotateZ(-5deg) scale(.86) translateY(70px);opacity:0}
+/* 第一段脚本跑完会给 html 加上 xyj-ready；4 秒还没加上，说明脚本没跑起来，正文自己显出来 */
+html:not(.xyj-ready) #page.intro,html:not(.xyj-ready) .rv{animation:xyj-safe .01s linear 4s forwards}
+@keyframes xyj-safe{to{opacity:1;transform:none}}
 #page.intro.play{transform:none;opacity:1;transition:transform 1.7s cubic-bezier(.2,.75,.15,1),opacity .9s ease}
 
 /* ---------- 快速导览（问答卡片） ---------- */
@@ -457,7 +483,7 @@ html.theming *,html.theming *::before{transition:background-color .7s ease,color
 .tour-side .on i{background:#fff}
 .tour-side div{opacity:.55}.tour-side .on{opacity:1}
 .tour-card{position:relative;z-index:2;width:min(560px,100%);background:rgba(251,248,242,.94);color:#16130F;border-radius:14px;padding:34px 34px 28px;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 30px 60px -20px rgba(0,0,0,.35);overflow:hidden;transition:height .6s cubic-bezier(.2,.8,.2,1)}
-.tour-card .q-prev{font-size:13px;color:#8A8276;margin-bottom:6px}
+.tour-card .q-prev{font-size:13px;color:#6F685D;margin-bottom:6px}
 .tour-card .q-ans{font-size:13.5px;color:#4A443C;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid rgba(22,19,15,.12)}
 .tour-card .q{font-size:clamp(18px,1.7vw,22px);font-weight:600;line-height:1.6}
 .tour-card .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -468,7 +494,7 @@ html.theming *,html.theming *::before{transition:background-color .7s ease,color
 .tour-card .acts a,.tour-card .acts button{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;cursor:pointer;color:#16130F}
 .tour-card .acts a{border:1px solid #16130F;padding:8px 16px;border-radius:999px;transition:background .25s,color .25s}
 .tour-card .acts a:hover{background:#16130F;color:#FBF8F2}
-.tour-card .acts button{color:#8A8276}
+.tour-card .acts button{color:#6F685D}
 .tour-card .stage{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 .tour-card .stage.fade{opacity:0;transform:translateY(8px)}
 .tour-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
@@ -649,16 +675,18 @@ html.theming *,html.theming *::before{transition:background-color .7s ease,color
 @keyframes gr-wipe{to{transform:scaleX(1)}}
 .fin-zh{position:relative;z-index:3;margin-top:10px;font-size:clamp(15px,1.3vw,18px);letter-spacing:.42em;color:var(--ink-2);opacity:0;transform:translateY(10px)}
 .fin.play .fin-zh{animation:up .9s cubic-bezier(.2,.8,.2,1) 3.1s forwards}
-.fin-mail{position:relative;z-index:3;margin-top:clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:14px 26px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;color:var(--ink);opacity:0;transform:translateY(14px) rotate(-1deg)}
+.fin-mail{position:relative;z-index:3;margin-top:clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:14px 26px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;color:var(--ink);transform:rotate(-1deg)}
 .fin-mail::before{content:"";position:absolute;inset:0;padding:5px;background:repeating-linear-gradient(135deg,#8a3b3b 0 10px,transparent 10px 16px,#3f5680 16px 26px,transparent 26px 32px);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;pointer-events:none}
-.fin.play .fin-mail{animation:mail-in 1s cubic-bezier(.2,.8,.2,1) 3.4s forwards}
+.fin.play .fin-mail{animation:mail-in .9s cubic-bezier(.2,.8,.2,1) .15s backwards}
 .fin-mail em{font-style:normal;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-right:8px}
 .fm-tag{font-family:var(--sans);font-size:9px;letter-spacing:.3em;color:#3f5680;align-self:center}
 .co-copy{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.co-copy i{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.12em;color:var(--muted);margin-left:8px;opacity:0;transition:opacity .3s}
+.co-mail{border-bottom:1px solid var(--line);transition:color .3s ease,border-color .3s ease}
+.co-mail:hover,.co-mail:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+.co-copy i{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.12em;color:var(--muted);margin-left:10px;opacity:.9;transition:opacity .3s}
 .co-copy:hover i,.co-copy.done i{opacity:1}.co-copy.done i{color:var(--accent)}
 @keyframes up{to{opacity:1;transform:none}}
-@keyframes mail-in{to{opacity:1;transform:rotate(-1deg)}}
+@keyframes mail-in{from{opacity:0;transform:translateY(14px) rotate(-1deg)}}
 /* 3D 贴纸：白边 + 投影，随手写节奏弹出 */
 .stk{position:absolute;width:var(--w);height:auto;z-index:2;transform:translate(-50%,-50%) rotate(var(--r)) scale(0);opacity:0;
   filter:saturate(.82) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 14px rgba(22,19,15,.22));
@@ -922,7 +950,7 @@ body{background-color:#FDF9EF;background-image:var(--paper-tex);background-size:
 
 /* ---------- 手机底部章节导航 ---------- */
 .dock{display:none}
-@media (max-width:760px){
+@media (max-width:980px){
   .dock{display:flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,140%);
     gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--bg) 95%,transparent);
     border:1px solid var(--line);box-shadow:0 10px 30px -12px rgba(0,0,0,.35);
@@ -935,7 +963,7 @@ body{background-color:#FDF9EF;background-image:var(--paper-tex);background-size:
   .dock .bar{position:absolute;left:18px;right:18px;bottom:1px;height:2px;border-radius:2px;overflow:hidden;opacity:.55}
   .dock .bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){.dock,.dock .pill{transition:none}}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){.dock,.dock .pill{transition:none}}
 @media print{.dock{display:none!important}}
 @supports not (background:color-mix(in srgb,red 50%,transparent)){
   .dock{background:rgba(242,238,229,.9)}
@@ -2490,25 +2518,27 @@ html,body{overflow-x:clip}
   <div class="theme-sw" role="group" aria-label="主题"><button data-t="paper" class="on" title="Paper 浅色" aria-label="浅色"></button><button data-t="onyx" title="Onyx 深色" aria-label="深色"></button></div>
   </div>
 </header>
-<div class="pager"><b id="pg-cur">01</b> / <span id="pg-all">08</span></div>
+<div class="pager"><b id="pg-cur">01</b> / <span id="pg-all">12</span></div>
 <div class="hint label">← → / 空格 翻页</div>
 
 <main id="page" class="intro">
 <!-- 00 封面 -->
 <section id="cover">
-  <div class="cv-bar label"><span><b>The AI Issue · N°01</b></span><span>September MMXXVI</span><span>Portfolio · 作品集</span><span>Guangzhou</span><span class="coord">23°07′N 113°15′E</span></div>
+  <div class="cv-bar label"><span><b>The AI Issue · N°01</b></span><span>December MMXXVI</span><span>Portfolio · 作品集</span><span>Guangzhou</span><span class="coord">23°07′N 113°15′E</span></div>
   <h1 class="masthead rv mh-gl" data-text="XU YUJIE" aria-label="XU YUJIE">XU YUJIE</h1>
 
   <div class="cv-lines">
-    <div class="label rv">Cover Story<b class="cv-role">AI 产品 · Agent</b></div>
+    <div class="label rv">Cover Story<b class="cv-role">AI 产品 · 模型评测 · AI 内容</b></div>
     <p class="cv-lead rv">用 AI 把想法<br>做成完整的成品。</p>
     <a class="cv-cta rv" href="#house">直接看 House<span aria-hidden="true">→</span></a>
     <ol class="cv-list">
-      <li class="rv"><b>21</b><span>两个月，21 个版本<small>独立开发的 AI 应用 House</small></span></li>
-      <li class="rv"><b>3′20″</b><span>独立完成的 AI MV<small>播放 2.8 万</small></span></li>
-      <li class="rv"><b>签约</b><span>番茄小说签约作者<small>连续 13 天日更</small></span></li>
+      <li class="rv"><a href="#house"><b>22</b><span>22 个版本，586 项自动化测试<small>独立开发的 AI 应用 House · 7 月至今</small></span></a></li>
+      <li class="rv"><a href="#evaluation"><b>7/15</b><span>15 张看着自然的合拍图，7 张站反<small>模型评测 · 逐轮、逐张对着要求核对</small></span></a></li>
+      <li class="rv"><a href="#mv"><b>3′20″</b><span>独立完成的 AI MV<small>播放 2.8 万</small></span></a></li>
     </ol>
     <div class="cv-name label rv"><b>徐钰洁</b> · 广播电视编导 · 2027 届</div>
+    <div class="cv-find label rv">找实习 · 每周 5 天 · 6 个月以上</div>
+    <div class="cv-reach rv"><a href="mailto:xuyujie608426@163.com">xuyujie608426@163.com</a><button type="button" class="cv-copy" data-copy="xuyujie608426@163.com">复制</button></div>
   </div>
 
   <div class="cv-vert">徐钰洁　作品集</div>
@@ -2519,7 +2549,7 @@ html,body{overflow-x:clip}
 
     <!-- 快门按下后弹出的拍立得 -->
     <a class="cv-pola" id="pola" href="#house">
-      <div class="ph"><img fetchpriority="high" src="assets/ae6218a853.webp" srcset="assets/ae6218a853-400.webp 400w, assets/ae6218a853-800.webp 800w, assets/ae6218a853-1200.webp 1200w, assets/ae6218a853.webp 1600w" sizes="(max-width: 600px) 33vw, (max-width: 1100px) 190px, 215px" width="1600" height="1171" decoding="async" alt="House 主界面"></div>
+      <div class="ph"><img src="assets/ae6218a853.webp" srcset="assets/ae6218a853-400.webp 400w, assets/ae6218a853-800.webp 800w, assets/ae6218a853-1200.webp 1200w, assets/ae6218a853.webp 1600w" sizes="(max-width: 600px) 33vw, (max-width: 1100px) 190px, 215px" width="1600" height="1171" decoding="async" alt="House 主界面"></div>
       <div class="cap">House<small>N°01 · 见第 02 页</small></div>
     </a>
 
@@ -2599,7 +2629,7 @@ html,body{overflow-x:clip}
       <div class="rv"><div class="v">22</div><div class="c">个版本，7 月至今</div></div>
       <div class="rv"><div class="v">140</div><div class="c">个服务端模块</div></div>
       <div class="rv"><div class="v">586</div><div class="c">项自动化回归测试</div></div>
-      <div class="rv"><div class="v">91.8<small>%</small></div><div class="c">请求缓存命中率</div></div>
+      <div class="rv"><div class="v">91.8<small>%</small></div><div class="c">请求缓存命中率，256 次请求里 235 次命中</div></div>
       <div class="rv"><div class="v">47</div><div class="c">份逐版审计与设计文档</div></div>
     </div>
 
@@ -2612,7 +2642,7 @@ html,body{overflow-x:clip}
       <figure class="print r-1">
         <span class="tape tc"></span>
         <img loading="lazy" src="assets/00a48ef953.webp" srcset="assets/00a48ef953-400.webp 400w, assets/00a48ef953-800.webp 800w, assets/00a48ef953-1200.webp 1200w, assets/00a48ef953.webp 1600w" sizes="(max-width: 600px) 81vw, (max-width: 1100px) 873px, 1039px" width="1600" height="1171" decoding="async" alt="House · 水波模式首页">
-        <figcaption>图 7-3 · 水波模式首页。左边是导航和最近对话，顶部可以在四个 Claude 模型之间切换。</figcaption>
+        <figcaption>水波模式首页。左边是导航和最近对话，顶部可以在四个 Claude 模型之间切换。</figcaption>
       </figure>
       <svg class="seal"><use href="#seal"/></svg>
     </div>
@@ -2622,7 +2652,7 @@ html,body{overflow-x:clip}
         <span class="tape tc"></span>
         <div class="filmstrip"></div>
         <div class="screen">
-          <video id="hfvid" controls playsinline preload="none" data-src="assets/0ad97f4123.mp4" data-poster="assets/c673bed757.webp" hidden></video>
+          <video id="hfvid" controls playsinline preload="none" data-src="assets/0ad97f4123.mp4" data-src-small="assets/0ad97f4123-720.mp4" data-poster="assets/c673bed757.webp" hidden></video>
           <button class="ph" id="hfph" type="button" aria-label="播放 House 宣传片">
             <div class="play"></div>
             <div class="label">HOUSE FILM &nbsp;·&nbsp; 49″ &nbsp;·&nbsp; 2026.10</div>
@@ -2863,7 +2893,7 @@ html,body{overflow-x:clip}
       </tbody>
     </table>
     </div>
-    <p class="foot rv">对比依据公开资料和个人使用体验，核对时间为 2026 年 9 月。House 的缺点是安装门槛较高，只支持单个角色。</p>
+    <p class="foot rv">对比依据公开资料和个人使用体验，核对时间为 2026 年 9 月。House 的缺点是安装门槛较高。</p>
 
     <div class="metrics">
       <div class="receipt-wrap rv"><div class="receipt">
@@ -2871,7 +2901,7 @@ html,body{overflow-x:clip}
         <ul>
         <li><b>54</b><span>个测试文件，不调用模型就能跑完。</span></li>
         <li><b>3</b><span>遍验收。重要改动都检查三遍，每个版本都做自检。</span></li>
-        <li><b>0</b><span>条数据丢失。21 个版本升级过程中数据完整保留。</span></li>
+        <li><b>0</b><span>条数据丢失。22 个版本升级过程中数据完整保留。</span></li>
         <li><b>6</b><span>种模型接入，包括 OpenAI、Anthropic、DeepSeek、GLM、OpenRouter 和本机的 Codex。</span></li>
       </ul>
         <div class="rc-foot"><div class="rc-sum"><span>合计</span><span>22 个版本 · 586 项测试</span></div><p>THANK YOU FOR READING</p><i class="rc-bar" aria-hidden="true"></i><small>* 未验证的功能已在文档中单独注明</small></div>
@@ -3072,7 +3102,7 @@ html,body{overflow-x:clip}
               <tbody><tr><th>基础动作</th><td>10</td><td>4</td><td>0</td></tr><tr><th>人设换位</th><td>0</td><td>0</td><td>2</td></tr><tr><th>标志特征</th><td>5</td><td>4</td><td>0</td></tr></tbody>
               <tfoot><tr><th>合计</th><td>15</td><td>8</td><td>2</td></tr></tfoot>
             </table>
-            <p class="ev-foot">7 个场景，真人和厚涂两种画风，每个条件生成一次。</p>
+            <p class="ev-foot">7 个场景，真人和厚涂两种画风，每个条件生成一次。和前面双女主的那 15 张不是同一批。</p>
           </div></div>
         </div>
       </div>
@@ -3189,7 +3219,7 @@ html,body{overflow-x:clip}
         <p>番茄小说签约作者。16 岁时写的知乎回答阅读 15.9 万。同一内容会按不同平台重写后发布。</p>
         <div class="proof">见 N°06 文字与内容</div></div>
       <div class="rv"><span class="label">04 · Systems</span><div class="k">Systems</div><div class="zh">AI 产品与评测</div>
-        <p>用 Claude Code 和 Codex 协作开发。我负责拆解需求、分配任务、验收和定位问题。两个月做了 21 个版本。也做多轮对话和生图的模型评测。</p>
+        <p>用 Claude Code 和 Codex 协作开发。我负责拆解需求、分配任务、验收和定位问题。两个月做了 21 个版本，现在是第 22 版。也做多轮对话和生图的模型评测。</p>
         <div class="proof">见 N°01、N°02 和 N°03</div></div>
     </div>
     <div class="travel rv">
@@ -3513,7 +3543,7 @@ html,body{overflow-x:clip}
         <p class="fin-zh">谢谢你看到这里。</p>
         <div class="fin-mail">
           <span class="fm-tag">PAR AVION · 航空</span>
-          <span><em>邮箱</em><button type="button" class="co-copy" data-copy="xuyujie608426@163.com">xuyujie608426@163.com<i>点击复制</i></button></span>
+          <span><em>邮箱</em><a class="co-mail" href="mailto:xuyujie608426@163.com">xuyujie608426@163.com</a><button type="button" class="co-copy" data-copy="xuyujie608426@163.com"><i>点击复制</i></button></span>
           <span><em>城市</em>广州</span>
           <span><em>到岗</em>每周 5 天 · 6 个月以上</span>
         </div>
@@ -3573,6 +3603,7 @@ html,body{overflow-x:clip}
     (window.__smoothTo?__smoothTo(t):t.scrollIntoView({behavior:'smooth'}));
   }
   document.addEventListener('keydown',function(e){
+    if(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
     if(e.target.tagName==='VIDEO'||palOpen||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key===' ')return;
     if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(1)}
@@ -3625,6 +3656,7 @@ html,body{overflow-x:clip}
   if(reduce){page.classList.remove('intro')}
   else{requestAnimationFrame(function(){requestAnimationFrame(function(){page.classList.add('play')})});
     setTimeout(function(){page.classList.remove('intro','play')},1900)}
+  document.documentElement.classList.add('xyj-ready');   // 走到这里说明脚本正常，关掉「4 秒后自己显出来」的兜底
 
   // ---------- 主题切换 ----------
   var sw=[].slice.call(document.querySelectorAll('.theme-sw button'));
@@ -3664,7 +3696,7 @@ html,body{overflow-x:clip}
       else if(e.key==='ArrowUp'){e.preventDefault();act=Math.max(act-1,0);render()}
       else if(e.key==='Enter'){e.preventDefault();choose(act)}
       return}
-    if(e.target.tagName==='INPUT')return;
+    if(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
     if(e.key==='/'){e.preventDefault();openPal()}
     else if(e.key==='t'||e.key==='T'){toggleTheme()}
   },true);
@@ -5013,12 +5045,27 @@ window.__init3D = function () {
 
 
 <script>
-document.querySelectorAll('.co-copy').forEach(function(b){b.addEventListener('click',function(){
-  var t=b.dataset.copy,em=b.querySelector('em');
-  function ok(){b.classList.add('done');em.textContent='已复制';setTimeout(function(){b.classList.remove('done');em.textContent='点击复制'},1600)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
-  else{var r=document.createRange();r.selectNodeContents(b.firstChild.parentNode);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}
-})});
+/* 复制邮箱：结尾和封面两处共用。剪贴板不让用时退回老办法，再不行就说一声 */
+(function(){
+  function legacy(t){
+    return new Promise(function(ok,no){
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);ta.select();try{ta.setSelectionRange(0,t.length)}catch(e){}
+      var done=false;try{done=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done?ok():no();
+    });
+  }
+  function copy(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).catch(function(){return legacy(t)});
+    return legacy(t);
+  }
+  [].slice.call(document.querySelectorAll('.co-copy,.cv-copy')).forEach(function(b){
+    var tip=b.querySelector('i')||b,idle=tip.textContent,timer;
+    function say(w){clearTimeout(timer);b.classList.add('done');tip.textContent=w;timer=setTimeout(function(){b.classList.remove('done');tip.textContent=idle},1800)}
+    b.addEventListener('click',function(){copy(b.dataset.copy).then(function(){say('已复制')},function(){say('没复制上，长按邮箱可以选中')})});
+  });
+})();
 </script>
 <script>
 // 手写动画：按字母宽度分配时长，模拟书写速度
@@ -5252,21 +5299,41 @@ window.__initFin3D = function(){
 })();
 </script>
 <script>
-/* 封面"直接看 House"：懒加载图片会在滚动途中撑高页面，到位后再校正一次 */
+/* 封面"直接看 House"和三条证据：懒加载图片会在滚动途中撑高页面，到位后再校正，最多四次 */
 (function(){
-  var cta=document.querySelector('.cv-cta'),t=document.getElementById('house');
-  if(!cta||!t)return;
-  cta.addEventListener('click',function(e){
-    e.preventDefault();e.stopPropagation();
-    var tries=0;
-    function go(){
-      var l=window.__lenis;
-      if(l){l.scrollTo(t,{onComplete:check})}
-      else{t.scrollIntoView({behavior:'smooth'});setTimeout(check,900)}
-    }
-    function check(){if(Math.abs(t.getBoundingClientRect().top)>4&&tries++<4)setTimeout(go,120)}
-    go();
+  [].slice.call(document.querySelectorAll('.cv-cta,.cv-list a')).forEach(function(a){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(!t)return;
+    a.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var tries=0;
+      function go(){
+        var l=window.__lenis;
+        if(l){l.scrollTo(t,{onComplete:check})}
+        else{t.scrollIntoView({behavior:'smooth'});setTimeout(check,900)}
+      }
+      function check(){if(Math.abs(t.getBoundingClientRect().top)>4&&tries++<4)setTimeout(go,120)}
+      go();
+    });
   });
+})();
+/* 封面在矮屏上：文字列放不下时让封面长高，不再被裁掉。
+   用 offsetTop / offsetHeight 量（开场时整页是斜着放的，getBoundingClientRect 不准）。 */
+(function(){
+  var cover=document.getElementById('cover'),lines=document.querySelector('.cv-lines'),fig=document.querySelector('.cv-fig');
+  if(!cover||!lines)return;
+  var wide=matchMedia('(min-width:981px)');
+  function fit(){
+    cover.style.minHeight='';
+    if(!wide.matches)return;
+    var need=lines.offsetTop+lines.offsetHeight+48;
+    if(fig)need=Math.max(need,fig.offsetTop+fig.offsetHeight+96);
+    cover.style.minHeight='max(100vh,'+Math.ceil(need)+'px)';
+  }
+  fit();
+  addEventListener('resize',fit);
+  addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
 <script>/*! 以下两个开源库按 MIT 协议内联，保留其许可声明：rough-notation v0.5.1、baffle v0.3.6
@@ -5545,7 +5612,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   var prev = null, pimg = null, vx = -400, vy = -400, pOn = false;
   if (fine) {
     var pick = {
-      '#four': '#four img', '#house': '#house img[alt="House · 水波模式 · 共同生活"]',
+      '#four': '#four img', '#house': '#house img[alt="House · 水波模式首页"]',
       '#mv': '#mv img', '#persona': '#persona img'
     };
     prev = document.createElement('div'); prev.className = 'idx-prev'; prev.setAttribute('aria-hidden', 'true');
@@ -5807,7 +5874,6 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
 })();
 </script>
 
-<script src="assets/vendor/rough-notation.min.js"></script>
 <script>
 /* v5.3：标签机标签 + 手绘标注 */
 (function(){
@@ -6321,6 +6387,12 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var c=navigator.connection||{};
   var lite=!!c.saveData||/2g$/.test(c.effectiveType||'');
+  // 手机和平板（没有鼠标的触屏）：iPhone 查不到是不是在用流量，所以一律不自动播放，点了才下 720p 的小版本
+  var touch=matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if(touch){
+    var small=v.getAttribute('data-src-small');if(small)v.setAttribute('data-src',small);
+    var goLabel=ph.querySelector('.go');if(goLabel)goLabel.textContent='点击播放 · 5.6 MB';
+  }
   function arm(){
     if(armed)return;armed=true;
     var poster=v.getAttribute('data-poster');
@@ -6354,7 +6426,7 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
   if(snd)snd.addEventListener('click',playWithSound);
   v.addEventListener('click',function(){if(auto&&!withSound)playWithSound();});
   v.addEventListener('error',function(){auto=false;withSound=false;showPoster();});
-  if(!reduce&&!lite&&'IntersectionObserver' in window){
+  if(!reduce&&!lite&&!touch&&'IntersectionObserver' in window){
     new IntersectionObserver(function(es){
       var e=es[es.length-1];
       if(withSound)return;
