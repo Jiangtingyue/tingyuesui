@@ -115,11 +115,21 @@ em.hl{font-style:normal;background:linear-gradient(transparent 62%,rgba(168,137,
 .cv-list b{font-family:var(--display);font-weight:400;font-style:italic;font-size:30px;line-height:1;color:var(--accent)}
 .cv-list span{font-size:15px;line-height:1.6;text-wrap:balance;transition:color .3s ease}
 .cv-list small{display:block;font-size:12px;color:var(--muted)}
+.role-paths{display:grid;grid-template-columns:minmax(130px,1fr) repeat(3,minmax(0,1fr));gap:18px;padding:28px var(--gutter);border-top:1px solid var(--line);color:var(--ink)}
+.role-paths-label{font:11px var(--sans);letter-spacing:.12em;color:var(--muted);align-self:center}
+.role-paths a{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:14px var(--sans)}
+.role-paths a b{font:italic 18px var(--display);color:var(--accent)}
+.role-paths a span{margin-left:auto}.role-paths a:hover,.role-paths a:focus-visible{color:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.role-paths{grid-template-columns:1fr;gap:4px}.role-paths-label{padding-bottom:8px}}
 .cv-name{margin-top:22px}
+#cover .cv-find{margin-top:12px;font-size:12px;letter-spacing:.04em;color:var(--ink)}
+#cover .cv-reach{margin-top:4px;font-size:13px;color:var(--ink)}
+.cv-list{margin-top:14px}
 .cv-find{margin-top:7px}
 .cv-reach{margin-top:7px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--muted)}
 .cv-reach a{color:var(--ink);border-bottom:1px solid var(--line);transition:color .3s ease,border-color .3s ease}
 .cv-reach a:hover,.cv-reach a:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+#cover .cv-resume{margin-left:12px}
 .cv-copy{font:inherit;font-size:11px;letter-spacing:.2em;color:var(--muted);background:none;border:0;padding:6px 0;cursor:pointer;transition:color .3s ease}
 .cv-copy:hover,.cv-copy:focus-visible,.cv-copy.done{color:var(--accent);outline:none}
 .cv-role{display:inline-block;white-space:nowrap;margin-left:18px;padding-left:18px;border-left:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--accent)}
@@ -2529,14 +2539,14 @@ html,body{overflow-x:clip}
     <div class="label rv">Cover Story<b class="cv-role">AI 产品 · 模型评测 · AI 内容</b></div>
     <p class="cv-lead rv">用 AI 把想法<br>做成完整的成品。</p>
     <a class="cv-cta rv" href="#house">直接看 House<span aria-hidden="true">→</span></a>
+    <div class="cv-find label">找实习 · 每周 5 天 · 6 个月以上</div>
+    <div class="cv-reach"><a href="mailto:xuyujie608426@163.com">xuyujie608426@163.com</a><button type="button" class="cv-copy" data-copy="xuyujie608426@163.com">复制</button><a class="cv-resume" href="assets/resume.pdf" target="_blank" rel="noopener">一页简历 ↗</a></div>
     <ol class="cv-list">
       <li class="rv"><a href="#house"><b>22</b><span>22 个版本，586 项自动化测试<small>独立开发的 AI 应用 House · 7 月至今</small></span></a></li>
       <li class="rv"><a href="#evaluation"><b>7/15</b><span>15 张看着自然的合拍图，7 张站反<small>模型评测 · 逐轮、逐张对着要求核对</small></span></a></li>
       <li class="rv"><a href="#mv"><b>3′20″</b><span>独立完成的 AI MV<small>播放 2.8 万</small></span></a></li>
     </ol>
     <div class="cv-name label rv"><b>徐钰洁</b> · 广播电视编导 · 2027 届</div>
-    <div class="cv-find label rv">找实习 · 每周 5 天 · 6 个月以上</div>
-    <div class="cv-reach rv"><a href="mailto:xuyujie608426@163.com">xuyujie608426@163.com</a><button type="button" class="cv-copy" data-copy="xuyujie608426@163.com">复制</button></div>
   </div>
 
   <div class="cv-vert">徐钰洁　作品集</div>
@@ -2589,6 +2599,7 @@ html,body{overflow-x:clip}
   </div>
 </section>
 <div class="flash" id="flash"></div>
+<nav class="role-paths" aria-label="按方向查看作品"><span class="role-paths-label">按方向查看 / EXPLORE</span><a href="#house"><b>01</b> AI 产品 House <span aria-hidden="true">↗</span></a><a href="#evaluation"><b>02</b> 模型评测 <span aria-hidden="true">↗</span></a><a href="#mv"><b>03</b> AI 内容 MV <span aria-hidden="true">↗</span></a></nav>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Product<i>✦</i></span><span>Film<i>✦</i></span><span>Words<i>✦</i></span><span>Systems<i>✦</i></span><span>Guangzhou<i>✦</i></span><span>MMXXVI<i>✦</i></span><span>Product<i>✦</i></span><span>Film<i>✦</i></span><span>Words<i>✦</i></span><span>Systems<i>✦</i></span><span>Guangzhou<i>✦</i></span><span>MMXXVI<i>✦</i></span><span>Product<i>✦</i></span><span>Film<i>✦</i></span><span>Words<i>✦</i></span><span>Systems<i>✦</i></span><span>Guangzhou<i>✦</i></span><span>MMXXVI<i>✦</i></span><span>Product<i>✦</i></span><span>Film<i>✦</i></span><span>Words<i>✦</i></span><span>Systems<i>✦</i></span><span>Guangzhou<i>✦</i></span><span>MMXXVI<i>✦</i></span></div></div>
 
 
@@ -2767,7 +2778,7 @@ html,body{overflow-x:clip}
       <div class="rv"><figure class="cab-view"><span class="tape tc"></span>
         <div class="cab-box"><img src="assets/cabinet.webp" width="970" height="1212" loading="lazy" decoding="async" alt="House 的九格柜：白色木抽屉，上面一瓶百合"><canvas aria-label="九格柜 3D 模型，可以左右拖动，点抽屉会拉开"></canvas>
         <button type="button" class="cab-go">转一转 3D 模型 ↗</button></div>
-        <figcaption>九格柜 · 3D 模型约 8 MB，点开时才加载。</figcaption>
+        <figcaption>九格柜 · 3D 模型约 5 MB，点开时才加载。</figcaption>
       </figure></div>
     </div>
 
@@ -3136,7 +3147,7 @@ html,body{overflow-x:clip}
       <div class="ev-no rv">05<small>内容研究</small></div>
       <div class="ev-pair">
         <div class="rv">
-          <h3 class="nx-h">热门、冷门和随机抽到的故事，放在一起比。</h3>
+          <h3 class="nx-h">热门、冷门和随机抽到的故事，放在一起比。</h3><p class="nx-p">范围与结论 对照高互动、低互动和随机抽样三组故事；热度与上线时间也影响对话量，需纳入下一轮对照。</p>
           <p class="nx-p">热门故事的开场白普遍很长。想知道长开场白是不是原因，我把高互动、低互动和随机抽到的故事分成三组，对照简介、开场白和世界观，再回到分镜脚本和生成的漫画，一页页看角色和情节有没有接上。</p>
           <p class="nx-p">题材、曝光和上线时间也会影响对话量，这些对照用来定下一轮要测的写法。</p>
         </div>
@@ -3151,7 +3162,7 @@ html,body{overflow-x:clip}
       <div class="ev-no rv">06<small>竞品对照</small></div>
       <div class="ev-pair">
         <div class="rv">
-          <h3 class="nx-h">对照六款角色对话产品，每条结论都标了来源。</h3>
+          <h3 class="nx-h">对照六款角色对话产品，每条结论都标了来源。</h3><p class="nx-p">范围与结论 对照 6 款角色对话产品；按实测、待测、未核实区分证据，不把朗读能力等同于双向通话或打断。</p>
           <p class="nx-p">比如听过朗读，只能说明它能把文字念出来。有没有双向通话、通话中能不能打断，要另外再测一轮。</p>
         </div>
         <dl class="ev-tags rv">
