@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>House 迭代手记 · 从一个聊天框，到十八间房</title>
+<meta name="description" content="徐钰洁的 House 迭代手记。从紫色的树洞到水面上的玻璃小屋，翻看 V1 到 V22 的 18 个精选画面。">
+<meta property="og:title" content="从一个聊天框，到十八间房 · House 迭代手记">
+<meta property="og:description" content="回到第一版树洞，翻开 House 的旧相册。">
+<meta property="og:url" content="https://jiangtingyue.github.io/tingyuesui/house/">
+<link rel="preload" as="image" href="../assets/v22-home.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130F'/%3E%3Cpath d='M13 31 32 15l19 16v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z' fill='%23F2EEE5'/%3E%3Crect x='27' y='37' width='10' height='15' rx='2' fill='%237A1F1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="journal.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2.5 12h18m-7-7.5L21 12l-7.5 7.5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m7-7.5L2.5 12l7.5 7.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 14v6h6m4-16h6v6M4 20l6.3-6.3m3.4-3.4L20 4"/></symbol>
+</defs></svg>
+<main>
+<header class="mast"><div class="mark"><b>XU YUJIE</b><a href="../#house" class="back"><span>← 返回作品集</span></a></div><span class="edition">The making of House</span><div class="period">JUL — DEC &nbsp; 2026</div></header>
+<section class="hero" aria-label="House 的五个开发片段">
+<div class="copy" id="copy">
+<div aria-live="polite" aria-atomic="true">
+<div class="kicker" id="kicker">01 &nbsp; / &nbsp; TREE HOLE &nbsp; · &nbsp; V1</div>
+<h1>House</h1>
+<h2 id="heading"><span class="line">从一个聊天框，</span><span class="line">到<em>十八间房</em>。</span></h2>
+<div id="desc" class="desc"><p>最早的 House 叫树洞。<br>打几个字，点一下「发送」。</p><p>好了，当时的家就这么大。</p></div>
+</div>
+<button class="act" id="next"><span class="circle"><svg aria-hidden="true"><use href="#right"/></svg></span><span id="nextname">翻开旧版相册</span></button>
+</div>
+<div class="scene">
+<section class="sheet premiere" aria-label="从树洞到 House">
+<button class="photo mainpic" data-zoom="hero" aria-label="放大开场画面">
+<span id="take" class="screen">
+<span id="then" class="arch" data-width="980" style="aspect-ratio:1400/909"><span class="original" style="width:980px;height:636.3px" data-template="first" inert></span></span>
+<img id="today" hidden src="../assets/v22-home.webp" fetchpriority="high" width="1400" height="909" alt="水面上漂着白花和一间点亮的玻璃小屋">
+</span>
+<span class="caption"><span id="stamp">Tree Hole, V1</span><span class="tiny"><span id="credit">按记忆复原 · 示例对话</span> &nbsp;<svg class="enlarge" aria-hidden="true"><use href="#expand"/></svg></span></span>
+</button>
+<div class="deck" role="group" aria-label="切换初版和现在">
+<button id="stay" aria-pressed="true">V1 &nbsp;初版</button>
+<div class="rule"><i id="beat"></i></div>
+<button id="again"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .4 7M3.5 3.5v6h6"/></svg><span id="playLabel">看换装</span></button>
+<div class="rule"></div>
+<button id="land" aria-pressed="false">V22 &nbsp;现在</button>
+</div>
+</section>
+<section class="sheet album" aria-label="旧版相册，精选 18 个画面" hidden>
+<button class="photo frame" data-zoom="album" aria-label="放大相册画面">
+<span id="mount"></span>
+<span class="caption"><span id="photoName"></span><span class="tiny"><span id="origin"></span> &nbsp;<svg class="enlarge" aria-hidden="true"><use href="#expand"/></svg></span></span>
+</button>
+<div class="album-controls">
+<div class="ruler" id="ruler" aria-label="按顺序选图" role="group"></div>
+<div class="transport">
+<button id="playall"><span id="playGlyph" aria-hidden="true">▶</span><span id="playText">连放</span></button>
+<span class="jump"><select id="choose" aria-label="选择版本"></select><span id="selectName" aria-hidden="true"></span><i aria-hidden="true">⌄</i></span>
+<div class="turn"><button aria-label="上一张" id="last"><svg aria-hidden="true"><use href="#left"/></svg></button><span id="count"></span><button aria-label="下一张" id="forth"><svg aria-hidden="true"><use href="#right"/></svg></button></div>
+</div></div></section>
+
+<section class="sheet proof" hidden aria-label="记忆来源演示">
+<div class="nb">
+<header class="panelhead">Memory notes <small>记忆来源 · 示例对话</small></header>
+<div class="talk">
+<div class="utter active"><span class="tag">我</span><b>我喜欢吃草莓。</b></div>
+<div class="utter other"><span class="tag">AI</span><b>那你应该也喜欢草莓蛋糕吧？</b></div>
+</div>
+<div class="evidence" aria-live="polite"><strong id="evtype">用户原话 · 可以记住</strong><div id="evtxt">我说的是「喜欢吃草莓」。这条偏好能追溯到我当时发的原话。</div></div>
+<div class="switcher"><span>按说话人核对</span><button id="source">再看 AI 的那句话 ↗</button></div>
+</div>
+</section>
+<section class="sheet replay" hidden aria-label="记忆去重回放">
+<div class="nb">
+<header class="panelhead">Replay <small>同一组对话 · 重复带入记忆的轮数</small></header>
+<div class="numbers">
+<div><span>调整前</span><div class="count">7 <small>/ 17 轮</small></div></div>
+<div><span>调整后</span><div class="count">0 <small>/ 17 轮</small></div></div>
+</div>
+<div class="reveal" id="reveal" aria-live="polite">当前对话里已经有<strong>「我喜欢吃草莓」</strong>。<br>记忆系统又送来一份<strong id="dup">「我喜欢吃草莓」</strong>。</div>
+<div class="switcher"><span>草莓例句演示</span><button id="dedup">核对一次原话 ↗</button></div>
+</div>
+</section>
+<section class="sheet end" hidden aria-label="十二月的界面截图">
+<button class="photo" data-zoom="room" aria-label="放大当前房间">
+<span id="room"><img data-src="../assets/v22-memory.webp" width="1400" height="909" alt="记忆馆的彩窗花房和玻璃球"><img data-src="../assets/v22-life.webp" width="1400" height="909" alt="生活柜里九个不同的抽屉" hidden><img id="lastHome" width="1400" height="909" alt="水面上的玻璃小屋" hidden></span>
+<span class="caption"><span id="roomCaption">Memory Atlas, December</span><span class="tiny">V22 &nbsp; <svg class="enlarge" aria-hidden="true"><use href="#expand"/></svg></span></span>
+</button>
+<div class="roomtabs" role="group" aria-label="切换房间"><button aria-pressed="true">记忆馆</button><button aria-pressed="false">生活柜</button><button aria-pressed="false">回家</button></div>
+</section>
+</div>
+</section>
+<div class="controls">
+<nav class="steps" aria-label="按章节翻阅">
+<button aria-label="初版到现在" class="step" aria-current="step"><sup>01 &nbsp; / &nbsp; V1–22</sup><span data-short="看换装">初版到现在</span></button>
+<button aria-label="旧版相册" class="step"><sup>02 &nbsp; / &nbsp; 精选 18</sup><span data-short="旧相册">旧版相册</span></button>
+<button aria-label="V19 到 21 谁说过这句话" class="step"><sup>03 &nbsp; / &nbsp; V19–21</sup><span data-short="找原话">谁说过这句话</span></button>
+<button aria-label="V21.3 少带一次" class="step"><sup>04 &nbsp; / &nbsp; V21.3</sup><span data-short="去重">少带一次</span></button>
+<button aria-label="V22 十八间房" class="step"><sup>05 &nbsp; / &nbsp; V22</sup><span data-short="十八间房">十八间房</span></button>
+</nav>
+<div class="browse"><button id="prevArrow" disabled aria-label="上一页"><svg aria-hidden="true"><use href="#left"/></svg></button><button id="nextArrow" aria-label="下一页"><svg aria-hidden="true"><use href="#right"/></svg></button></div>
+</div>
+<footer class="tail"><a class="back" href="../#house">← 返回作品集</a><span class="imprint">个人项目 &nbsp; · &nbsp; 徐钰洁 &nbsp; / &nbsp; 产品与设计</span><span class="counter"><b id="current">01</b> / 05</span></footer>
+</main>
+<dialog id="lightbox" aria-labelledby="zoomname"><div class="zoomhead"><span id="zoomname"></span><button class="close" id="close" aria-label="关闭大图">×</button></div><div class="magnified" id="bigger"></div></dialog>
+<div id="stills" hidden inert aria-hidden="true"><img data-asset="old9" alt="晴天的回家门牌" decoding="async" data-src="images/v7-6-sun.jpg"><img data-asset="old18" alt="暴雨时的绣球花" decoding="async" data-src="images/v7-6-1-rain.jpg"><img data-asset="old32" alt="城堡街景手机首页" decoding="async" data-src="images/v7-6-3-mobile.jpg"><img data-asset="old36" alt="手机里的生活页" decoding="async" data-src="images/v7-7-mobile.jpg"><img data-asset="old10" alt="晴天生活区的玻璃卡片" decoding="async" data-src="images/v7-6-life.jpg"><img data-asset="eight15" alt="玻璃门牌与撑伞的兔子" decoding="async" data-src="images/v8-8-sign.jpg"><img data-asset="eight22" alt="绣球花和透明门牌" decoding="async" data-src="images/v8-8-hydrangeas.jpg"><img data-asset="eight31" alt="信封、日历、日记和共读卡片" decoding="async" data-src="images/v8-9-8-drawers.jpg"><img data-asset="eight41" alt="记忆与历史迁移页" decoding="async" data-src="images/v10-8-search.jpg"><img data-asset="eight58" alt="日历、共读、日记和小票机" decoding="async" data-src="images/v15-6-desk.jpg"><img data-asset="eight60" alt="小票机和收纳盒" decoding="async" data-src="images/v15-6-printer.jpg"><img data-asset="eight65" alt="淡蓝色运行截图，回家和去见他" decoding="async" data-src="images/v19-6-home.jpg"></div><template id="first"><style>
+*{box-sizing:border-box} .shell{height:100%;width:100%;font:18px/1.45 Arial,"PingFang SC",sans-serif;background:#e7d6f3;color:#30203b;display:grid;grid-template-rows:58px 1fr;text-align:left}
+.bar{display:flex;gap:20px;align-items:center;background:#784495;color:white;padding:0 19px;border-bottom:2px solid #55256c}.bar b{font-size:26px;letter-spacing:3px}.bar span{margin-left:auto;font-size:16px;text-decoration:underline}
+.main{display:flex;overflow:hidden}.rail{width:210px;padding:15px 12px;border-right:1px solid #a17db4;background:#dec9f1}.new,.send{display:block;text-align:center;padding:6px 0;border:1px outset white;background:linear-gradient(#fffbff,#eae3ef);border-color:#fff #80598e #80598e #fff;box-shadow:0 0 0 1px #ab8dbe;border-radius:2px;font-size:17px}.history{margin:25px 0 7px;font-size:15px;color:#684579}.current{padding:7px 10px;background:#b58acb;color:#261231}
+.chat{margin:12px;flex:1;display:flex;flex-direction:column;border:1px solid #b699c8;background:#faf5ff}
+.title{padding:9px 13px;font-weight:bold;background:#f0e6fa;border-bottom:1px solid #ccb5dc}.messages{padding:29px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:23px}
+.line{display:flex;flex-direction:column;gap:5px}.who{font-size:15px;color:#825198}.bubble{padding:9px 16px;background:#ede5f6;border:1px solid #d6c2e7;border-radius:5px}.mine{align-self:flex-end;align-items:flex-end}.mine .bubble{background:#d4a0e0;border:1px solid #bf8acb}
+.write{margin-top:auto;padding:12px;display:flex;gap:10px;background:#ebdef4;border-top:1px solid #c8abd8;align-items:center}.field{height:58px;flex:1;background:#fff;border:1px inset #bda8c6;padding:9px;color:#89818c;font-size:16px}.send{width:80px;padding:15px 0}
+</style>
+<div class="shell"><div class="bar"><b>树洞</b><span>控制台</span></div>
+<div class="main"><div class="rail"><div class="new">＋ 新对话</div><div class="history">历史对话</div><div class="current">新对话</div></div>
+<div class="chat"><div class="title">新对话</div><div class="messages"><div class="line mine"><span class="who">我</span><span class="bubble">我回来了。</span></div><div class="line"><span class="who">AI</span><span class="bubble">嗯，给你留了灯。</span></div></div><div class="write"><span class="field">输入消息…</span><span class="send">发送</span></div></div></div></div>
+</template><template id="purple"><style>/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   树洞 v5.2 — 暖糖玻璃界面
+   奶油底色 × 玫瑰雾光 × 手机端安全区
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.tree {
+  --bg: #fff7ef;
+  --bg-secondary: rgba(255, 246, 238, 0.88);
+  --bg-tertiary: #ffece5;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --surface-hover: rgba(255, 232, 222, 0.72);
+  --border: rgba(177, 113, 91, 0.16);
+  --border-strong: rgba(207, 116, 120, 0.34);
+
+  --text: #3f2b2b;
+  --text-secondary: #856d68;
+  --text-tertiary: #b59b95;
+
+  --accent: #e2838d;
+  --accent-deep: #b85d74;
+  --accent-warm: #f1ad75;
+  --accent-glow: rgba(226, 131, 141, 0.28);
+  --accent-dim: rgba(226, 131, 141, 0.12);
+  --grad-accent: linear-gradient(135deg, #f3b176 0%, #e2838d 48%, #b979d7 100%);
+  --grad-soft: linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(255, 239, 232, .78));
+
+  --user-bubble: linear-gradient(135deg, rgba(255, 207, 193, 0.96), rgba(237, 151, 161, 0.9));
+  --assistant-bubble: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,246,241,.8));
+  --green: #73c99f;
+  --red: #e86666;
+  --orange: #eaa24f;
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  --sidebar-w: 302px;
+  --header-h: 58px;
+  --radius: 20px;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+.tree {
+  height: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 205, 170, .56), transparent 32%),
+    radial-gradient(circle at 84% 18%, rgba(226, 131, 141, .28), transparent 32%),
+    radial-gradient(circle at 70% 88%, rgba(185, 121, 215, .18), transparent 36%),
+    linear-gradient(180deg, #fff8f1 0%, #ffece7 50%, #fff8f0 100%);
+}
+
+.tree::before {
+  content: "";
+  position:absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.24) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at 50% 18%, black, transparent 74%);
+  opacity: .36;
+  z-index: 0;
+}
+
+.tree::after {
+  content: "";
+  position:absolute;
+  left: 50%; bottom: -26vh;
+  width: 80vw; height: 44vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(255, 184, 156, .34), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app { display:flex; height:100%; width:100%; overflow:hidden; position:relative; z-index:1; }
+
+::selection { background: rgba(226, 131, 141, .22); }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(183, 107, 104, .22); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(183, 107, 104, .38); }
+
+/* ━━━━━━━ 侧边栏 ━━━━━━━ */
+.sidebar {
+  width: var(--sidebar-w);
+  background: rgba(255, 246, 238, .78);
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: transform .38s var(--ease);
+  flex-shrink: 0;
+  box-shadow: 16px 0 44px rgba(133, 75, 62, .08);
+}
+
+.sidebar-header {
+  min-height: var(--header-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 16px 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h2 {
+  display:flex;
+  align-items:center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.sidebar-header h2::before {
+  content:"";
+  width: 30px;
+  height: 30px;
+  border-radius: 11px;
+  background: var(--grad-accent);
+  box-shadow: 0 8px 18px rgba(226, 131, 141, .26);
+}
+
+.session-list { flex:1; overflow-y:auto; padding: 10px; }
+
+.session-item {
+  padding: 12px 13px;
+  border-radius: 16px;
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: background .18s ease, transform .18s var(--ease), border-color .18s ease, box-shadow .18s ease;
+  border: 1px solid transparent;
+  position: relative;
+}
+.session-item:hover { background: rgba(255,255,255,.62); border-color: var(--border); }
+.session-item:active { transform: scale(.985); }
+.session-item.active {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(205, 116, 118, .14);
+}
+.session-item.active::before {
+  content:"";
+  position:absolute;
+  left: 9px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--grad-accent);
+  box-shadow: 0 0 0 4px rgba(226,131,141,.12);
+}
+.session-title {
+  display:block;
+  padding-left: 0;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.session-item.active .session-title { padding-left: 13px; }
+.session-meta { display:block; font-size: 11.5px; color: var(--text-tertiary); margin-top: 4px; }
+.session-item.active .session-meta { padding-left: 13px; }
+
+.sidebar-footer { padding: 10px; border-top: 1px solid var(--border); }
+
+.btn-nav {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 11px 13px;
+  background: rgba(255,255,255,.44);
+  border: 1px solid rgba(177,113,91,.10);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor:pointer;
+  transition: all .18s ease;
+}
+.btn-nav:hover { background: var(--surface-strong); color: var(--accent-deep); border-color: var(--border); }
+
+.sidebar-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background: rgba(73, 41, 40, .28);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  z-index:40;
+  opacity:0;
+  transition: opacity .3s ease;
+}
+.sidebar-overlay.show { display:block; opacity:1; }
+
+.main { flex:1; display:flex; flex-direction:column; min-width:0; position:relative; }
+.main::before {
+  content:"";
+  position:absolute;
+  inset: 12px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.22);
+  pointer-events:none;
+  z-index:-1;
+}
+
+.header {
+  height: var(--header-h);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(177,113,91,.12);
+  background: rgba(255, 248, 243, 0.72);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  position: relative;
+  z-index: 5;
+}
+.header-title {
+  font-size: 16px;
+  font-weight: 760;
+  flex:1;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  letter-spacing:.2px;
+}
+
+.header-status {
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  min-width: 56px;
+  justify-content:flex-end;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.header-status:empty::after { content:"陪伴中"; }
+.header-status::before {
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(115,201,159,.14), 0 0 12px rgba(115,201,159,.55);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.55; transform:scale(.82); }
+}
+
+.btn-icon {
+  width:38px;
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,.52);
+  border: 1px solid rgba(177,113,91,.10);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  cursor:pointer;
+  transition: all .18s ease;
+}
+.btn-icon:hover { background: var(--surface-strong); color: var(--accent-deep); border-color: var(--border); box-shadow: 0 8px 20px rgba(175, 102, 91, .10); }
+.btn-icon:active { transform: scale(.94); }
+
+.view { display:none; flex:1; flex-direction:column; min-height:0; }
+.view.active { display:flex; animation: viewIn .3s var(--ease); }
+@keyframes viewIn { from { opacity:0; transform: translateY(7px); } to { opacity:1; transform:none; } }
+
+/* ━━━━━━━ 聊天区 ━━━━━━━ */
+.messages {
+  flex:1;
+  overflow-y:auto;
+  padding: 22px 16px 10px;
+  display:flex;
+  flex-direction:column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  display:flex;
+  flex-direction:column;
+  max-width: min(88%, 720px);
+  animation: msgIn .32s var(--ease);
+}
+@keyframes msgIn {
+  from { opacity:0; transform: translateY(10px) scale(.985); }
+  to   { opacity:1; transform:none; }
+}
+
+.message.user { align-self:flex-end; align-items:flex-end; }
+.message.assistant {
+  align-self:flex-start;
+  align-items:flex-start;
+  max-width: min(94%, 760px);
+  position:relative;
+  padding-left: 44px;
+}
+.message.assistant::before {
+  content:"树";
+  position:absolute;
+  left:0;
+  top:1px;
+  width: 32px;
+  height: 32px;
+  border-radius: 13px;
+  display:grid;
+  place-items:center;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  background: var(--grad-accent);
+  box-shadow: 0 10px 24px rgba(226, 131, 141, .24);
+}
+
+.bubble {
+  padding: 12px 15px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 10px 26px rgba(133, 75, 62, .08);
+}
+.message.user .bubble {
+  background: var(--user-bubble);
+  color: #4b272b;
+  border: 1px solid rgba(255,255,255,.42);
+  border-bottom-right-radius: 8px;
+}
+.message.assistant .bubble {
+  background: var(--assistant-bubble);
+  border: 1px solid rgba(177,113,91,.13);
+  border-bottom-left-radius: 8px;
+  color: var(--text);
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 5px;
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+.message.assistant .msg-meta { margin-left: 2px; }
+
+.empty-state {
+  margin: auto;
+  width: min(92%, 460px);
+  text-align:center;
+  padding: 34px 24px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.56);
+  border: 1px solid rgba(177,113,91,.12);
+  box-shadow: 0 18px 50px rgba(133,75,62,.10);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+}
+.empty-state-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size: 25px;
+  background: var(--grad-accent);
+  box-shadow: 0 14px 30px rgba(226,131,141,.28);
+}
+.empty-state-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.empty-state-text { color: var(--text-secondary); font-size: 14px; }
+.empty-state-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top: 18px; }
+.empty-state-chip {
+  font-size: 12px;
+  color: var(--accent-deep);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 237, 229, .75);
+  border: 1px solid rgba(226,131,141,.14);
+}
+
+.typing-indicator {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--assistant-bubble);
+  border: 1px solid rgba(177,113,91,.13);
+  box-shadow: 0 10px 26px rgba(133, 75, 62, .08);
+}
+.typing-indicator span {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background: var(--accent);
+  opacity:.4;
+  animation: wave 1.2s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: .15s; }
+.typing-indicator span:nth-child(3) { animation-delay: .3s; }
+@keyframes wave {
+  0%,60%,100% { transform: translateY(0); opacity:.35; }
+  30% { transform: translateY(-6px); opacity:1; }
+}
+
+.input-area {
+  padding: 12px 16px calc(14px + var(--sab)/2);
+  background: linear-gradient(to top, rgba(255,247,239,.96) 58%, rgba(255,247,239,0));
+}
+.input-wrap {
+  display:flex;
+  align-items:flex-end;
+  gap:9px;
+  background: rgba(255,255,255,.74);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(177,113,91,.18);
+  border-radius: 26px;
+  padding: 8px 8px 8px 18px;
+  box-shadow: 0 14px 34px rgba(133,75,62,.12);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.input-wrap:focus-within {
+  background: rgba(255,255,255,.9);
+  border-color: rgba(226, 131, 141, .48);
+  box-shadow: 0 0 0 4px var(--accent-dim), 0 18px 42px rgba(226,131,141,.16);
+}
+
+#input {
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  resize:none;
+  max-height: 132px;
+  line-height: 1.55;
+  padding: 7px 0;
+}
+#input::placeholder { color: #b99990; }
+
+.btn-send {
+  width: 40px;
+  height: 40px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--grad-accent);
+  border:none;
+  border-radius: 50%;
+  color: #fffaf6;
+  cursor:pointer;
+  transition: all .22s var(--ease);
+  box-shadow: 0 8px 18px var(--accent-glow);
+}
+.btn-send:hover:not(:disabled) { transform: translateY(-1px) scale(1.04); box-shadow: 0 10px 24px var(--accent-glow); }
+.btn-send:active:not(:disabled) { transform: scale(.94); }
+.btn-send:disabled {
+  background: rgba(205, 176, 168, .28);
+  color: rgba(133, 109, 104, .58);
+  box-shadow:none;
+  cursor: default;
+}
+
+/* ━━━━━━━ 控制台 ━━━━━━━ */
+.tree{isolation:isolate;position:relative;text-align:left;pointer-events:none}*{animation:none!important;transition:none!important}
+.tree{--text:#f9eaff;--text-secondary:#e0cbe9;--text-tertiary:#ad9ac3;--accent:#d4a0e0;--accent-deep:#d4a0e0;--border:#b897cd38;--surface-hover:#e3beff24;--surface:#eeddff12;--surface-strong:#352648;--bg-secondary:#312342;--grad-accent:linear-gradient(125deg,#d4a0e0,#8761cd);--grad-soft:linear-gradient(125deg,#3a2b4c,#362844);background:radial-gradient(circle at 22% 11%,#623973,transparent 52%),radial-gradient(circle at 96% 94%,#403476,transparent 40%),#201532}
+.tree::before,.tree::after{display:none}
+.tree .sidebar,.tree .header,.tree .empty-state,.tree .input-area,.tree .session-item.active,.tree .empty-state-chip,.tree .btn-nav,.tree .btn-icon,.tree .input-wrap{background:#e2bcff12;border-color:#e9cdff38;color:var(--text)}
+.tree .empty-state-icon{background:var(--grad-accent);color:white}.tree .header-title:after{content:'';width:7px;height:7px;background:#88e5b4;display:inline-block;vertical-align:middle;border-radius:50%;margin-left:10px}
+.tree textarea,.tree textarea::placeholder{background:none;color:#dfc7ed}.tree .input-wrap{box-shadow:0 0 18px #d4a0e035}.tree .sidebar h2,.tree .session-title,.tree .empty-state-title,.tree .header-title{color:#f2dafd}
+</style><div class="tree">
+    <div id="app">
+        <!-- ── 侧边栏（Session列表）── -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>树洞</h2>
+                <button id="btn-new-session" class="btn-icon" title="新对话">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+            </div>
+            <div id="session-list" class="session-list"><div class="session-item active"><div class="session-title">新对话</div></div></div>
+            <div class="sidebar-footer">
+                <button id="btn-console" class="btn-nav" data-view="console">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    控制台
+                </button>
+            </div>
+        </div>
+
+        <!-- ── 主内容区 ── -->
+        <div id="main" class="main">
+            <!-- 顶部栏 -->
+            <header id="header" class="header">
+                <button id="btn-menu" class="btn-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div id="header-title" class="header-title">树洞</div>
+                <div id="header-status" class="header-status"></div>
+            </header>
+
+            <!-- ── 聊天视图 ── -->
+            <div id="view-chat" class="view active">
+                <div id="messages" class="messages"><div class="empty-state">
+        <div class="empty-state-icon">树</div>
+        <div class="empty-state-title">今晚也给你留着一盏灯</div>
+        <div class="empty-state-text">难受的、开心的、想不通的，都可以慢慢放进来。</div>
+        <div class="empty-state-chips">
+          <span class="empty-state-chip">随便说说</span>
+          <span class="empty-state-chip">整理心情</span>
+          <span class="empty-state-chip">继续上次</span>
+        </div>
+      </div>
+    </div>
+                <div class="input-area">
+                    <div class="input-wrap">
+                        <textarea id="input" placeholder="今天想把什么放进树洞？" rows="1"></textarea>
+                        <button id="btn-send" class="btn-send" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            </div></div></div></template><template id="rose"><style>/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   树洞 v5.2 — 暖糖玻璃界面
+   奶油底色 × 玫瑰雾光 × 手机端安全区
+━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.tree {
+  --bg: #fff7ef;
+  --bg-secondary: rgba(255, 246, 238, 0.88);
+  --bg-tertiary: #ffece5;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --surface-hover: rgba(255, 232, 222, 0.72);
+  --border: rgba(177, 113, 91, 0.16);
+  --border-strong: rgba(207, 116, 120, 0.34);
+
+  --text: #3f2b2b;
+  --text-secondary: #856d68;
+  --text-tertiary: #b59b95;
+
+  --accent: #e2838d;
+  --accent-deep: #b85d74;
+  --accent-warm: #f1ad75;
+  --accent-glow: rgba(226, 131, 141, 0.28);
+  --accent-dim: rgba(226, 131, 141, 0.12);
+  --grad-accent: linear-gradient(135deg, #f3b176 0%, #e2838d 48%, #b979d7 100%);
+  --grad-soft: linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(255, 239, 232, .78));
+
+  --user-bubble: linear-gradient(135deg, rgba(255, 207, 193, 0.96), rgba(237, 151, 161, 0.9));
+  --assistant-bubble: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,246,241,.8));
+  --green: #73c99f;
+  --red: #e86666;
+  --orange: #eaa24f;
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  --sidebar-w: 302px;
+  --header-h: 58px;
+  --radius: 20px;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+.tree {
+  height: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 205, 170, .56), transparent 32%),
+    radial-gradient(circle at 84% 18%, rgba(226, 131, 141, .28), transparent 32%),
+    radial-gradient(circle at 70% 88%, rgba(185, 121, 215, .18), transparent 36%),
+    linear-gradient(180deg, #fff8f1 0%, #ffece7 50%, #fff8f0 100%);
+}
+
+.tree::before {
+  content: "";
+  position:absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.24) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at 50% 18%, black, transparent 74%);
+  opacity: .36;
+  z-index: 0;
+}
+
+.tree::after {
+  content: "";
+  position:absolute;
+  left: 50%; bottom: -26vh;
+  width: 80vw; height: 44vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(255, 184, 156, .34), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app { display:flex; height:100%; width:100%; overflow:hidden; position:relative; z-index:1; }
+
+::selection { background: rgba(226, 131, 141, .22); }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(183, 107, 104, .22); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(183, 107, 104, .38); }
+
+/* ━━━━━━━ 侧边栏 ━━━━━━━ */
+.sidebar {
+  width: var(--sidebar-w);
+  background: rgba(255, 246, 238, .78);
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: transform .38s var(--ease);
+  flex-shrink: 0;
+  box-shadow: 16px 0 44px rgba(133, 75, 62, .08);
+}
+
+.sidebar-header {
+  min-height: var(--header-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 16px 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h2 {
+  display:flex;
+  align-items:center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.sidebar-header h2::before {
+  content:"";
+  width: 30px;
+  height: 30px;
+  border-radius: 11px;
+  background: var(--grad-accent);
+  box-shadow: 0 8px 18px rgba(226, 131, 141, .26);
+}
+
+.session-list { flex:1; overflow-y:auto; padding: 10px; }
+
+.session-item {
+  padding: 12px 13px;
+  border-radius: 16px;
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: background .18s ease, transform .18s var(--ease), border-color .18s ease, box-shadow .18s ease;
+  border: 1px solid transparent;
+  position: relative;
+}
+.session-item:hover { background: rgba(255,255,255,.62); border-color: var(--border); }
+.session-item:active { transform: scale(.985); }
+.session-item.active {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(205, 116, 118, .14);
+}
+.session-item.active::before {
+  content:"";
+  position:absolute;
+  left: 9px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--grad-accent);
+  box-shadow: 0 0 0 4px rgba(226,131,141,.12);
+}
+.session-title {
+  display:block;
+  padding-left: 0;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.session-item.active .session-title { padding-left: 13px; }
+.session-meta { display:block; font-size: 11.5px; color: var(--text-tertiary); margin-top: 4px; }
+.session-item.active .session-meta { padding-left: 13px; }
+
+.sidebar-footer { padding: 10px; border-top: 1px solid var(--border); }
+
+.btn-nav {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 11px 13px;
+  background: rgba(255,255,255,.44);
+  border: 1px solid rgba(177,113,91,.10);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor:pointer;
+  transition: all .18s ease;
+}
+.btn-nav:hover { background: var(--surface-strong); color: var(--accent-deep); border-color: var(--border); }
+
+.sidebar-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background: rgba(73, 41, 40, .28);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  z-index:40;
+  opacity:0;
+  transition: opacity .3s ease;
+}
+.sidebar-overlay.show { display:block; opacity:1; }
+
+.main { flex:1; display:flex; flex-direction:column; min-width:0; position:relative; }
+.main::before {
+  content:"";
+  position:absolute;
+  inset: 12px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.22);
+  pointer-events:none;
+  z-index:-1;
+}
+
+.header {
+  height: var(--header-h);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(177,113,91,.12);
+  background: rgba(255, 248, 243, 0.72);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  position: relative;
+  z-index: 5;
+}
+.header-title {
+  font-size: 16px;
+  font-weight: 760;
+  flex:1;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  letter-spacing:.2px;
+}
+
+.header-status {
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  min-width: 56px;
+  justify-content:flex-end;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.header-status:empty::after { content:"陪伴中"; }
+.header-status::before {
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(115,201,159,.14), 0 0 12px rgba(115,201,159,.55);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.55; transform:scale(.82); }
+}
+
+.btn-icon {
+  width:38px;
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,.52);
+  border: 1px solid rgba(177,113,91,.10);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  cursor:pointer;
+  transition: all .18s ease;
+}
+.btn-icon:hover { background: var(--surface-strong); color: var(--accent-deep); border-color: var(--border); box-shadow: 0 8px 20px rgba(175, 102, 91, .10); }
+.btn-icon:active { transform: scale(.94); }
+
+.view { display:none; flex:1; flex-direction:column; min-height:0; }
+.view.active { display:flex; animation: viewIn .3s var(--ease); }
+@keyframes viewIn { from { opacity:0; transform: translateY(7px); } to { opacity:1; transform:none; } }
+
+/* ━━━━━━━ 聊天区 ━━━━━━━ */
+.messages {
+  flex:1;
+  overflow-y:auto;
+  padding: 22px 16px 10px;
+  display:flex;
+  flex-direction:column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  display:flex;
+  flex-direction:column;
+  max-width: min(88%, 720px);
+  animation: msgIn .32s var(--ease);
+}
+@keyframes msgIn {
+  from { opacity:0; transform: translateY(10px) scale(.985); }
+  to   { opacity:1; transform:none; }
+}
+
+.message.user { align-self:flex-end; align-items:flex-end; }
+.message.assistant {
+  align-self:flex-start;
+  align-items:flex-start;
+  max-width: min(94%, 760px);
+  position:relative;
+  padding-left: 44px;
+}
+.message.assistant::before {
+  content:"树";
+  position:absolute;
+  left:0;
+  top:1px;
+  width: 32px;
+  height: 32px;
+  border-radius: 13px;
+  display:grid;
+  place-items:center;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  background: var(--grad-accent);
+  box-shadow: 0 10px 24px rgba(226, 131, 141, .24);
+}
+
+.bubble {
+  padding: 12px 15px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 10px 26px rgba(133, 75, 62, .08);
+}
+.message.user .bubble {
+  background: var(--user-bubble);
+  color: #4b272b;
+  border: 1px solid rgba(255,255,255,.42);
+  border-bottom-right-radius: 8px;
+}
+.message.assistant .bubble {
+  background: var(--assistant-bubble);
+  border: 1px solid rgba(177,113,91,.13);
+  border-bottom-left-radius: 8px;
+  color: var(--text);
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 5px;
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+.message.assistant .msg-meta { margin-left: 2px; }
+
+.empty-state {
+  margin: auto;
+  width: min(92%, 460px);
+  text-align:center;
+  padding: 34px 24px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.56);
+  border: 1px solid rgba(177,113,91,.12);
+  box-shadow: 0 18px 50px rgba(133,75,62,.10);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+}
+.empty-state-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size: 25px;
+  background: var(--grad-accent);
+  box-shadow: 0 14px 30px rgba(226,131,141,.28);
+}
+.empty-state-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.empty-state-text { color: var(--text-secondary); font-size: 14px; }
+.empty-state-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top: 18px; }
+.empty-state-chip {
+  font-size: 12px;
+  color: var(--accent-deep);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 237, 229, .75);
+  border: 1px solid rgba(226,131,141,.14);
+}
+
+.typing-indicator {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--assistant-bubble);
+  border: 1px solid rgba(177,113,91,.13);
+  box-shadow: 0 10px 26px rgba(133, 75, 62, .08);
+}
+.typing-indicator span {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background: var(--accent);
+  opacity:.4;
+  animation: wave 1.2s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: .15s; }
+.typing-indicator span:nth-child(3) { animation-delay: .3s; }
+@keyframes wave {
+  0%,60%,100% { transform: translateY(0); opacity:.35; }
+  30% { transform: translateY(-6px); opacity:1; }
+}
+
+.input-area {
+  padding: 12px 16px calc(14px + var(--sab)/2);
+  background: linear-gradient(to top, rgba(255,247,239,.96) 58%, rgba(255,247,239,0));
+}
+.input-wrap {
+  display:flex;
+  align-items:flex-end;
+  gap:9px;
+  background: rgba(255,255,255,.74);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(177,113,91,.18);
+  border-radius: 26px;
+  padding: 8px 8px 8px 18px;
+  box-shadow: 0 14px 34px rgba(133,75,62,.12);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.input-wrap:focus-within {
+  background: rgba(255,255,255,.9);
+  border-color: rgba(226, 131, 141, .48);
+  box-shadow: 0 0 0 4px var(--accent-dim), 0 18px 42px rgba(226,131,141,.16);
+}
+
+#input {
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  resize:none;
+  max-height: 132px;
+  line-height: 1.55;
+  padding: 7px 0;
+}
+#input::placeholder { color: #b99990; }
+
+.btn-send {
+  width: 40px;
+  height: 40px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--grad-accent);
+  border:none;
+  border-radius: 50%;
+  color: #fffaf6;
+  cursor:pointer;
+  transition: all .22s var(--ease);
+  box-shadow: 0 8px 18px var(--accent-glow);
+}
+.btn-send:hover:not(:disabled) { transform: translateY(-1px) scale(1.04); box-shadow: 0 10px 24px var(--accent-glow); }
+.btn-send:active:not(:disabled) { transform: scale(.94); }
+.btn-send:disabled {
+  background: rgba(205, 176, 168, .28);
+  color: rgba(133, 109, 104, .58);
+  box-shadow:none;
+  cursor: default;
+}
+
+/* ━━━━━━━ 控制台 ━━━━━━━ */
+.tree{isolation:isolate;position:relative;text-align:left;pointer-events:none}*{animation:none!important;transition:none!important}</style><div class="tree">
+    <div id="app">
+        <!-- ── 侧边栏（Session列表）── -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>树洞</h2>
+                <button id="btn-new-session" class="btn-icon" title="新对话">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+            </div>
+            <div id="session-list" class="session-list"><div class="session-item active"><div class="session-title">新对话</div></div></div>
+            <div class="sidebar-footer">
+                <button id="btn-console" class="btn-nav" data-view="console">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    控制台
+                </button>
+            </div>
+        </div>
+
+        <!-- ── 主内容区 ── -->
+        <div id="main" class="main">
+            <!-- 顶部栏 -->
+            <header id="header" class="header">
+                <button id="btn-menu" class="btn-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div id="header-title" class="header-title">树洞</div>
+                <div id="header-status" class="header-status"></div>
+            </header>
+
+            <!-- ── 聊天视图 ── -->
+            <div id="view-chat" class="view active">
+                <div id="messages" class="messages"><div class="empty-state">
+        <div class="empty-state-icon">树</div>
+        <div class="empty-state-title">今晚也给你留着一盏灯</div>
+        <div class="empty-state-text">难受的、开心的、想不通的，都可以慢慢放进来。</div>
+        <div class="empty-state-chips">
+          <span class="empty-state-chip">随便说说</span>
+          <span class="empty-state-chip">整理心情</span>
+          <span class="empty-state-chip">继续上次</span>
+        </div>
+      </div>
+    </div>
+                <div class="input-area">
+                    <div class="input-wrap">
+                        <textarea id="input" placeholder="今天想把什么放进树洞？" rows="1"></textarea>
+                        <button id="btn-send" class="btn-send" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            </div></div></div></template><template id="july"><style>.oldpage{font:400 16px/normal -apple-system,"PingFang SC",sans-serif;position:relative;isolation:isolate;letter-spacing:normal;text-align:left;height:100%;width:100%;overflow:hidden;pointer-events:none}
+.oldpage {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --ink: #24414b;
+  --muted: rgba(43, 72, 82, .66);
+  --line: rgba(255,255,255,.58);
+  --hair: rgba(44, 91, 104,.14);
+  --glass: rgba(245, 253, 255,.44);
+  --glass-strong: rgba(252,255,255,.64);
+  --glow: rgba(126, 216, 221,.28);
+  --accent: #6da7a1;
+  --accent-2: #d6c29a;
+  --warm: #d9a65f;
+  --danger: #f46f87;
+  --shadow: 0 22px 55px rgba(21, 57, 70, .14);
+  --overlay-a: rgba(230, 250, 252, .58);
+  --overlay-b: rgba(208, 235, 232, .34);
+  --bottom: rgba(15, 53, 65, .18);
+}
+* { box-sizing: border-box; }
+.oldpage { margin: 0; min-height: 100%; font-family: var(--font); color: var(--ink); }
+.oldpage { min-height: 100%; overflow-x: hidden; background: #dceff2; }
+.oldpage::before {
+  content: ""; position:absolute; inset: 0; z-index: -3;
+  background-image: linear-gradient(180deg, var(--overlay-a), var(--overlay-b) 46%, var(--bottom)), var(--bg-url);
+  background-size: cover; background-position: center; filter: saturate(.98) contrast(.95);
+}
+.oldpage::after {
+  content: ""; position:absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 9%, rgba(255,255,255,.74), transparent 27%),
+    radial-gradient(circle at 82% 18%, rgba(159,217,207,.20), transparent 28%),
+    linear-gradient(90deg, rgba(255,255,255,.08), transparent 18%, transparent 84%, rgba(255,255,255,.14));
+  backdrop-filter: blur(1.6px);
+}
+.oldpage.theme-rain {
+  --bg-url: url('images/v6-after-rain.jpg'); --overlay-a: rgba(222,244,243,.62); --overlay-b: rgba(190,221,219,.42); --bottom: rgba(18,58,63,.22);
+  --ink:#25484c; --accent:#6aa6a1; --accent-2:#b6b08c; --glass: rgba(242,252,252,.40); --glass-strong: rgba(250,255,255,.58);
+}
+
+
+
+button, input { font: inherit; color: inherit; }
+.app {
+  position: relative; width: min(100%, 450px); min-height: 100%; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+}
+.status { display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 2px 2px 18px; }
+.greeting .hello { font-family: var(--serif); font-size: 30px; letter-spacing:.12em; font-weight: 500; }
+.greeting .sub { margin-top: 5px; font-size: 13px; color: var(--muted); letter-spacing:.08em; }
+.weather {
+  min-width: 118px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.24);
+  backdrop-filter: blur(22px); box-shadow: 0 10px 26px rgba(36,75,90,.08); font-size: 12px; text-align:center;
+}
+.weather b { display:block; font-family: var(--serif); font-size: 16px; letter-spacing:.1em; }
+.resource {
+  display:grid; grid-template-columns: repeat(5,1fr); gap:0; overflow:hidden; border:1px solid var(--line); border-radius: 24px; background: var(--glass);
+  backdrop-filter: blur(28px) saturate(1.18); box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.res-item { padding: 12px 7px 13px; text-align:center; border-left: 1px solid var(--hair); min-width:0; }
+.res-item:first-child { border-left:0; }
+.res-item small { display:block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.res-item strong { display:block; font-family: var(--serif); font-size: 24px; line-height: 1.18; font-weight: 500; }
+.res-item em { font-style: normal; font-size: 16px; opacity: .72; }
+.view { display:none; animation: viewIn .32s ease both; }
+.view.active { display:block; }
+@keyframes viewIn { from { opacity:0; transform: translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
+.glass { border:1px solid var(--line); background: var(--glass); backdrop-filter: blur(28px) saturate(1.18); box-shadow: var(--shadow); }
+.hero {
+  position:relative; min-height: 218px; border-radius: 34px; padding: 26px 24px; overflow:hidden; margin: 16px 0 18px;
+}
+.hero::before { content:""; position:absolute; inset:-1px; background: radial-gradient(circle at 72% 23%, rgba(255,255,255,.62), transparent 26%), linear-gradient(135deg, rgba(255,255,255,.36), transparent 55%); pointer-events:none; }
+.hero .tag { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.28); border:1px solid var(--line); font-size:12px; color:var(--muted); }
+.hero h1 { position:relative; margin: 28px 0 8px; font-family: var(--serif); font-size: 58px; font-weight: 400; letter-spacing:.12em; }
+.hero p { position:relative; margin:0; color:var(--muted); letter-spacing:.06em; line-height:1.7; }
+.orbit { position:absolute; right:26px; bottom:24px; width:118px; height:118px; border:1px solid rgba(255,255,255,.55); border-radius:50%; opacity:.75; }
+.orbit::before { content:"相伴"; position:absolute; inset: 31px 0 auto; text-align:center; font-family:var(--serif); font-size:24px; }
+.orbit::after { content:"COMPANION"; position:absolute; inset:auto 0 29px; text-align:center; font-size:9px; letter-spacing:.35em; opacity:.62; }
+.float-menu { display:grid; grid-template-columns: repeat(4,1fr); gap:10px; margin: 16px 0 18px; }
+.float-btn { position:relative; height:62px; border:1px solid var(--line); border-radius:22px; background:rgba(255,255,255,.22); backdrop-filter:blur(24px); display:grid; place-items:center; gap:4px; box-shadow:0 14px 26px rgba(26,61,73,.08); cursor:pointer; }
+.float-btn span:first-child { font-size:20px; } .float-btn small { font-size:11px; color:var(--muted); }
+.dot { position:absolute; right:10px; top:10px; width:9px; height:9px; border-radius:50%; background:var(--danger); box-shadow:0 0 0 3px rgba(255,255,255,.7); }
+.chat-wrap { display:flex; flex-direction:column; gap:18px; padding-top: 8px; }
+.chat-title { display:flex; align-items:flex-end; justify-content:space-between; margin: 0 2px 12px; }
+ .oldpage{overflow:hidden!important;pointer-events:none!important}*{animation:none!important}.orbit{bottom:auto;top:24px;right:16px;transform:scale(.73);transform-origin:right top}.hero{min-height:226px}.res-item small{font-size:10px}.resource{grid-template-columns:1fr 1fr 1.18fr 1.4fr 1fr} * {animation:none!important}</style><div class="oldpage theme-rain"><div class="app"><section class="status">
+    <div class="greeting"><div class="hello">下午好，旅人</div><div class="sub">愿今天的你，被温柔以待。</div></div>
+    <div class="weather"><b>雨后 18°</b><span>青绿 · 微凉</span></div>
+  </section>
+
+  <section class="resource" aria-label="资源栏">
+    <div class="res-item"><small>♡ 心情值</small><strong>82<em>/100</em></strong></div>
+    <div class="res-item"><small>ϟ 体力值</small><strong>76<em>/120</em></strong></div>
+    <div class="res-item"><small>◇ 记忆碎片</small><strong>328</strong></div>
+    <div class="res-item"><small>☰ 对话次数</small><strong>8<em>/10</em></strong></div>
+    <div class="res-item"><small>✦ 代币</small><strong>12k</strong></div>
+  </section>
+
+  <main id="home" class="view active">
+    <div class="hero glass">
+      <span class="tag">✦ AI COMPANION HOME</span>
+      <h1>回家</h1>
+      <p>这里是你与小机器人一起停靠的水边小屋。<br/>今天的雨已经停了，玻璃上还留着一点光。</p>
+      <div class="orbit"></div>
+    </div>
+    <div class="float-menu">
+      <button class="float-btn"><span>✉</span><small>邮件</small><i class="dot"></i></button>
+      <button class="float-btn"><span>✧</span><small>活动</small><i class="dot"></i></button>
+      <button class="float-btn"><span>▣</span><small>商店</small></button>
+      <button class="float-btn"><span>⚙</span><small>设置</small></button>
+    </div>
+    </main></div></div></template><template id="augustpage"><style>.oldpage{font:400 16px/normal -apple-system,"PingFang SC",sans-serif;position:relative;isolation:isolate;letter-spacing:normal;text-align:left;height:100%;width:100%;overflow:hidden;pointer-events:none}
+.oldpage{
+  --ink:#f7fbff;
+  --muted:rgba(244,249,255,.72);
+  --line:rgba(255,255,255,.42);
+  --glass-a:rgba(238,246,255,.20);
+  --glass-b:rgba(177,202,231,.10);
+  --glass-c:rgba(255,255,255,.08);
+  --shadow:0 16px 48px rgba(7,22,43,.24), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(121,157,200,.12);
+  --r:26px;
+}
+*{box-sizing:border-box}
+.oldpage{height:100%;margin:0}
+.oldpage{
+  overflow:hidden;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#17324f;
+}
+button{font:inherit;color:inherit}
+.stage{position:relative;width:100%;height:100%;min-height:700px;isolation:isolate;background:#17324f}
+.stage::before{
+  content:"";position:absolute;inset:0;z-index:-5;
+  background-image:url(images/v8-8-water.jpg);
+  background-size:cover;background-position:center 48%;transform:scale(1.015);
+}
+.stage::after{
+  content:"";position:absolute;inset:0;z-index:-4;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(199,228,255,.02), rgba(16,34,58,.02) 36%, rgba(7,20,37,.26) 100%),
+    linear-gradient(180deg,rgba(6,18,34,.12),rgba(4,16,32,.02) 36%,rgba(5,18,34,.18));
+}
+.grain{position:absolute;inset:0;z-index:-2;opacity:.16;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+
+.glass{
+  position:relative;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,var(--glass-a),var(--glass-b) 54%,var(--glass-c));
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(1.18);
+  backdrop-filter:blur(14px) saturate(1.18);
+}
+.glass::before{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,0) 34%,rgba(164,201,244,.06) 72%,rgba(255,255,255,.15));
+  mix-blend-mode:screen;opacity:.62;
+}
+
+.topbar{
+  position:absolute;left:30px;right:30px;top:24px;height:58px;border-radius:22px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px 0 18px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:31px;height:31px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.brand-mark span{font-family:"Songti SC","STSong",serif;font-size:17px;transform:translateY(-1px)}
+.brand-copy{line-height:1.05}
+.brand-name{font-size:14px;font-weight:650;letter-spacing:.18em;text-shadow:0 1px 12px rgba(0,20,40,.45)}
+.brand-sub{margin-top:5px;color:var(--muted);font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+.now{font-family:"Songti SC","STSong",serif;font-size:12px;letter-spacing:.26em;color:rgba(250,253,255,.82);text-shadow:0 1px 12px rgba(0,20,40,.5)}
+.status{justify-self:end;display:flex;align-items:center;gap:9px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c9f6dc;box-shadow:0 0 13px rgba(165,255,205,.9)}
+.status span{font-size:11px;letter-spacing:.1em;color:rgba(246,252,255,.82)}
+
+.hero{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(760px,828.0px);text-align:center}
+.kicker{font-family:"Didot","Bodoni 72","Times New Roman","Songti SC",serif;font-style:italic;font-size:16px;letter-spacing:.12em;color:rgba(250,253,255,.84);text-shadow:0 2px 18px rgba(1,17,35,.5);margin-bottom:8px}
+.title{
+  margin:0;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:400;
+  font-size:clamp(68px,92.0px,128px);letter-spacing:.08em;line-height:.92;
+  color:rgba(248,252,255,.95);
+  text-shadow:0 3px 24px rgba(5,24,47,.50),0 0 1px rgba(255,255,255,.8);
+}
+.subtitle{margin-top:18px;font-family:"Songti SC","STSong",serif;font-size:15px;letter-spacing:.32em;color:rgba(248,252,255,.84);text-shadow:0 2px 18px rgba(1,17,35,.6)}
+.bunny{position:absolute;left:50%;top:calc(50% + 52px);transform:translateX(-50%);width:138px;height:auto;filter:drop-shadow(0 14px 20px rgba(4,17,32,.34));opacity:.98;user-select:none;pointer-events:none}
+
+.nav-wrap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;justify-content:center;width:min(900px,calc(1150.0px - 56px))}
+.nav-item{
+  appearance:none;border:1px solid rgba(255,255,255,.46);width:152px;height:62px;border-radius:24px;
+  background:linear-gradient(145deg,rgba(235,246,255,.24),rgba(166,194,226,.11) 55%,rgba(255,255,255,.08));
+  box-shadow:0 14px 34px rgba(2,17,35,.22),inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(105,148,191,.12);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  display:grid;grid-template-columns:34px 1fr;align-items:center;padding:0 14px;cursor:pointer;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.nav-item:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.72);background:linear-gradient(145deg,rgba(245,251,255,.33),rgba(172,204,237,.16) 55%,rgba(255,255,255,.11));box-shadow:0 20px 44px rgba(2,17,35,.27),inset 0 1px 0 rgba(255,255,255,.75)}
+.nav-item:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
+.nav-icon{width:31px;height:31px;border-radius:13px;border:1px solid rgba(255,255,255,.40);background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:15px;text-shadow:0 1px 12px rgba(0,15,30,.4)}
+.nav-text{text-align:left;padding-left:9px;line-height:1}
+.nav-cn{display:block;font-family:"Songti SC","STSong",serif;font-size:14px;letter-spacing:.16em;text-shadow:0 1px 12px rgba(0,17,35,.5)}
+.nav-en{display:block;margin-top:7px;font-size:8px;letter-spacing:.22em;color:rgba(244,250,255,.68);text-transform:uppercase}
+
+.weather{position:absolute;right:32px;top:106px;width:152px;height:78px;border-radius:24px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.temp{font-family:"Didot","Bodoni 72",serif;font-size:28px;letter-spacing:.02em}
+.weather small{display:block;font-size:9px;letter-spacing:.16em;color:rgba(246,251,255,.70);margin-top:5px}
+.weather-symbol{font-size:26px;opacity:.88}
+
+.note{position:absolute;left:32px;bottom:118px;width:176px;height:82px;border-radius:24px;padding:15px 16px}
+.note-title{font-family:"Songti SC","STSong",serif;font-size:12px;letter-spacing:.17em}
+.note-text{font-size:10px;line-height:1.55;color:rgba(247,251,255,.72);margin-top:7px;letter-spacing:.04em}
+
+.bunny{isolation:isolate;opacity:1;aspect-ratio:520/448;width:152px;top:calc(50% + 61px)}.bunny .beads{display:block;position:relative;width:100%;height:auto;z-index:1}.bunny::before{content:"";position:absolute;inset:0;background:#fff0cf;clip-path:polygon(5.38% 74.33%,5.77% 66.52%,9.62% 56.03%,14.23% 45.98%,16.73% 44.20%,18.27% 37.05%,21.73% 31.47%,25.00% 29.24%,28.65% 21.87%,33.85% 16.52%,41.73% 12.95%,49.42% 8.04%,55.96% 13.17%,63.27% 20.54%,67.31% 27.68%,71.15% 31.03%,74.81% 35.71%,75.58% 39.73%,79.23% 43.97%,84.62% 40.62%,89.23% 42.41%,91.92% 47.54%,90.38% 54.46%,88.46% 55.58%,92.88% 62.05%,95.19% 68.30%,93.46% 76.79%,87.88% 84.82%,82.12% 88.39%,81.15% 92.41%,71.35% 93.75%,69.04% 90.18%,58.08% 89.06%,55.38% 93.75%,44.04% 93.75%,40.19% 89.51%,36.92% 89.73%,35.00% 91.52%,25.38% 91.07%,25.00% 86.16%,26.15% 84.82%,23.08% 78.79%,20.96% 70.98%,17.31% 77.46%,14.04% 81.25%,9.23% 80.58%)} * {animation:none!important}</style><div class="oldpage ">
+<main class="stage">
+  <div class="grain"></div>
+
+  <header class="topbar glass" aria-label="顶部状态栏">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>家</span></div>
+      <div class="brand-copy">
+        <div class="brand-name">大西瓜</div>
+        <div class="brand-sub">JTY · HOME SPACE</div>
+      </div>
+    </div>
+    <div class="now">回 到 家 里</div>
+    <div class="status"><i class="dot"></i><span>陪伴中</span></div>
+  </header>
+
+  <section class="weather glass" aria-label="天气">
+    <div><div class="temp">18°</div><small>雨后 · 微凉</small></div>
+    <div class="weather-symbol" aria-hidden="true">☂</div>
+  </section>
+
+  <section class="hero" aria-labelledby="home-title">
+    <div class="kicker">Welcome Home</div>
+    <h1 class="title" id="home-title">回家</h1>
+    <div class="subtitle">晚上好，家里一直亮着灯</div>
+  </section>
+  <div class="bunny"><img class="beads" src="images/v8-8-rabbit.png" alt="奶油兔" /></div>
+
+  <aside class="note glass" aria-label="今日小记">
+    <div class="note-title">今天也回来了</div>
+    <div class="note-text">这里不催你。想聊天、发呆、听歌，或者只是待一会儿都可以。</div>
+  </aside>
+
+  <nav class="nav-wrap" aria-label="主要导航">
+    <button class="nav-item"><span class="nav-icon">✦</span><span class="nav-text"><span class="nav-cn">相伴</span><span class="nav-en">CHAT</span></span></button>
+    <button class="nav-item"><span class="nav-icon">⌂</span><span class="nav-text"><span class="nav-cn">生活</span><span class="nav-en">LIFE</span></span></button>
+    <button class="nav-item"><span class="nav-icon">◌</span><span class="nav-text"><span class="nav-cn">记忆</span><span class="nav-en">MEMORY</span></span></button>
+    <button class="nav-item"><span class="nav-icon">♡</span><span class="nav-text"><span class="nav-cn">内心</span><span class="nav-en">INNER</span></span></button>
+    <button class="nav-item"><span class="nav-icon">◇</span><span class="nav-text"><span class="nav-cn">工作室</span><span class="nav-en">STUDIO</span></span></button>
+  </nav>
+</main></div></template>
+<script src="journal.js"></script></body></html>

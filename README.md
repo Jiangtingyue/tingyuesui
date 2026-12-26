@@ -4,6 +4,8 @@
 
 **在线浏览：** https://jiangtingyue.github.io/tingyuesui/
 
+[House 迭代手记 · 从一个聊天框，到十八间房](https://jiangtingyue.github.io/tingyuesui/house/)　从 V1 到 V22，精选 18 个画面。早期复原图已单独标注。
+
 ## 内容
 
 | 章节 | 说明 |

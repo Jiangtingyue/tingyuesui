@@ -1601,6 +1601,19 @@ html,body{overflow-x:clip}
 .hw-card{position:absolute;z-index:2;left:var(--gutter);bottom:clamp(28px,8vh,84px);width:min(430px,calc(100% - 2*var(--gutter)));
   background:var(--paper);padding:30px 30px 24px;transform:rotate(-.8deg);
   box-shadow:0 1px 2px rgba(22,19,15,.10),0 22px 48px -18px rgba(22,19,15,.45)}
+
+/* House · 迭代手记 */
+.house-journal{display:inline-flex;align-items:center;gap:14px;color:var(--accent);font:500 14px/1.55 var(--sans);letter-spacing:.035em}
+.house-journal .hj-arrow{display:inline-block;font:20px/1 var(--display);transition:transform .2s ease}
+.house-journal:hover .hj-arrow,.house-journal:focus-visible .hj-arrow{transform:translateX(4px)}
+.house-journal:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hw-card .house-journal{display:flex;justify-content:space-between;margin-top:18px;padding:13px 2px 1px 0;border-top:1px solid var(--line)}
+.hw-card .house-journal small{margin-left:auto;color:var(--muted);font:italic 15px/1 var(--display);letter-spacing:.02em}
+.hv-head .house-journal{margin-top:12px;padding:9px 0 6px;border-bottom:1px solid currentColor}
+@media(max-width:480px){.hw-card .house-journal{font-size:13px;gap:7px;letter-spacing:0;margin-top:13px;padding-top:11px}}
+@media(max-width:390px){.hw-card .house-journal small{display:none}}
+@media(max-height:560px){.hw-card{padding-block:14px;bottom:18px}.hw-card h2{font-size:46px}.hw-sub{margin-top:4px}.hw-beat{margin-top:6px;height:4.25em}.hw-card .house-journal{margin-top:8px;padding-top:7px}}
+@media(prefers-reduced-motion:reduce){.house-journal .hj-arrow{transition:none}}
 .hw-no{position:absolute;top:18px;right:22px;font-family:var(--display);font-style:italic;font-size:15px;letter-spacing:.08em;color:var(--muted)}
 .hw-card h2{font-size:clamp(64px,6.4vw,100px)}
 .hw-sub{font-size:15.5px;color:var(--ink-2);margin-top:14px;line-height:1.7}
@@ -2628,6 +2641,7 @@ html,body{overflow-x:clip}
         <div class="hw-sw" role="group" aria-label="切换 House 的天气">
           <button type="button" aria-pressed="true">晴天</button><button type="button" aria-pressed="false">雨天</button><button type="button" aria-pressed="false">水波</button>
         </div>
+        <a class="house-journal" href="house/" aria-label="从一个聊天框，到十八间房，查看 House 迭代手记">从一个聊天框，到十八间房<small>V1 – V22</small><span class="hj-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -2730,6 +2744,7 @@ html,body{overflow-x:clip}
       <h3 class="nx-h rv">旧版和新版，轮着放。</h3>
       <p class="nx-p rv">旧版是一页一页的面板。新版把每个功能做成一间房，现在有 18 间，先在 Blender 里搭好、打光，再渲染成整张图，其中 11 间里的东西能上手碰。新版还多了一间角色扮演，每个角色有自己的记忆，和主聊天分开存。</p>
       <p class="nx-p rv">新版还在做，动画等做完再录，这里先放截图。点窗口上的「旧版」「新版」，可以停在那一版。</p>
+      <a class="house-journal" href="house/">翻开 House 迭代手记 · 精选 18 个画面<span class="hj-arrow" aria-hidden="true">→</span></a>
     </div>
     <div class="hv-grid">
       <figure class="print sp-on hv-fig rv"><span class="tape tl"></span><div class="hv-win"><div class="hv-tb"><i></i><i></i><i></i><span>JTYhouse v21</span><span class="hv-ver" role="group" aria-label="切换新旧版本"><button type="button" aria-pressed="true">旧版</button><button type="button" aria-pressed="false">新版</button></span><span class="wb-live"><i></i>自动演示</span></div><div class="dm hv hv-home" id="hv-home" aria-hidden="true"><div class="hv-bg on" data-w="sun" data-bg="assets/31527795b5.jpg"></div><div class="hv-bg" data-w="rain" data-bg="assets/27108d9597.jpg"></div><div class="hv-bg" data-w="water" data-bg="assets/2c18ee1006.jpg"></div><div class="hv-rail"><span class="hv-nav on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.7 12 20 12 20z"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><path d="M5 19V7M9 19V5M13 19V8M16.5 8.5l3 10M4 19h16"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9 15v-3M12 15V9M15 15v-4"/></svg></span><span class="hv-nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg></span></div><div class="hv-models"><span class="on"><small>CLAUDE</small>Sonnet 4.5</span><span><small>CLAUDE</small>Opus 4.5</span><span><small>CLAUDE</small>Opus 4.6</span><span><small>CLAUDE</small>Opus 5.5</span></div><div class="hv-main"><div class="hv-hero"><img class="wm" src="assets/4169ed70ae.png" alt="" loading="lazy" decoding="async" width="440" height="164"><img class="wc" src="assets/a1c4e418be.png" alt="" loading="lazy" decoding="async" width="560" height="340"></div><div class="hv-go">去见他<small>TURN RIGHT / TALK</small></div></div><div class="hv-wx"><b data-w="sun" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></b><b data-w="rain"><svg viewBox="0 0 24 24"><path d="M7.5 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.3 1.5 3.3 3.3 0 0 1-.4 6.5z"/><path d="M9 18.5l-.8 1.8M13 18.5l-.8 1.8M17 18.5l-.8 1.8"/></svg></b><b data-w="water"><svg viewBox="0 0 24 24"><path d="M3 9c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.2-1.6 4.8-.7M3 14c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.2-1.6 4.8-.7"/></svg></b></div><span class="wb-cur"><svg viewBox="0 0 15 20"><path d="M1.5 1.5v14.7l3.8-3.6 2.6 6 2.7-1.2-2.6-5.9h5.4z"/></svg></span></div><div class="hv-new" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/v22-home.webp" width="1400" height="909" alt="新版的回家：水面上一座亮着灯的玻璃小屋" style="--x:42%"><p><span>2026.12.21 截图 · 空白演示数据</span><span>点开看大图</span></p></div></div><figcaption class="hv-cap"><span><b>回家 · 三种场景</b> 晴天、雨天、水波三种场景可以随时切换，顶部在四个 Claude 模型之间切换。</span><span aria-hidden="true"><b>回家 · 水面上的小屋</b> 小屋亮着灯，旁边写着他现在的状态。切到雨天，整个画面会换成雨里的紫阳花。</span></figcaption></figure>
@@ -3662,7 +3677,7 @@ html,body{overflow-x:clip}
   // ---------- 开场 ----------
   var page=document.getElementById('page');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){page.classList.remove('intro')}
+  if(reduce||location.hash==='#house'){page.classList.remove('intro')}
   else{requestAnimationFrame(function(){requestAnimationFrame(function(){page.classList.add('play')})});
     setTimeout(function(){page.classList.remove('intro','play')},1900)}
   document.documentElement.classList.add('xyj-ready');   // 走到这里说明脚本正常，关掉「4 秒后自己显出来」的兜底
@@ -7434,6 +7449,26 @@ var RoughNotation=function(t){"use strict";const e="http://www.w3.org/2000/svg";
            ['未通过','女方两只手已经握在杆上，又多出一只手去牵男方。人体结构不对，牵手不成立。']];
     tabs(pose,function(i){plate.setAttribute('data-pose',String(i));jb.textContent=J[i][0];jb.setAttribute('data-v',String(i));jp.textContent=J[i][1]});
   }
+})();
+/* 从迭代手记返回时，先等封面确定高度，再定位到 House。 */
+(function(){
+  if(location.hash!=='#house')return;
+  var chapter=document.getElementById('house'),interacted=false;
+  function cancel(){interacted=true}
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(type){
+    window.addEventListener(type,cancel,{once:true,passive:true});
+  });
+  function align(){
+    if(interacted||location.hash!=='#house'||!chapter)return;
+    if(Math.abs(chapter.getBoundingClientRect().top)<2)return;
+    if(window.__lenis)window.__lenis.scrollTo(chapter,{immediate:true});
+    else chapter.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  requestAnimationFrame(align);
+  window.addEventListener('pageshow',function(e){
+    if(!e.persisted)requestAnimationFrame(align);
+  },{once:true});
+  if(document.fonts)document.fonts.ready.then(function(){requestAnimationFrame(align)});
 })();
 </script>
 </body>
